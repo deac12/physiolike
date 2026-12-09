@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="PhysioLike">
 <meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. Subjects appear as microscope slides with stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday study tool: calm, minimal, precise, like a well-made clinical notebook
    IDEA a box of stained microscope slides: each subject keeps its own stain colour as a quiet accent
@@ -223,12 +223,15 @@ details.fold .panel{border:0;padding:0}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:9;box-shadow:var(--shadow)}
 @media(max-width:600px){.mode{min-height:0}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}nav b span{display:none}nav b{margin-right:6px}.sbar strong{order:5;flex-basis:100%}}
 @media(prefers-reduced-motion:no-preference){.card.enter{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+#lbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;pointer-events:none;transition:opacity .4s}#lbar i{display:block;height:100%;background:var(--physiology);transition:width .25s ease-out}#lbar.done{opacity:0}.lbig{height:8px;border-radius:99px;background:var(--panel);overflow:hidden;max-width:420px;margin-top:14px}.lbig i{display:block;height:100%;border-radius:99px;background:var(--physiology);transition:width .25s ease-out}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <nav><div class="wrap" id="nav"><b>PhysioLike</b></div></nav>
-<main id="view"><div class="band wrap"><h1>PhysioLike</h1><p class="mute">Loading your study desk…</p></div></main>
+<div id="lbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5"><i style="width:5%"></i></div>
+<main id="view"><div class="band wrap"><h1>PhysioLike</h1><p class="mute" id="lmsg">Loading your study desk… <b id="lpct">5%</b></p><div class="lbig"><i id="lbig" style="width:5%"></i></div></div></main>
+<script>window.addEventListener("error",function(e){var m=document.getElementById("lmsg");if(m)m.innerHTML="Something went wrong while loading. Try refreshing the page.<br><small>"+String(e.message||"").replace(/[<>&]/g,"")+"</small>"});setTimeout(function(){var m=document.getElementById("lmsg");if(m)m.innerHTML+='<br><br>This is taking longer than usual. <a href="javascript:location.reload()">Reload</a>'},12000)</script>
 <div id="toast" class="toast hide" role="status"></div>
 <script>
 {
@@ -276,7 +279,7 @@ const SEED=[
 
 const DAY=864e5,LS='physiolike.v1';
 let shared=[],mine=[],srs={},stats={days:{}},db=null,uid=null,sample=null,ses=null,route='today',sub=null;
-const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
+const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let loaded=false,files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>String(v).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
@@ -295,7 +298,13 @@ function allCards(){
  return out}
 const cardsOf=k=>{const[s,sec]=String(k).split(':');return allCards().filter(c=>(s==='all'||c.s===s)&&(!sec||c.sec===sec))};
 const keyName=k=>{const[s,sec]=String(k).split(':');if(s==='all')return 'all subjects';const S=SN[s];const x=sec&&S.subs?S.subs.find(u=>u.id===sec):null;return S.name+(x?' · '+x.name:'')};
-async function loadFiles(){for(const f of ATLF){try{const r=await fetch(f);if(r.ok){const a=await r.json();if(Array.isArray(a))ATLAS.push(...a.filter(x=>x&&SN[x.s]&&Array.isArray(x.spots)&&typeof x.img==='string'&&/^atlas\/[\w.-]+$/.test(x.img)))}}catch(e){}}for(const f of SUMF){try{const r=await fetch(f);if(r.ok)Object.assign(SUMS,await r.json())}catch(e){}}for(const f of CONTENT){try{const r=await fetch(f);if(!r.ok)continue;const a=await r.json();if(Array.isArray(a))files.push(...a.map(c=>({...c,id:safe(c.id),src:c.src||'bibliography'})).filter(valid))}catch(e){console.warn('content',f,e)}}render()}
+async function loadFiles(){const all=[...ATLF,...SUMF,...CONTENT];let n=0;const bar=$('#lbar'),step=()=>{n++;const p=Math.round(10+90*n/all.length);if(bar){bar.firstChild.style.width=p+'%';bar.setAttribute('aria-valuenow',p)}const t=$('#lpct');if(t)t.textContent=p+'%';const g=$('#lbig');if(g)g.style.width=p+'%'};
+ const get=f=>fetch(f).then(r=>r.ok?r.json():null).catch(()=>null).then(a=>{step();return a});
+ const [at,su,co]=await Promise.all([Promise.all(ATLF.map(get)),Promise.all(SUMF.map(get)),Promise.all(CONTENT.map(get))]);
+ for(const a of at)if(Array.isArray(a))ATLAS.push(...a.filter(x=>x&&SN[x.s]&&Array.isArray(x.spots)&&typeof x.img==='string'&&/^atlas\/[\w.-]+$/.test(x.img)));
+ for(const a of su)if(a&&typeof a==='object')Object.assign(SUMS,a);
+ for(const a of co)if(Array.isArray(a))files.push(...a.map(c=>({...c,id:safe(c.id),src:c.src||'bibliography'})).filter(valid));
+ loaded=true;if(bar){bar.firstChild.style.width='100%';setTimeout(()=>bar.classList.add('done'),300)}render()}
 
 // ---- storage: localStorage always, db when available ----
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify({srs,stats,mine}))}catch(e){}}
@@ -505,7 +514,7 @@ function drawAtlas(){nav();const a=atl.list[atl.i],m=atl.mode,N=a.spots.length,d
  <div class="apanel"><div><span class="chip">${esc(a.t)}</span> <span class="tag">${esc(a.src||'')}</span></div>${panel}</div></div></div>`}
 function atlasAnswer(ok,x,y,pick){const a=atl.list[atl.i];atl.ans={ok,x,y,pick};if(ok)atl.ok++;if(atl.all){atl.tot.n++;if(ok)atl.tot.ok++}logAns(a,ok);drawAtlas()}
 function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
-function render(){if(atl){drawAtlas();return}
+function render(){if(!loaded){nav();return}if(atl){drawAtlas();return}
  if(ses){nav();return}
  nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():apage?viewAtlasHome(route,curKey()):viewSubject(route);
  if(SN[route]&&!apage)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
