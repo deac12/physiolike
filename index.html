@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PhysioLike</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PhysioLike">
 <meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. Subjects appear as microscope slides with stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,7 +145,10 @@ details.fold .panel{border:0;padding:0}
 .grade button{display:grid;gap:0;padding:8px}.grade small{font-weight:400;color:var(--mute);font-size:12px}.grade .pri small{color:inherit;opacity:.85}
 .ai{background:var(--panel);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:10px}
 .res{display:grid;gap:8px}
-.rv{border-left:4px solid var(--ok)}.rv.b{border-left-color:var(--bad)}
+.rv{border-left:4px solid var(--ok)}
+.inst{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 12px}.inst .btns{display:flex;gap:8px}
+@media(max-width:600px){.mbt .rvh{grid-template-columns:auto minmax(0,1fr)}.mbt .rvs{grid-column:2;white-space:normal}}
+.mbbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.mbg{margin:28px 0 10px}.mbt{margin-top:10px}.mbt .in{display:grid;gap:10px}.rv.b{border-left-color:var(--bad)}
 .rvh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}.rvh strong{font-weight:600;line-height:1.4}
 .rvn{font-size:12px;font-weight:700;color:var(--mute);min-width:22px;padding-top:2px}.rvs{font-size:13px;font-weight:700;white-space:nowrap;color:var(--ok)}.rv.b .rvs{color:var(--bad)}
 .rvo{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
@@ -326,7 +335,7 @@ function next(st,g){ // g: 1 again,2 hard,3 good,4 easy
  st.last=now;return st}
 const fmtIvl=st=>st.ivl<1?'10 min':st.ivl<31?st.ivl+' d':(st.ivl/30).toFixed(1)+' mo';
 function grade(c,g,ok){
- const first=srs[c.id]?srs[c.id].first:Date.now();srs[c.id]=next(srs[c.id],g);if(first)srs[c.id].first=first;saveSrs(c.id);
+ const first=srs[c.id]?srs[c.id].first:Date.now();srs[c.id]=next(srs[c.id],g);if(first)srs[c.id].first=first;const S0=srs[c.id];S0.ok=!!ok;if(!ok){S0.miss=(S0.miss||0)+1;S0.mt=Date.now()}saveSrs(c.id);
  const tk=c.s+':'+(c.sec||'')+'|'+c.t,tp=(stats.topics||(stats.topics={}))[tk]||(stats.topics[tk]={n:0,ok:0});tp.n++;if(ok)tp.ok++;
  const d=today(),day=stats.days[d]||(stats.days[d]={n:0,ok:0});day.n++;if(ok)day.ok++;
  const sk=day[c.s]||(day[c.s]={n:0,ok:0});sk.n++;if(ok)sk.ok++;saveStats()}
@@ -344,7 +353,7 @@ function specimen(seed,id){
  return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cl${id}"><circle cx="60" cy="60" r="50"/></clipPath></defs><circle cx="60" cy="60" r="50" fill="var(--${id})" opacity=".12"/><g clip-path="url(#cl${id})">${cells}</g><circle cx="60" cy="60" r="50" fill="none" stroke="var(--${id})" stroke-opacity=".35"/></svg>`}
 const LOGO='<b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="var(--physiology)"/></svg><span>PhysioLike</span></b>';
 function nav(){
- $('#nav').innerHTML=LOGO+[{id:'today',name:'Today'},...SUBJ,{id:'stats',name:'Stats'}].map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id==='today'||s.id==='stats'?'all':s.id})"><span class="dot"></span>${s.name}</a>`).join('');
+ $('#nav').innerHTML=LOGO+[{id:'today',name:'Today'},...SUBJ,{id:'mistakes',name:'Mistakes'},{id:'stats',name:'Stats'}].map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id==='today'||s.id==='stats'||s.id==='mistakes'?'all':s.id})"><span class="dot"></span>${s.name}</a>`).join('');
  document.documentElement.style.setProperty('--c',`var(--${ses?ses.c:SN[route]?route:'all'})`)}
 function counts(s){const cs=cardsOf(s);return{cs,due:cs.filter(isDue).length,nw:cs.filter(isNew).length,m:pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length),wk:cs.filter(weak).length}}
 function acc(s,days=7){let n=0,ok=0;for(let i=0;i<days;i++){const d=stats.days[today(new Date(Date.now()-i*DAY))];const x=d&&(s==='all'?d:d[s]);if(x){n+=x.n;ok+=x.ok}}return n?pct(ok,n)+'%':'–'}
@@ -368,11 +377,15 @@ function heat(){const out=[];const start=new Date();start.setDate(start.getDate(
  for(let i=0;i<16*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(d>new Date())break;const x=stats.days[today(d)];const v=x?x.n/max:0;
   out.push(`<i title="${today(d)}: ${x?x.n:0} answers" style="${v?`background:color-mix(in srgb,var(--ok) ${Math.round(25+v*75)}%,transparent)`:''}"></i>`)}
  return out.join('')}
+function installBlock(){if(!/github\.io$/.test(location.hostname)||matchMedia('(display-mode: standalone)').matches||navigator.standalone||LS_get('noinst'))return '';
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ return `<div class="box inst"><div><strong>Install PhysioLike on your phone</strong><p class="mute small" style="margin:4px 0 0">${instEv?'It opens like an app and works offline.':ios?'In Safari, tap the Share button, then <b>Add to Home Screen</b>. It opens like an app and works offline.':'In Chrome, open the ⋮ menu and tap <b>Add to Home screen</b> or <b>Install app</b>. It opens like an app and works offline.'}</p></div><div class="btns">${instEv?'<button class="pri" data-inst="1">Install</button>':''}<button class="ghost" data-inst="0">Hide</button></div></div>`}
+function LS_get(k){try{return localStorage.getItem('pl_'+k)}catch(e){return null}}
 function viewToday(){
  const t=counts('all'),sampleOnly=!shared.length;
  return `<section class="band wrap"><div class="today"><div><h1>Today</h1><p class="mute">${t.due} due · ${t.nw} new · ${streak()} day streak · 7-day accuracy ${acc('all')}</p></div>
  <div class="acts"><button class="pri" data-go="review" data-s="all">Mixed review (${t.due+Math.min(t.nw,20)})</button><button data-go="exam" data-s="all">Mixed mock exam</button></div></div>
- ${examBlock()}<div class="slides" style="margin-top:12px">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div>
+ ${installBlock()}${examBlock()}<div class="slides" style="margin-top:12px">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div>
  ${sampleOnly?'<p class="mute small">The questions now are a small sample set. They are replaced by questions built from your module bibliography as soon as it is added.</p>':''}
  <div class="cols sec"><div class="box"><h2>Activity</h2><p class="mute small">Short daily sessions beat long cramming. Aim to clear what is due every day.</p><div class="heat">${heat()}</div></div>
  <div class="box"><h2>How this app teaches</h2><div class="methods">
@@ -411,6 +424,20 @@ function viewSubject(id){
  </section>`}
 function fmtSum(t){let o='',ul=false;const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
  for(const raw of String(t).split('\n')){const l=raw.trim();if(!l)continue;if(l.startsWith('- ')){if(!ul){o+='<ul>';ul=true}o+='<li>'+md(l.slice(2))+'</li>'}else{if(ul){o+='</ul>';ul=false}o+=l.startsWith('## ')?'<h4>'+md(l.slice(3))+'</h4>':'<p>'+md(l)+'</p>'}}return o+(ul?'</ul>':'')}
+const missN=c=>{const x=srs[c.id];return x?(x.miss||x.lapses||0):0},stillW=c=>{const x=srs[c.id];return !!x&&missN(c)>0&&(x.ok===false||(x.ok===undefined&&x.ivl<1))};
+let mb={f:'still',s:'all'};const mbF=c=>mb.f==='still'?stillW(c):missN(c)>0;
+function mbItem(c){const x=srs[c.id]||{},n=missN(c),tag=`<span class="rvs">${stillW(c)?'still wrong':'now right'} · missed ${n}×</span>`;
+ let body;if(isChoice(c)){const A=isCM(c)?c.a:[c.a];body=`<ul class="rvo">${c.o.map((o,i)=>`<li class="${A.includes(i)?'c':''}"><b>${L(i)}</b><span>${esc(o)}</span><em>${A.includes(i)?'✓':''}</em></li>`).join('')}</ul>`}else body=`<p style="margin:8px 0 0">${esc(c.a)}</p>`;
+ return `<div class="miss rv ${stillW(c)?'b':''}"><div class="rvh"><span class="rvn">${isCM(c)?'CM':c.k==='mcq'?'CS':'F'}</span><strong>${esc(c.q)}</strong>${tag}</div>${body}${c.e?`<p class="mute small" style="margin:8px 0 0">${esc(c.e)}</p>`:''}</div>`}
+function viewMistakes(){
+ const all=cardsOf('all').filter(c=>missN(c)>0),sel=all.filter(c=>(mb.s==='all'||c.s===mb.s)&&mbF(c)),still=all.filter(stillW).length,G={};
+ for(const c of sel){const g=SN[c.s].name+(c.sec?' · '+(c.sec==='lp'?'Lucrare practică':'Curs'):'');((G[g]||(G[g]={}))[c.t]||(G[g][c.t]=[])).push(c)}
+ const subs=[...new Set(all.map(c=>c.s))];
+ return `<section class="hero band"><div class="wrap"><h1>Mistakes</h1><p class="mute">Every question you've got wrong, with the right answer. Read it the night before, then practise until the list is empty.</p>
+ <div class="mbbar"><div class="seg" role="tablist"><button class="${mb.f==='still'?'on':''}" data-mbf="still">Still wrong ${still}</button><button class="${mb.f==='all'?'on':''}" data-mbf="all">All missed ${all.length}</button></div>
+ ${subs.length>1?`<div class="seg" role="tablist"><button class="${mb.s==='all'?'on':''}" data-mbs="all">All subjects</button>${subs.map(x=>`<button class="${mb.s===x?'on':''}" data-mbs="${x}">${SN[x].name}</button>`).join('')}</div>`:''}
+ <button class="pri" data-go="mist" data-s="${mb.s}" ${sel.length?'':'disabled'}>Practise these (${Math.min(20,sel.length)}) →</button></div></div></section>
+ <section class="band wrap">${Object.entries(G).map(([g,ts])=>`<h2 class="mbg">${esc(g)}</h2>${Object.entries(ts).map(([t,cs])=>`<details class="fold mbt" open><summary>${esc(t)}<span>${cs.length} question${cs.length>1?'s':''}</span></summary><div class="in res">${cs.sort((a,b)=>missN(b)-missN(a)).map(mbItem).join('')}</div></details>`).join('')}`).join('')||`<p class="mute">${all.length?'Nothing still wrong. Well done. Switch to "All missed" to reread them.':'No mistakes yet. Questions you get wrong will collect here.'}</p>`}</section>`}
 function viewStats(){
  const ds=Object.values(stats.days),tot=ds.reduce((a,d)=>a+(d.n||0),0),all=cardsOf('all'),mast=all.filter(c=>mastery(c)>=.75).length;
  const cols=[];let mx=1;for(let i=29;i>=0;i--){const d=today(new Date(Date.now()-i*DAY)),x=stats.days[d]||{n:0,ok:0};mx=Math.max(mx,x.n);cols.push([d,x])}
@@ -469,10 +496,10 @@ function atlasAnswer(ok,x,y,pick){const a=atl.list[atl.i];atl.ans={ok,x,y,pick};
 function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
 function render(){if(atl){drawAtlas();return}
  if(ses){nav();return}
- nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():apage?viewAtlasHome(route,curKey()):viewSubject(route);
- if(SN[route]&&!apage)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
+ nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():apage?viewAtlasHome(route,curKey()):viewSubject(route);
+ if(SN[route]&&!apage)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
 function curKey(){const S=SN[route];return S&&S.subs&&sub&&sub!=='toate'?route+':'+sub:route}
-function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'?'stats':'today';openSum=null;atl=null;apage=x==='atlas'&&!!SN[route];const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
+function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'?r:'today';openSum=null;atl=null;apage=x==='atlas'&&!!SN[route];const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
 function confirmLeave(){return true}
 
 // ---- sessions ----
@@ -483,12 +510,13 @@ function start(mode,s,topic){
  else if(mode==='quiz')list=byScore(cs).slice(0,10);
  else if(mode==='exam'){const cm=cs.filter(isCM),sm=cs.filter(c=>c.k==='mcq');if(String(s).includes(':')&&cm.length>=10){const ns=Math.min(sm.length,3);list=shuffle([...shuffle(cm).slice(0,30-ns),...shuffle(sm).slice(0,ns)])}else list=shuffle(cs.filter(isChoice)).slice(0,30)}
  else if(mode==='weak')list=shuffle(cs.filter(weak)).slice(0,20);
+ else if(mode==='mist')list=shuffle(cs.filter(mbF)).slice(0,20);
  if(s==='all'&&mode!=='exam')list=shuffle(list);
  if(!list.length){toast(mode==='review'?'Nothing due. Try a quick quiz or come back tomorrow.':'No cards for this yet.');return}
  ses={mode,s,c:s==='all'?'all':String(s).split(':')[0],list,i:0,res:[],phase:'q',pick:null,anim:true,t0:Date.now(),lim:mode==='exam'?list.length*75e3:0};
  if(ses.lim){ses.tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=ses.lim-(Date.now()-ses.t0);if(left<=0){finishExam();return}el.textContent=Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0')},500)}
  draw();scrollTo(0,0)}
-const MODES={review:'Daily review',quiz:'Quick quiz',exam:'Mock exam',weak:'Weak spots'};
+const MODES={review:'Daily review',quiz:'Quick quiz',exam:'Mock exam',weak:'Weak spots',mist:'Mistakes'};
 function draw(){
  nav();const c=ses.list[ses.i],st=srs[c.id]||{},ex=ses.mode==='exam',A=ses.phase==='a';
  document.documentElement.style.setProperty('--c',`var(--${c.s})`);
@@ -566,6 +594,9 @@ document.addEventListener('click',e=>{
  else if(d.atlx!==undefined){atl=null;render();scrollTo(0,0)}
  else if(d.spot!==undefined&&atl){atl.sel=atl.sel===+d.spot?null:+d.spot;drawAtlas()}
  else if(d.rvall!==undefined&&ses){ses.rvAll=d.rvall==='1';summary()}
+ else if(d.mbf!==undefined){mb.f=d.mbf;render()}
+ else if(d.inst!==undefined){if(d.inst==='1'&&instEv){instEv.prompt();instEv=null}else{try{localStorage.setItem('pl_noinst','1')}catch(e){}}render()}
+ else if(d.mbs!==undefined){mb.s=d.mbs;render()}
  else if(d.reset){if(resetArm===d.reset)doReset(d.reset);else{resetArm=d.reset;render()}}
  else if(d.alab!==undefined){atl.lab=!atl.lab;drawAtlas()}
  else if(d.amode){atl.mode=d.amode;atl.sel=null;if(atl.mode!=='explore')newRound();drawAtlas()}
@@ -597,6 +628,8 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'||e.key===' '){const b=$('[data-next]')||$('[data-show]')||$('[data-conf="3"]:not(:disabled)')||$('[data-ex]:not(:disabled)');if(b){e.preventDefault();b.click()}}});
 addEventListener('hashchange',onHash);
 onHash();connect();loadFiles();
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(route==='today'&&!ses)render()});
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
