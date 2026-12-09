@@ -287,7 +287,7 @@ const SEED=[
 
 const DAY=864e5,LS='physiolike.v1';
 let shared=[],mine=[],srs={},stats={days:{}},db=null,uid=null,sample=null,ses=null,route='today',sub=null;
-const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let pg=null,rc=null,simOpt=null,loaded=false,files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
+const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let dlc=null,pg=null,rc=null,simOpt=null,loaded=false,files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>String(v).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
@@ -329,6 +329,7 @@ async function connect(){
  if(!window.claude?.use)return;
  try{
   claude.use('sample').then(s=>{sample=s;render()}).catch(()=>{});
+  claude.use('downloads').then(x=>{dlc=x}).catch(()=>{});
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!d||!u)return;uid=safe(await u.id());db=d;
   const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
@@ -662,7 +663,7 @@ document.addEventListener('click',e=>{
  if(d.rch!==undefined){rc.hints=true;drawRecall();return}
  if(d.rcc!==undefined){rc.phase='c';drawRecall();scrollTo(0,0);return}
  if(d.rcsave!==undefined){const all=rc.G.reduce((a,g)=>a+g.items.length,0),p=pct(rc.tick.size,all);(stats.recall||(stats.recall={}))[rcKey(rc.key,rc.k)]={p,t:Date.now()};saveStats();toast(`Saved: ${p}% recalled. Try again in a few days.`);rc=null;render();return}
- if(d.rem!==undefined){const v=($('#rtime')||{}).value||'18:00',[hh,mm]=v.split(':');try{localStorage.setItem('pl_rtime',v)}catch(x){}const b=new Blob([icsFile(hh,mm)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='physiolike-reminder.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendar file downloaded. Open it to add the reminder.');return}
+ if(d.rem!==undefined){const v=($('#rtime')||{}).value||'18:00',[hh,mm]=v.split(':');try{localStorage.setItem('pl_rtime',v)}catch(x){}const txt=icsFile(hh,mm);if(dlc){dlc.save({filename:'physiolike-reminder.ics',data:txt}).then(()=>toast('Calendar file saved. Open it to add the reminder.')).catch(()=>toast('The file was not saved.'));return}const b=new Blob([txt],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='physiolike-reminder.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendar file downloaded. Open it to add the reminder.');return}
  if(d.go)start(d.go,d.s,d.t);
  else if(d.pick!==undefined&&ses){togglePick(+d.pick)}
  else if(d.conf)answer(+d.conf);
