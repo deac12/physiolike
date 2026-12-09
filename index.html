@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PhysioLike">
-<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Students create an account so the admin can follow their progress, read their ideas and approve the questions they suggest. Similar to Anki or a question bank.">
+<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -272,25 +272,6 @@ button.big{min-height:52px;padding:12px 22px;font-size:16px;border-radius:12px}
 details.fold>summary span{display:none}details.fold>summary{padding:16px 18px}
 .shero h1 svg{width:44px;height:44px}.htiles{gap:8px}.modes .mode:not(.go) span{display:none}}
 details.fold.box{padding:0}.exams{align-items:start}
-/* accounts */
-.join{display:grid;place-items:center;min-height:calc(100svh - 61px)}
-.jcard{width:min(100%,460px);display:grid;gap:14px}.jcard h1{font-size:clamp(32px,5vw,42px)}.jcard>.mute{margin:0;font-size:16px}
-.jspec{display:flex;gap:6px}.jspec svg{width:46px;height:46px}
-.jf{display:grid;gap:12px;margin-top:6px}.jf label{font-size:14px}.jerr{margin:0;color:var(--bad);font-size:14px;font-weight:600}.jnote{border-top:1px solid var(--line);padding-top:14px;margin:4px 0 0;line-height:1.5}
-.jcard a{color:var(--ink);font-weight:600}
-.htiles:has(.adm){grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:800px){.htiles:has(.adm){grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ilist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.ilist li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}.ilist small{color:var(--mute);white-space:nowrap}
-.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pst div{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mute)}.pst b{display:block;font-size:26px;color:var(--ink);letter-spacing:-.03em}
-.acct{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:28px}.acct button{min-height:36px;font-size:14px}
-.scroll{overflow-x:auto}.atab{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.atab th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.atab td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
-.atab tbody tr[data-adm-open]{cursor:pointer}.atab tbody tr[data-adm-open]:hover,.atab tr.on{background:var(--panel)}
-.mini{display:inline-block;width:42px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;margin-right:8px;vertical-align:middle}.mini i{display:block;height:100%;background:var(--c)}
-.adet td{background:var(--panel);white-space:normal}.udet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.udet h3{margin:0 0 8px;font-size:14px}
-.ubars{display:flex;align-items:flex-end;gap:2px;height:70px}.ubars i{flex:1;background:var(--ok);border-radius:2px;opacity:.8}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}.prop{display:grid;gap:10px;align-content:start}.prop strong{line-height:1.4}.prop .ans{margin:0}
-.idea{padding:14px 18px;border-top:1px solid var(--line)}.idea:first-child{border-top:0}.idea p{margin:4px 0 0;white-space:pre-wrap}
-@media(max-width:800px){.udet{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.atab thead{display:none}.atab tr{display:grid;padding:10px 4px;border-bottom:1px solid var(--line)}.atab td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 8px}.atab td::before{content:attr(data-l);color:var(--mute)}.adet td::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -381,7 +362,7 @@ function put(path,val){if(!db)return;wq[path]=val;if(!busy[path])flush(path)}
 async function flush(path){busy[path]=1;while(path in wq){const v=wq[path];delete wq[path];try{v===null?await db.doc(path).delete():await db.doc(path).set(v)}catch(e){console.warn('save failed',e)}}busy[path]=0}
 const upath=k=>'data/users/'+uid+'/'+k;
 function saveSrs(id){lsSave();put(upath('c_'+safe(id)),{id,...srs[id]})}
-function saveStats(){if(stats.exams&&stats.exams.length>100)stats.exams=stats.exams.slice(-100);const keys=Object.keys(stats.days).sort();while(keys.length>180)delete stats.days[keys.shift()];lsSave();put(upath('stats'),stats);syncMember()}
+function saveStats(){if(stats.exams&&stats.exams.length>100)stats.exams=stats.exams.slice(-100);const keys=Object.keys(stats.days).sort();while(keys.length>180)delete stats.days[keys.shift()];lsSave();put(upath('stats'),stats)}
 function saveMine(c,del){lsSave();put('data/users/'+uid+'/lists/mine/'+safe(c.id),del?null:c)}
 
 async function connect(){
@@ -390,7 +371,7 @@ async function connect(){
   claude.use('sample').then(s=>{sample=s;render()}).catch(()=>{});
   claude.use('downloads').then(x=>{dlc=x}).catch(()=>{});
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
-  if(!d||!u)return;uid=safe(await u.id());db=d;accClaude(d,u).catch(e=>console.warn('AC',e));
+  if(!d||!u)return;uid=safe(await u.id());db=d;
   const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
   const [cs,us,ms]=await Promise.race([Promise.all([db.collection('cards').get(),db.collection('data/users/'+uid).get(),db.collection('data/users/'+uid+'/lists/mine').get()]),timeout]);
   shared=cs.docs.map(d=>{const c={...d.data()};c.id='b_'+safe(d.id);c.src=c.src||'bibliography';return c}).filter(valid);
@@ -405,95 +386,6 @@ async function connect(){
   lsSave();render();
  }catch(e){console.warn('db unavailable',e)}
 }
-
-// ---- accounts: admin tracking, ideas, approved questions ----
-// AC = {kind:'claude'|'fb', uid, admin, get(col,id), set(col,id,v), list(col), signOut?}
-const FB_CONFIG=null; // filled in when the Firebase project exists
-let AC=null,member=null,accState='none',accErr='',ideasMine=[],propMine=[],adm=null,syncT=0;
-function accWrap(kind,uid,admin,docOf,colOf){return{kind,uid,admin,
- get:async(c,id)=>{const s=await docOf(c,id).get();return s.exists?{...s.data()}:null},
- set:(c,id,v)=>docOf(c,id).set(v),
- list:async c=>{const q=await colOf(c).get();return q.docs.map(d=>({id:d.id,...d.data()}))}}}
-async function accClaude(d,u){
- const raw=await u.id(),admin=!!(await u.isOwner?.());
- AC=accWrap('claude',raw,admin,(c,id)=>d.doc(c+'/'+id),c=>d.collection(c));accAfter()}
-async function accAfter(){
- try{member=await AC.get('members',AC.uid)}catch(e){member=null}
- accState=AC.admin||member?'in':'join';
- if(accState==='in'&&!AC.admin){loadMine();syncMember(true)}
- if(AC.kind==='fb'){try{const cs=await AC.list('cards');shared=cs.map(c=>{const x={...c};x.id='b_'+safe(c.id);x.src=x.src||'Suggested by a student';return x}).filter(valid)}catch(e){}}
- render()}
-async function loadMine(){try{const[i,p]=await Promise.all([AC.get('ideas',AC.uid),AC.get('proposals',AC.uid)]);ideasMine=(i&&i.items)||[];propMine=(p&&p.items)||[];if(route==='today')render()}catch(e){}}
-function memberSum(){
- const days={};let n=0,ok=0,n7=0,ok7=0;
- for(const[k,x]of Object.entries(stats.days)){n+=x.n||0;ok+=x.ok||0}
- for(let i=0;i<30;i++){const k=today(new Date(Date.now()-i*DAY)),x=stats.days[k];if(x&&x.n){days[k]=x.n;if(i<7){n7+=x.n;ok7+=x.ok||0}}}
- const subj={};for(const s of SUBJ){const k=counts(s.id);let sn=0,sok=0;for(const x of Object.values(stats.days)){const y=x[s.id];if(y){sn+=y.n;sok+=y.ok}}subj[s.id]={m:k.m,n:sn,ok:sok,seen:k.cs.filter(c=>srs[c.id]).length,cards:k.cs.length}}
- return{n,ok,n7,ok7,streak:streak(),days,subj,exams:(stats.exams||[]).slice(-8)}}
-function syncMember(now){if(!AC||AC.admin||accState!=='in'||!member)return;clearTimeout(syncT);
- syncT=setTimeout(()=>{if(!loaded){syncMember(true);return}member={...member,last:Date.now(),sum:memberSum()};AC.set('members',AC.uid,member).catch(e=>console.warn('sync',e))},now?50:15000)}
-async function joinAcc(name){name=name.trim().slice(0,40);if(!name){toast('Write your name');return}
- member={name,joined:Date.now(),last:Date.now(),sum:memberSum()};
- try{await AC.set('members',AC.uid,member);accState='in';accErr='';loadMine();render();toast('Account created')}catch(e){member=null;accErr='Your access to this app does not allow accounts yet. Ask the person who shared it with you to change your access to one that can interact.';render()}}
-async function sendIdea(t){t=t.trim().slice(0,1000);if(!t)return;const items=[...ideasMine,{t,ts:Date.now()}].slice(-50);
- try{await AC.set('ideas',AC.uid,{items});ideasMine=items;render();toast('Idea sent')}catch(e){toast('Could not send. Try again.')}}
-async function propose(cs){const items=[...propMine,...cs.map(c=>({card:c,ts:Date.now(),st:'wait'}))].slice(-100);
- try{await AC.set('proposals',AC.uid,{items});propMine=items;render();toast(cs.length+' question'+(cs.length>1?'s':'')+' sent for approval')}catch(e){toast('Could not send. Try again.')}}
-function joinView(){const fb=!!window.__fbAuth&&!AC;
- return `<section class="band wrap join"><div class="jcard"><div class="jspec">${SUBJ.map((s,i)=>specimen(97+i*1013,s.id)).join('')}</div><h1>${fb&&accState==='login'?'Welcome back':'Create your account'}</h1>
- <p class="mute">PhysioLike now uses accounts. Your progress keeps working as before, and you can send ideas and suggest questions.</p>
- <form id="joinf" class="jf">${fb?`${accState==='login'?'':'<label>Your name<input id="jn" autocomplete="name" required maxlength="40"></label>'}<label>Email<input id="je" type="email" autocomplete="email" required></label><label>Password<input id="jp" type="password" autocomplete="${accState==='login'?'current-password':'new-password'}" minlength="6" required></label>`:'<label>Your name<input id="jn" autocomplete="name" required maxlength="40" placeholder="e.g. Ana Pop"></label>'}
- ${accErr?`<p class="jerr">${esc(accErr)}</p>${fb?'':'<p class="small"><a href="#" data-accm="none">Continue without an account</a></p>'}`:''}<button class="pri big">${fb&&accState==='login'?'Sign in':'Create account'}</button></form>
- ${fb?`<p class="small mute">${accState==='login'?'New here? <a href="#" data-accm="join">Create an account</a>':'Already have one? <a href="#" data-accm="login">Sign in</a>'}${accState==='login'?' · <a href="#" data-accm="reset">Forgot password</a>':''}</p>`:''}
- <p class="small mute jnote">The app's admin can see your study progress (answers, accuracy and mastery per subject, mock exam scores), the ideas you send and the questions you suggest. Your individual answers are not shared.</p></div></section>`}
-function ideasBlock(){if(!AC||AC.admin||accState!=='in')return'';const w=propMine.filter(x=>x.st==='wait').length,okn=propMine.filter(x=>x.st==='ok').length,no=propMine.filter(x=>x.st==='no').length;
- return `<div class="cols sec"><form class="box" id="ideaf"><h2>Ideas for the app</h2><p class="mute small">Something missing, wrong or confusing? Tell the admin.</p><textarea id="itxt" maxlength="1000" placeholder="Your idea…" style="min-height:90px" required></textarea><div class="btns" style="margin-top:10px"><button class="pri">Send idea</button></div>${ideasMine.length?`<ul class="ilist">${ideasMine.slice(-3).reverse().map(x=>`<li><span>${esc(x.t)}</span><small>${new Date(x.ts).toLocaleDateString()}</small></li>`).join('')}</ul>`:''}</form>
- <div class="box"><h2>Your suggested questions</h2><p class="mute small">Write or generate questions on any subject page. They join the app for everyone once the admin approves them.</p><div class="pst"><div><b>${w}</b>waiting</div><div><b>${okn}</b>approved</div><div><b>${no}</b>not used</div></div></div></div>`}
-// ---- admin page ----
-async function loadAdmin(){adm={loading:true};render();
- try{const[m,i,p]=await Promise.all([AC.list('members'),AC.list('ideas'),AC.list('proposals')]);adm={m,i,p,open:null}}catch(e){adm={err:String(e.message||e)}}render()}
-const ago=t=>{if(!t)return'never';const m=Math.round((Date.now()-t)/6e4);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-function viewAdmin(){if(!AC||!AC.admin)return `<section class="band wrap"><h1>Admin</h1><p class="mute">Only the admin can open this page.</p></section>`;
- if(!adm||adm.loading)return `<section class="band wrap"><h1>Admin</h1><p class="mute">Loading users…</p></section>`;
- if(adm.err)return `<section class="band wrap"><h1>Admin</h1><p class="mute">Could not load: ${esc(adm.err)}</p><button data-adm="reload">Try again</button></section>`;
- const name=id=>{const x=adm.m.find(m=>m.id===id);return x?x.name:'Someone'};
- const M=[...adm.m].sort((a,b)=>(b.last||0)-(a.last||0)),act=M.filter(x=>Date.now()-(x.last||0)<7*DAY).length;
- const pend=adm.p.flatMap(d=>(d.items||[]).map((x,j)=>({...x,uid:d.id,j}))).filter(x=>x.st==='wait'&&valid(x.card));
- const ideas=adm.i.flatMap(d=>(d.items||[]).map(x=>({...x,uid:d.id}))).sort((a,b)=>b.ts-a.ts);
- const accP=(n,ok)=>n?pct(ok,n)+'%':'–';
- return `<section class="hero band"><div class="wrap row"><div><h1>Admin</h1><p class="mute">Everyone who made an account${AC.kind==='fb'?' on the GitHub site':' in the Claude app'}, what they study, and what they suggest.</p></div>
- <div class="figs"><div><strong>${M.length}</strong>users</div><div><strong>${act}</strong>active this week</div><div><strong>${pend.length}</strong>questions to review</div><div><strong>${ideas.length}</strong>ideas</div></div></div></section>
- <section class="band wrap"><div class="sech"><h2>Users</h2><button class="ghost" data-adm="reload">Refresh</button></div>
- <div class="scroll"><table class="atab stack"><thead><tr><th>Name</th><th>Last active</th><th>Answers, 7 days</th><th>Accuracy, 7 days</th><th>Streak</th>${SUBJ.map(s=>`<th style="--c:var(--${s.id})">${{physiology:'Physio',pathophysiology:'Patho',pharmacology:'Pharma',histology:'Histo'}[s.id]}</th>`).join('')}</tr></thead><tbody>
- ${M.map(x=>{const s=x.sum||{};return `<tr data-adm-open="${esc(x.id)}" class="${adm.open===x.id?'on':''}"><td data-l="Name"><strong>${esc(x.name)}</strong></td><td data-l="Last active">${ago(x.last)}</td><td data-l="Answers, 7 days">${s.n7||0}</td><td data-l="Accuracy, 7 days">${accP(s.n7,s.ok7)}</td><td data-l="Streak">${s.streak||0} d</td>${SUBJ.map(S=>{const y=(s.subj||{})[S.id]||{};return `<td data-l="${S.name}" style="--c:var(--${S.id})"><span class="mini"><i style="width:${y.m||0}%"></i></span>${y.m||0}%</td>`}).join('')}</tr>
- ${adm.open===x.id?`<tr class="adet"><td colspan="${5+SUBJ.length}">${userDetail(x)}</td></tr>`:''}`}).join('')||`<tr><td colspan="9" class="mute">No accounts yet. Share the link and ask your friends to create one.</td></tr>`}
- </tbody></table></div>
- <div class="sec"><div class="sech"><h2>Questions to approve</h2><span class="mute small">${pend.length} waiting</span></div>${pend.length?`<div class="pgrid">${pend.map(x=>`<div class="box prop" style="--c:var(--${x.card.s})"><div class="rvh"><span class="chip">${esc(SN[x.card.s].name)}${x.card.sec?' · '+esc(x.card.sec==='lp'?'LP':'Curs'):''} · ${esc(x.card.t)}</span></div><strong>${esc(x.card.q)}</strong>
- ${isChoice(x.card)?`<ul class="rvo">${x.card.o.map((o,i)=>{const A=isCM(x.card)?x.card.a:[x.card.a];return `<li class="${A.includes(i)?'c':''}"><b>${L(i)}</b><span>${esc(o)}</span><em>${A.includes(i)?'✓':''}</em></li>`}).join('')}</ul>`:`<p class="ans">${esc(x.card.a)}</p>`}${x.card.e?`<p class="mute small">${esc(x.card.e)}</p>`:''}
- <div class="rvf"><span class="mute small">From ${esc(name(x.uid))} · ${ago(x.ts)}</span><span class="btns"><button class="ghost" data-adm="no" data-u="${esc(x.uid)}" data-j="${x.j}">Reject</button><button class="pri" data-adm="ok" data-u="${esc(x.uid)}" data-j="${x.j}">Approve</button></span></div></div>`).join('')}</div>`:'<p class="mute">Nothing waiting. Questions your users write or generate appear here.</p>'}</div>
- <div class="sec"><div class="sech"><h2>Ideas</h2><span class="mute small">newest first</span></div>${ideas.length?`<div class="list">${ideas.map(x=>`<div class="idea"><div><strong>${esc(name(x.uid))}</strong><span class="mute small"> · ${ago(x.ts)}</span></div><p>${esc(x.t)}</p></div>`).join('')}</div>`:'<p class="mute">No ideas yet.</p>'}</div></section>`}
-function userDetail(x){const s=x.sum||{},cols=[];let mx=1;for(let i=29;i>=0;i--){const d=today(new Date(Date.now()-i*DAY)),v=(s.days||{})[d]||0;mx=Math.max(mx,v);cols.push([d,v])}
- return `<div class="udet"><div><h3>Last 30 days</h3><div class="ubars">${cols.map(([d,v])=>`<i title="${d}: ${v}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}</div><p class="small mute">${s.n||0} answers in total, ${s.n?pct(s.ok,s.n)+'% correct':'none yet'} · joined ${x.joined?new Date(x.joined).toLocaleDateString():'–'}</p></div>
- <div><h3>Subjects</h3>${SUBJ.map(S=>{const y=(s.subj||{})[S.id]||{};return `<p class="small" style="margin:4px 0"><b>${S.name}</b>: ${y.seen||0} of ${y.cards||0} cards started, ${y.n?pct(y.ok,y.n)+'% correct':'no answers'}</p>`}).join('')}</div>
- <div><h3>Mock exams</h3>${(s.exams||[]).length?(s.exams||[]).slice().reverse().map(e=>`<p class="small" style="margin:4px 0">${new Date(e.t).toLocaleDateString()} · ${esc(keyName(e.k))} · <b>${e.p}%</b>${e.g?` · grade ${Number(e.g).toFixed(2)}`:''}</p>`).join(''):'<p class="small mute">None yet.</p>'}</div></div>`}
-async function admDecide(u,j,ok){const d=adm.p.find(x=>x.id===u);if(!d)return;const items=[...d.items],it=items[j];if(!it||it.st!=='wait')return;
- try{if(ok){const c={...it.card,id:'p_'+safe(u).slice(0,10)+'_'+safe(it.card.id),src:'Suggested by '+(adm.m.find(m=>m.id===u)?.name||'a student')};delete c.by;await AC.set('cards',c.id,c);shared.push({...c,id:'b_'+c.id})}
-  items[j]={...it,st:ok?'ok':'no'};await AC.set('proposals',u,{items});d.items=items;render();toast(ok?'Approved: now in the app for everyone':'Rejected')}catch(e){toast('Could not save: '+(e.message||e))}}
-// ---- Firebase (GitHub site) ----
-function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-async function accFirebase(){if(!FB_CONFIG||!/github\.io$/.test(location.hostname))return;accState='wait';render();
- try{const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';await loadScript(B+'firebase-app-compat.js');await Promise.all([loadScript(B+'firebase-auth-compat.js'),loadScript(B+'firebase-firestore-compat.js')]);
-  firebase.initializeApp(FB_CONFIG);const au=firebase.auth(),fs=firebase.firestore();
-  au.onAuthStateChanged(async u=>{if(!u){AC=null;member=null;accState='join';render();return}
-   let admin=false;try{admin=(await fs.collection('admins').doc(u.uid).get()).exists}catch(e){}
-   AC=accWrap('fb',u.uid,admin,(c,id)=>fs.collection(c).doc(id),c=>fs.collection(c));AC.signOut=()=>au.signOut();AC.email=u.email;
-   if(pendingName){const n=pendingName;pendingName='';member={name:n,joined:Date.now(),last:Date.now(),sum:memberSum()};try{await AC.set('members',AC.uid,member)}catch(e){}}
-   accAfter()});
-  window.__fbAuth=au}catch(e){accState='none';console.warn('firebase',e);render()}}
-let pendingName='';
-async function fbSubmit(){const au=window.__fbAuth;if(!au)return;const e=$('#je').value.trim(),p=$('#jp').value;accErr='';
- try{if(accState==='login')await au.signInWithEmailAndPassword(e,p);else{pendingName=$('#jn').value.trim().slice(0,40);if(!pendingName){toast('Write your name');return}await au.createUserWithEmailAndPassword(e,p)}}
- catch(x){const c=x.code||'';accErr=c.includes('email-already')?'That email already has an account. Sign in instead.':c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Wrong email or password.':c.includes('weak-password')?'Use a password of at least 6 characters.':c.includes('invalid-email')?'That email address looks wrong.':'Could not sign in: '+(x.message||c);render()}}
 
 // ---- spaced repetition (SM-2 style) ----
 function next(st,g){ // g: 1 again,2 hard,3 good,4 easy
@@ -570,7 +462,6 @@ function viewToday(){
  ${installBlock()}
  <div class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="hsq" type="search" placeholder="Search topics, questions, slides…" autocomplete="off" aria-label="Search"><div id="hsr"></div></div>
  <div class="htiles">
- ${AC&&AC.admin?`<a class="mode adm" href="#admin" style="--tc:var(--ink)">${ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>')}<strong>Admin</strong><span>Users, their progress, ideas and questions to approve.</span><em>Open →</em></a>`:''}
  <a class="mode" href="#mistakes" style="--tc:var(--bad)">${ic('<path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.1"/>')}<strong>Mistakes</strong><span>Every question you got wrong, with answers.</span><em>${still?still+' to fix':'Open'} →</em></a>
  <a class="mode" href="#stats" style="--tc:var(--pharmacology)">${ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<strong>Stats</strong><span>Progress per topic and past mock exams.</span><em>Open →</em></a>
  <button class="mode" data-go="exam" data-s="all" style="--tc:var(--histology)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mixed mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
@@ -578,8 +469,6 @@ function viewToday(){
  <div class="hsec"><h2>Subjects</h2><div class="slides">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}${s.subs?'-'+s.subs[0].id:''}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div></div>
  <div class="hsec">${examBlock()}</div>
  <div class="hsec">${reminderBlock()}${mine.length&&dlc?`<details class="box fold rem" style="margin-top:12px"><summary>Put your generated questions on the GitHub site<span>${mine.length} questions you made with the generator</span></summary><div class="in"><p class="mute small" style="margin:0 0 10px">Questions you generate are saved in your Claude account only, so the GitHub site and your friends don't see them. Save this file and send it to Claude in the chat, and they will be added for everyone.</p><button class="pri" data-exp="1">Save my questions (${mine.length})</button></div></details>`:''}</div>
- ${ideasBlock()}
- ${AC&&AC.kind==='fb'?`<p class="small mute acct">Signed in as ${esc(AC.email||member?.name||'')} <button class="ghost" data-signout>Sign out</button></p>`:''}
  <div class="cols sec"><div class="box"><h2>Activity</h2><p class="mute small">Short daily sessions beat long cramming. Aim to clear what is due every day.</p><div class="heat">${heat()}</div></div>
  <details class="box fold"><summary>How this app teaches<span>Spaced repetition, active recall, interleaving</span></summary><div class="methods">
  <div><h3>Spaced repetition</h3><p>Each card comes back just before you would forget it: 1 day, 3 days, then longer gaps as you get it right.</p></div>
@@ -606,13 +495,13 @@ function viewSubject(id){
  <label for="gtxt">Notes</label><textarea id="gtxt" placeholder="Paste text here…" required></textarea>
  <div class="row2"><label>How many<select id="gn"><option>10</option><option>15</option><option selected>30</option><option>50</option><option>100</option></select></label><label>Topic name<input id="gt" placeholder="e.g. Renal"></label></div>
  <button class="pri" id="gbtn" ${sample?'':'disabled'}>Generate questions</button>${sample?'':'<p class="small" style="margin:0;color:var(--bad)">The generator is not available here. Open the app on claude.ai (in the Claude app or a browser, signed in) to use it.</p>'}<div id="gout"></div></form></div></details>
- <details class="fold" style="margin-top:12px"><summary>${AC&&!AC.admin?'Suggest a question':'Write a card by hand'}<span>${AC&&!AC.admin?'Added for everyone after the admin approves it':'One question at a time'}</span></summary><div class="in">
+ <details class="fold" style="margin-top:12px"><summary>Write a card by hand<span>One question at a time</span></summary><div class="in">
  <form class="panel" id="add">
  <div class="row2"><label>Type<select id="ak"><option value="mcq">Multiple choice</option><option value="cm">Complement multiplu</option><option value="flash">Flashcard</option></select></label><label>Topic<input id="at" required placeholder="e.g. Cardiac"></label></div>
  <label for="aq">Question</label><textarea id="aq" required style="min-height:70px"></textarea>
  <div id="aopts"><label><span id="aol">Options, one per line, correct one first</span><textarea id="ao" style="min-height:96px"></textarea></label></div>
  <div id="aans" class="hide"><label>Answer<textarea id="aa" style="min-height:70px"></textarea></label></div>
- <label>Explanation (optional)<textarea id="ae" style="min-height:60px"></textarea></label><button class="pri">${AC&&!AC.admin?'Send for approval':'Add card'}</button></form></div></details>
+ <label>Explanation (optional)<textarea id="ae" style="min-height:60px"></textarea></label><button class="pri">Add card</button></form></div></details>
  <details class="fold" style="margin-top:12px"><summary>Browse all cards<span>${k.cs.length} in ${esc(keyName(key))}</span></summary><div class="in"><input id="lq" placeholder="Search cards"><div class="lib" id="lib"></div></div></details>
  </section>`}
 function fmtSum(t){let o='',ul=false;const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
@@ -731,12 +620,12 @@ function drawAtlas(){nav();const a=atl.list[atl.i],m=atl.mode,N=a.spots.length,d
  <div class="apanel"><div><span class="chip">${esc(a.t)}</span> <span class="tag">${esc(a.src||'')}</span></div>${panel}</div></div></div>`}
 function atlasAnswer(ok,x,y,pick){const a=atl.list[atl.i];atl.ans={ok,x,y,pick};if(ok)atl.ok++;if(atl.all){atl.tot.n++;if(ok)atl.tot.ok++}logAns(a,ok);drawAtlas()}
 function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
-function render(){if(!loaded){nav();return}if(accState==='join'||accState==='login'){nav();$('#view').innerHTML=joinView();return}if(accState==='wait'){nav();$('#view').innerHTML='<section class="band wrap"><h1>PhysioLike</h1><p class="mute">Signing you in…</p></section>';return}if(atl){drawAtlas();return}if(rc){drawRecall();return}
+function render(){if(!loaded){nav();return}if(atl){drawAtlas();return}if(rc){drawRecall();return}
  if(ses){nav();return}
- nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():route==='admin'?viewAdmin():pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
+ nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
  if(SN[route]&&!pg)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
 function curKey(){const S=SN[route];return S&&S.subs&&sub&&sub!=='toate'?route+':'+sub:route}
-function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'||r==='admin'?r:'today';if(route==='admin'&&AC&&AC.admin)setTimeout(loadAdmin);openSum=null;atl=null;pg=SN[route]&&['atlas','recall','sim'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
+function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'?r:'today';openSum=null;atl=null;pg=SN[route]&&['atlas','recall','sim'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
 function confirmLeave(){return true}
 
 // ---- sessions ----
@@ -811,18 +700,14 @@ ${txt.slice(0,40000)}`,{modelTier:'default'});
  drafts=got;
  out.innerHTML=drafts.length?`<p><strong>${drafts.length} questions ready${drafts.length<n?` (asked for ${n}; try again for more)`:''}.</strong></p><div class="lib">${drafts.map(c=>`<div><span><span class="chip">${esc(c.t)}</span> <span class="mute small">${c.k==='cm'?'complement multiplu':c.k==='mcq'?'multiple choice':'flashcard'}</span><br>${esc(c.q)}</span></div>`).join('')}</div><div class="btns" style="margin-top:10px"><button type="button" class="pri" data-keep>Add all to ${esc(keyName(curKey()))}</button><button type="button" data-drop>Discard</button></div>`:'No usable questions came back. Try a longer passage.';
  b.disabled=false}
-function addMine(cs){if(AC&&!AC.admin&&accState==='in'){propose(cs);return}for(const c of cs){mine.push(c);saveMine(c)}render();toast(cs.length+' card'+(cs.length>1?'s':'')+' added')}
+function addMine(cs){for(const c of cs){mine.push(c);saveMine(c)}render();toast(cs.length+' card'+(cs.length>1?'s':'')+' added')}
 
 // ---- events ----
 function togglePick(i){const c=ses.list[ses.i];if(isCM(c)){const p=ses.pick||[];ses.pick=p.includes(i)?p.filter(x=>x!==i):[...p,i].sort()}else ses.pick=i;draw()}
 document.addEventListener('click',e=>{
  if(atl&&atl.mode==='find'&&!atl.ans&&atl.k<atl.order.length&&!e.target.closest('button')){const box=e.target.closest('#abox');if(box){const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,a=atl.list[atl.i],ar=r.height/r.width,dist=s=>Math.hypot(s.x-x,(s.y-y)*ar),t=atl.order[atl.k];let nb=0;a.spots.forEach((s,j)=>{if(dist(s)<dist(a.spots[nb]))nb=j});atlasAnswer((nb===t&&dist(a.spots[t])<20)||dist(a.spots[t])<6,x,y);return}}
  {const a=e.target.closest('a[data-hsum]');if(a){const t=a.dataset.hsum;setTimeout(()=>{openSum=t;render();const el=document.querySelector('.sum');if(el)el.scrollIntoView({block:'center'})},120)}}
- {const a=e.target.closest('[data-accm]');if(a){e.preventDefault();const m=a.dataset.accm;if(m==='reset'){const em=$('#je')?.value.trim();if(!em){toast('Write your email first');return}window.__fbAuth?.sendPasswordResetEmail(em).then(()=>toast('Password reset email sent')).catch(()=>toast('Could not send the email'))}else{accState=m;accErr='';render()}return}}
- {const r=e.target.closest('tr[data-adm-open]');if(r&&adm){adm.open=adm.open===r.dataset.admOpen?null:r.dataset.admOpen;render();return}}
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.adm){if(d.adm==='reload')loadAdmin();else admDecide(d.u,+d.j,d.adm==='ok');return}
- if(d.signout!==undefined){AC?.signOut?.();return}
  if(d.rc!==undefined){startRecall(d.rc);return}
  if(d.rcq!==undefined){rc=null;render();return}
  if(d.rch!==undefined){rc.hints=true;drawRecall();return}
@@ -862,8 +747,6 @@ document.addEventListener('click',e=>{
  else if(d.del){const i=mine.findIndex(c=>c.id===d.del);if(i>=0){const[c]=mine.splice(i,1);saveMine(c,true);render();toast('Card deleted')}}
 });
 document.addEventListener('submit',e=>{e.preventDefault();
- if(e.target.id==='joinf'){if(window.__fbAuth&&!AC)fbSubmit();else joinAcc($('#jn').value);return}
- if(e.target.id==='ideaf'){sendIdea($('#itxt').value);return}
  if(e.target.id==='simf'){const n=+$('#sn').value,m=Math.max(5,+$('#sm').value||n),pass=+$('#sp').value||5;try{localStorage.setItem('pl_sim',JSON.stringify({n,m,p:pass}))}catch(x){}simOpt={n,m,pass};start('exam',curKey());return}
  if(e.target.id==='gen'&&sample)generate(route,sub);
  if(e.target.id==='add'){const k=$('#ak').value,c={id:'m'+Date.now().toString(36),s:route,...(sub&&sub!=='toate'?{sec:sub}:{}),t:$('#at').value.trim(),k,q:$('#aq').value.trim(),e:$('#ae').value.trim(),src:'mine'};
@@ -880,7 +763,7 @@ document.addEventListener('keydown',e=>{
  else if(c.k==='flash'&&ses.phase==='a'&&n>=1&&n<=4)$(`[data-grade="${n}"]`)?.click();
  else if(e.key==='Enter'||e.key===' '){const b=$('[data-next]')||$('[data-show]')||$('[data-conf="3"]:not(:disabled)')||$('[data-ex]:not(:disabled)');if(b){e.preventDefault();b.click()}}});
 addEventListener('hashchange',onHash);
-onHash();connect();loadFiles();accFirebase();
+onHash();connect();loadFiles();
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(route==='today'&&!ses)render()});
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
