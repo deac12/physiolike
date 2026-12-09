@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PhysioLike">
-<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. Subjects appear as microscope slides with stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
+<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -229,9 +229,49 @@ details.fold .panel{border:0;padding:0}
 .rcgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:16px}.rcgrid h3{margin:0 0 10px}.rcgrid h4{margin:14px 0 6px;font-size:14px}.rcmine{white-space:normal;line-height:1.55;font-size:15px}
 .rci{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;cursor:pointer}.rci input{width:18px;height:18px;margin-top:2px;accent-color:var(--c)}
 @media(max-width:800px){.rcgrid{grid-template-columns:1fr}}
-.grade{font-size:18px;margin:6px 0 4px}.grade b{font-size:26px}.grade.ok b{color:var(--ok)}.grade.no b{color:var(--bad)}
+.sgrade{font-size:18px;margin:6px 0 4px}.sgrade b{font-size:26px}.sgrade.ok b{color:var(--ok)}.sgrade.no b{color:var(--bad)}
 .hs{margin:0 0 16px}.hs input{width:100%;font-size:16px;padding:13px 16px;border-radius:12px}#hsr h3{margin:16px 0 8px;font-size:15px}.hsl{display:grid;gap:6px}.hsl a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}.hsl details{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.hsl summary{cursor:pointer;line-height:1.4}.hsl details p{margin:8px 0 0;line-height:1.5}
 .rem .row2 button{height:44px}
+/* polish 2026-12-09 */
+h1{font-size:clamp(32px,4.6vw,46px);letter-spacing:-.035em}
+.hhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"t p" "b p";gap:12px 48px;align-items:center;padding:8px 0 32px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.hh-t{grid-area:t;align-self:end}.hh-p{grid-area:p}.hh-b{grid-area:b;align-self:start;margin-top:10px}
+.hdate{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mute)}
+.hhero h1{font-size:clamp(38px,5.4vw,58px);line-height:1.02}
+.hhero .mute{margin:14px 0 0;font-size:17px;max-width:34em}
+.hslide{width:100%;max-width:460px;height:auto;display:block;margin-left:auto;filter:drop-shadow(0 10px 24px light-dark(rgba(30,40,60,.08),rgba(0,0,0,.4)))}
+.hs-k{font:500 13px Inter,system-ui,sans-serif;fill:var(--mute)}.hs-n{font:700 46px Inter,system-ui,sans-serif;letter-spacing:-.04em;fill:var(--ink)}.hs-s{font:600 13px Inter,system-ui,sans-serif;fill:var(--ink)}
+button.big{min-height:52px;padding:12px 22px;font-size:16px;border-radius:12px}
+.pri{box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 2px 8px color-mix(in srgb,var(--c) 28%,transparent)}
+.hhero .pri{--c:var(--all)}
+.hs{position:relative}.hs>svg{position:absolute;left:16px;top:15px;width:20px;height:20px;color:var(--mute);pointer-events:none}.hs input{padding-left:46px;background:var(--panel);border-color:transparent;transition:background .15s,border-color .15s}.hs input:focus{background:var(--bg);border-color:var(--line)}
+.htiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.htiles .mode{min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;align-items:center;padding:18px}
+.htiles .mode .ic{grid-row:1/4;margin:0;width:40px;height:40px;border-radius:12px}.htiles .mode em{padding-top:6px;margin:0}
+.slide{border-radius:18px}.slide svg{transition:transform .4s}.slide:hover svg{transform:rotate(8deg) scale(1.04)}
+.shero{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg))}
+.shero h1::before{display:none}.shero h1 svg{width:56px;height:56px;flex:none;margin-right:2px}
+.shero .figs{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.mode{border-radius:18px;transition:transform .15s,box-shadow .15s,border-color .15s}.mode:hover:not(:disabled){border-color:color-mix(in srgb,var(--c) 30%,var(--line))}
+.mode.go{background:var(--c);border-color:var(--c);color:var(--onc)}.mode.go .ic{background:color-mix(in srgb,var(--onc) 20%,transparent);color:var(--onc)}.mode.go span{color:color-mix(in srgb,var(--onc) 85%,transparent)}.mode.go em{color:var(--onc)}
+.list,.box,details.fold,.exam,.panel,.apanel{border-radius:18px}
+.topic{transition:background .15s}.topic:hover{background:color-mix(in srgb,var(--c) 3%,var(--bg))}
+.chip{background:color-mix(in srgb,var(--c) 11%,var(--bg))}
+#view:has(#ses){background:linear-gradient(180deg,var(--tint),var(--bg) 70%);min-height:calc(100svh - 61px)}
+.card{border-radius:24px;border-color:color-mix(in srgb,var(--c) 14%,var(--line))}
+.opt{border-radius:14px;padding:14px 16px;transition:background .12s,border-color .12s,transform .12s}.opt:active:not(:disabled){transform:scale(.995)}
+.opt b{width:30px;height:30px;font-size:14px;font-weight:700}
+.sbar .bar{height:6px}.sbar .bar i{background:var(--c)}
+.exam .cd b{font-size:42px}
+.heat i{border-radius:4px}
+@media(max-width:800px){.hhero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "b";gap:20px;padding-bottom:24px}.hslide{margin:0 auto}.htiles{grid-template-columns:repeat(3,minmax(0,1fr))}.htiles .mode{grid-template-columns:minmax(0,1fr);padding:14px;gap:2px}.htiles .mode .ic{grid-row:auto;margin-bottom:8px;width:36px;height:36px}.htiles .mode span{display:none}.htiles .mode strong{font-size:15px}.htiles .mode em{font-size:13px;padding-top:2px}}
+@media(max-width:600px){.hh-b{display:grid;grid-template-columns:minmax(0,1fr)}.hh-b .big{width:100%}.hhero .mute{font-size:16px}
+.slides{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.slide{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}.slide svg{width:58px;height:58px}.slide .lab strong{font-size:15px}
+.modes{gap:8px}.modes .mode{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:14px 16px;min-height:0}.modes .mode .ic{grid-row:1/3;margin:0;width:38px;height:38px}.modes .mode strong{grid-column:2;font-size:16px}.modes .mode span{grid-column:2;font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.modes .mode em{grid-column:3;grid-row:1/3;padding:0;margin:0;font-size:13px;white-space:nowrap}
+.modes .mode.go{padding:18px 16px}.modes .mode.go span{-webkit-line-clamp:2}
+details.fold>summary span{display:none}details.fold>summary{padding:16px 18px}
+.shero h1 svg{width:44px;height:44px}.htiles{gap:8px}.modes .mode:not(.go) span{display:none}}
+details.fold.box{padding:0}.exams{align-items:start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -405,16 +445,26 @@ function installBlock(){if(!/github\.io$/.test(location.hostname)||matchMedia('(
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
  return `<div class="box inst"><div><strong>Install PhysioLike on your phone</strong><p class="mute small" style="margin:4px 0 0">${instEv?'It opens like an app and works offline.':ios?'In Safari, tap the Share button, then <b>Add to Home Screen</b>. It opens like an app and works offline.':'In Chrome, open the ⋮ menu and tap <b>Add to Home screen</b> or <b>Install app</b>. It opens like an app and works offline.'}</p></div><div class="btns">${instEv?'<button class="pri" data-inst="1">Install</button>':''}<button class="ghost" data-inst="0">Hide</button></div></div>`}
 function LS_get(k){try{return localStorage.getItem('pl_'+k)}catch(e){return null}}
+function heroSlide(dn,left){const tot=dn+left,f=tot?dn/tot:1,C=['physiology','pathophysiology','pharmacology','histology'];let sd=4242;const r=()=>(sd=sd*16807%2147483647)/2147483647;let cells='';const N=46;
+ for(let i=0;i<N;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*54,x=272+Math.cos(a)*d,y=80+Math.sin(a)*d,rx=6+r()*5,ry=4.5+r()*4,ro=Math.round(r()*180),on=i<Math.round(f*N),c=C[i%4];
+  cells+=on?`<g transform="rotate(${ro} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="var(--${c})" opacity=".4"/><circle cx="${(x+1).toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="light-dark(#3b2a7a,#c9bbff)" opacity=".85"/></g>`:`<g transform="rotate(${ro} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="var(--mute)" fill-opacity=".09" stroke="var(--mute)" stroke-opacity=".22"/><circle cx="${(x+1).toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="var(--mute)" opacity=".3"/></g>`}
+ return `<svg class="hslide" viewBox="0 0 400 160" role="img" aria-label="${dn} answers today, ${left} cards left"><defs><clipPath id="hsc"><circle cx="272" cy="80" r="62"/></clipPath><linearGradient id="hsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="light-dark(#f4f7f9,#1a1d24)"/><stop offset="1" stop-color="light-dark(#e9eef2,#14171d)"/></linearGradient></defs>
+ <rect x="1" y="1" width="398" height="158" rx="10" fill="url(#hsg)" stroke="var(--line)"/><rect x="1" y="1" width="128" height="158" rx="10" fill="light-dark(#ffffff,#22252d)" stroke="var(--line)"/><rect x="120" y="1" width="9" height="158" fill="light-dark(#ffffff,#22252d)"/><path d="M129 1v158" stroke="var(--line)"/>
+ <text x="20" y="38" class="hs-k">Today</text><text x="20" y="92" class="hs-n">${dn}</text><text x="20" y="114" class="hs-k">answers</text><text x="20" y="140" class="hs-s">${left} left</text>
+ <circle cx="272" cy="80" r="62" fill="light-dark(#fbfcfd,#101217)"/><g clip-path="url(#hsc)">${cells}</g><circle cx="272" cy="80" r="62" fill="none" stroke="var(--line)"/>
+ <circle cx="272" cy="80" r="70" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="272" cy="80" r="70" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${(f*100).toFixed(1)} 100" transform="rotate(-90 272 80)" ${f?'':'opacity="0"'}/></svg>`}
 function viewToday(){
  const t=counts('all'),sampleOnly=!shared.length,still=cardsOf('all').filter(stillW).length,ic=d=>`<i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
- return `<section class="band wrap"><h1>Home</h1><p class="mute">${t.due} due · ${t.nw} new · ${streak()} day streak · 7-day accuracy ${acc('all')}</p>
+ const dn=(stats.days[today()]||{}).n||0,left=t.due+Math.min(t.nw,20),hr=new Date().getHours(),DW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'],nd=new Date();
+ return `<section class="band wrap"><div class="hhero"><div class="hh-t"><p class="hdate">${DW[nd.getDay()]}, ${nd.getDate()} ${MF[nd.getMonth()]}</p><h1>${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}</h1><p class="mute">${left?`${left} cards are waiting today. ${t.due?`${t.due} due for review, the rest new.`:'All of them are new.'}`:'Nothing left for today. A quiz still helps.'} ${streak()?`${streak()} day streak.`:''}</p></div>
+ <div class="hh-p">${heroSlide(dn,left)}</div>
+ <div class="hh-b btns"><button class="pri big" data-go="review" data-s="all">${left?`Start today's review · ${left}`:'Review again'}</button></div></div>
  ${installBlock()}
- <div class="hs"><input id="hsq" type="search" placeholder="Search topics, questions, slide structures…" autocomplete="off"><div id="hsr"></div></div>
+ <div class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="hsq" type="search" placeholder="Search topics, questions, slides…" autocomplete="off" aria-label="Search"><div id="hsr"></div></div>
  <div class="htiles">
- <button class="mode go" data-go="review" data-s="all" style="--tc:var(--all)">${ic('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/>')}<strong>Today's review</strong><span>Due cards plus new ones, all subjects mixed.</span><em>${t.due+Math.min(t.nw,20)} cards →</em></button>
- <button class="mode" data-go="exam" data-s="all" style="--tc:var(--all)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
- <a class="mode" href="#mistakes" style="--tc:var(--bad)">${ic('<path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.1"/>')}<strong>Mistakes</strong><span>Every question you got wrong, with answers.</span><em>${still} still wrong →</em></a>
- <a class="mode" href="#stats" style="--tc:var(--all)">${ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<strong>Stats</strong><span>Progress per topic and past mock exams.</span><em>${streak()} day streak →</em></a>
+ <a class="mode" href="#mistakes" style="--tc:var(--bad)">${ic('<path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.1"/>')}<strong>Mistakes</strong><span>Every question you got wrong, with answers.</span><em>${still?still+' to fix':'Open'} →</em></a>
+ <a class="mode" href="#stats" style="--tc:var(--pharmacology)">${ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<strong>Stats</strong><span>Progress per topic and past mock exams.</span><em>Open →</em></a>
+ <button class="mode" data-go="exam" data-s="all" style="--tc:var(--histology)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mixed mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
  </div>
  <div class="hsec"><h2>Subjects</h2><div class="slides">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}${s.subs?'-'+s.subs[0].id:''}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div></div>
  <div class="hsec">${examBlock()}</div>
@@ -431,7 +481,7 @@ function viewSubject(id){
  const S=SN[id],key=S.subs&&sub&&sub!=='toate'?id+':'+sub:id,k=counts(key),topics={};
  for(const c of k.cs)(topics[c.t]||(topics[c.t]=[])).push(c);
  const mcq=k.cs.filter(isChoice).length,ncm=k.cs.filter(isCM).length;
- return `<section class="hero band"><div class="wrap row"><div><h1>${S.name}</h1><p class="mute">${S.blurb}</p>${S.subs?`<div class="subs" role="tablist">${S.subs.map(u=>`<a role="tab" href="#${id}-${u.id}" class="${sub===u.id?'on':''}">${u.name}</a>`).join('')}</div>`:''}${(e=>e?`<p class="examtag"><span class="dot"></span>${esc(e.name)} on ${fmtD(e.date)} · <strong>${daysTo(e.date)} days left</strong></p>`:'')(examOf(key))}</div>
+ return `<section class="hero band shero"><div class="wrap row"><div><h1>${specimen(97+SUBJ.indexOf(S)*1013,id)}${S.name}</h1><p class="mute">${S.blurb}</p>${S.subs?`<div class="subs" role="tablist">${S.subs.map(u=>`<a role="tab" href="#${id}-${u.id}" class="${sub===u.id?'on':''}">${u.name}</a>`).join('')}</div>`:''}${(e=>e?`<p class="examtag"><span class="dot"></span>${esc(e.name)} on ${fmtD(e.date)} · <strong>${daysTo(e.date)} days left</strong></p>`:'')(examOf(key))}</div>
  <div class="figs"><div><strong>${k.due}</strong>due now</div><div><strong>${k.nw}</strong>new cards</div><div><strong>${k.m}%</strong>mastered</div><div><strong>${acc(id)}</strong>accuracy, 7 days</div></div></div></section>
  <section class="band wrap"><div class="modes">
  <button class="mode go" data-go="review" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></i><strong>Daily review</strong><span>${examOf(key)?`Due cards plus today's new ones, paced to cover everything before ${esc(examOf(key).name)}.`:'Spaced repetition of due cards plus up to 15 new ones.'}</span><em>${k.due+Math.min(k.nw,newLim(key))} cards →</em></button>
@@ -626,7 +676,7 @@ function summary(){
  for(const x of r){const k=x.c.t;(by[k]||(by[k]={n:0,ok:0})).n++;if(x.ok)by[k].ok++}
  const miss=r.filter(x=>!x.ok),mins=Math.round((Date.now()-ses.t0)/6e4),hasCM=r.some(x=>isCM(x.c)),P=r.reduce((n,x)=>n+(x.pts??(x.ok?1:0)),0),PM=r.reduce((n,x)=>n+(x.pts!==undefined?maxOf(x.c):1),0);
  if(ses.mode==='exam'&&!ses.logged&&r.length){(stats.exams||(stats.exams=[])).push({t:Date.now(),k:String(ses.s),p:pct(hasCM?P:ok,hasCM?PM:r.length),n:r.length,...(ses.sim?{sim:1,g:simGrade(P,PM)}:{})});ses.logged=1;saveStats()}
- $('#view').innerHTML=`<div id="ses"><article class="card enter"><div class="score"><h1>${r.length?pct(hasCM?P:ok,hasCM?PM:r.length)+'%':'Done'}</h1>${ses.sim&&r.length?(g=>`<p class="grade ${g>=ses.sim.pass?'ok':'no'}">Estimated grade <b>${g.toFixed(2)}</b> · ${g>=ses.sim.pass?'pass':'below the pass mark of '+ses.sim.pass}</p>`)(simGrade(P,PM)):''}<p class="mute" style="margin:0">${hasCM?`${P} of ${PM} points · ${ok} of ${r.length} fully correct`:`${ok} of ${r.length} correct`} · ${mins} min · ${(ses.sim?'Exam simulation':MODES[ses.mode])}</p></div>
+ $('#view').innerHTML=`<div id="ses"><article class="card enter"><div class="score"><h1>${r.length?pct(hasCM?P:ok,hasCM?PM:r.length)+'%':'Done'}</h1>${ses.sim&&r.length?(g=>`<p class="sgrade ${g>=ses.sim.pass?'ok':'no'}">Estimated grade <b>${g.toFixed(2)}</b> · ${g>=ses.sim.pass?'pass':'below the pass mark of '+ses.sim.pass}</p>`)(simGrade(P,PM)):''}<p class="mute" style="margin:0">${hasCM?`${P} of ${PM} points · ${ok} of ${r.length} fully correct`:`${ok} of ${r.length} correct`} · ${mins} min · ${(ses.sim?'Exam simulation':MODES[ses.mode])}</p></div>
  <div class="list">${Object.entries(by).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>`<div class="topic" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;padding-right:18px"><strong>${esc(t)}</strong><div class="bar"><i style="width:${pct(v.ok,v.n)}%"></i></div><span class="n">${v.ok}/${v.n}</span></div>`).join('')}</div>
  ${ses.mode==='exam'&&r.length?`<div class="rvf"><h2>Your answers</h2><div class="seg" role="tablist"><button class="${ses.rvAll===false?'':'on'}" data-rvall="1">All ${r.length}</button><button class="${ses.rvAll===false?'on':''}" data-rvall="0">Wrong ${miss.length}</button></div></div><div class="res">${r.map((x,i)=>ses.rvAll===false&&x.ok?'':revItem(x,i)).join('')}</div>`:miss.length?`<h2>Review what you missed</h2><div class="res">${miss.map(x=>`<div class="miss"><strong>${esc(x.c.q)}</strong><p style="margin:6px 0 0">${isCM(x.c)?`<span class="cml">${x.c.o.map((o,i)=>{const a=x.c.a.includes(i),y=(x.pick||[]).includes(i);return `<span class="${a&&y?'ok':a?'mi':y?'no':''}">${L(i)}. ${esc(o)}${a&&!y?' (missed)':!a&&y?' (wrong)':''}</span>`}).join('')}</span>${x.pick==null?'Not answered · 0 / 5':`${x.pts} / 5 points`}`:x.c.k==='mcq'?`${x.pick!==null?`You: ${esc(x.c.o[x.pick])}<br>`:''}Answer: <strong>${esc(x.c.o[x.c.a])}</strong>`:esc(x.c.a)}</p>${x.c.e&&isChoice(x.c)?`<p class="mute small" style="margin:6px 0 0">${esc(x.c.e)}</p>`:''}</div>`).join('')}</div>`:''}
  <div class="btns">${miss.length?'<button class="pri" data-retry>Retry the missed ones</button>':''}<button data-quit>Back to ${ses.s==='all'?'Today':esc(keyName(ses.s))}</button></div></article></div>`;scrollTo(0,0)}
