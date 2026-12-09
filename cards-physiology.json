@@ -1704,5 +1704,2336 @@
 "q": "Ce factori influențează timpul de reacție?",
 "a": "Stimulul (intensitate, tip: vizual mai rapid decât auditiv sau tactil); condițiile (antrenamentul îl scurtează; oboseala, boala, frigul, altitudinea, alcoolul, Diazepam, Fenobarbital, cocaina îl lungesc); subiectul (vârstă, sex: bărbații mai rapizi, atenție, emoții).",
 "src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "mmxf9m1th0x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre axonii mielinizați sunt corecte?",
+"e": "Mielina izolează axonul, iar activitatea electrică este limitată la noduri, unde densitatea canalelor de Na+ este mare, ceea ce determină conducerea saltatorie. Fibrele cu diametru mai mare conduc mai rapid, iar regiunile internodale au puține canale de Na+.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Teaca de mielină acționează ca izolator electric al axonului",
+"Canalele de Na+ voltaj-dependente sunt concentrate la nodurile Ranvier",
+"Potențialul de acțiune „sare” de la un nod la altul",
+"La același grad de mielinizare, fibrele cu diametru mai mic conduc mai rapid",
+"Membrana axonală internodală are o densitate mare de canale de Na+"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9m1ti0x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "De ce potențialul de membrană de repaus este apropiat de potențialul de echilibru al potasiului?",
+"e": "În repaus, permeabilitatea membranei este cea mai mare pentru K+, deci potențialul de membrană tinde spre potențialul de echilibru al K+.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Pentru că membrana are în repaus cea mai mare permeabilitate pentru K+",
+"Pentru că pompa Na+/K+ generează singură potențialul de repaus",
+"Pentru că membrana este impermeabilă la toți ionii",
+"Pentru că Na+ are cea mai mare permeabilitate în repaus"
+],
+"a": 0
+},
+{
+"id": "mmxf9m1ti0x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre transportul axonal sunt corecte?",
+"e": "Microtubulii orientați cu capătul (+) spre terminații susțin transportul în ambele sensuri. Virusul rabic folosește transportul retrograd, iar HSV reactivat se întoarce anterograd spre piele sau mucoase.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Se realizează de-a lungul microtubulilor",
+"Transportul anterograd merge dinspre soma spre terminațiile axonale",
+"Transportul retrograd duce componente uzate spre lizozomii din corpul celular",
+"Virusul rabic ajunge în SNC prin transport anterograd",
+"Virusul herpes simplex reactivat este transportat anterograd spre periferie"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9m1ti0x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Un trasor injectat într-o regiune cerebrală este preluat de terminațiile axonale și ajunge în corpurile celulare din altă regiune. Ce tip de conexiuni evidențiază acest lucru?",
+"e": "Trasorul preluat de terminații și transportat retrograd spre soma marchează neuronii care proiectează către locul injectării, deci conexiunile aferente.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Conexiuni aferente, prin trasare retrogradă",
+"Conexiuni eferente, prin trasare anterogradă",
+"Conexiuni eferente, prin trasare retrogradă",
+"Conexiuni aferente, prin trasare anterogradă"
+],
+"a": 0
+},
+{
+"id": "mmxf9m1ti0x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "flash",
+"q": "Ce este integrarea sinaptică (dendritică)?",
+"e": "Un singur EPSP (1-2 mV) nu atinge pragul, deci decizia rezultă din combinarea dinamică a intrărilor.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Procesarea intrărilor sinaptice multiple, excitatorii și inhibitorii, la nivelul membranelor somatice și dendritice, care determină dacă neuronul se depolarizează suficient pentru a genera unul sau mai multe potențiale de acțiune."
+},
+{
+"id": "mmxf9m1ti0x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "De ce o sinapsă situată distal pe dendrită influențează mai puțin potențialul somatic decât una proximală?",
+"e": "Majoritatea dendritelor nu au canale rapide de Na+ și conduc pasiv, cu descreștere exponențială a semnalului.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Semnalul se propagă electrotonic și scade exponențial cu distanța",
+"Dendritele conțin canale rapide de Na+ care amplifică semnalul proximal",
+"Sinapsele distale eliberează mai puțin neurotransmițător",
+"Potențialul de acțiune dendritic se propagă fără diminuare"
+],
+"a": 0
+},
+{
+"id": "mmxf9m1ti0x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre EPSP, IPSP și sumare sunt corecte?",
+"e": "Potențialele postsinaptice sunt de 1-2 mV, iar pragul este cu 10-20 mV mai sus, deci o singură sinapsă nu e suficientă. Durata lungă permite sumare temporală, iar durata scurtă impune coincidența.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"EPSP depolarizează membrana postsinaptică spre prag",
+"IPSP hiperpolarizează membrana și scade probabilitatea unui potențial de acțiune",
+"O singură sinapsă excitatorie activată poate de obicei declanșa un potențial de acțiune",
+"Sumarea temporală este favorizată de potențiale postsinaptice cu durată mai lungă",
+"Detectarea de coincidență apare când potențialele postsinaptice sunt de durată scurtă"
+],
+"a": [
+0,
+1,
+3,
+4
+]
+},
+{
+"id": "mmxf9m1ti0x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "flash",
+"q": "Unde se generează potențialul de acțiune într-un neuron și de ce depinde declanșarea lui?",
+"e": "Perturbațiile electrice din dendrite și soma se propagă electrotonic până la hilul axonic, unde se generează potențialul de acțiune ce este apoi condus activ.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Se generează la hilul (segmentul inițial) axonal, dacă depolarizarea ajunge acolo la valoarea de prag."
+},
+{
+"id": "mmxf9m1ti0x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele evenimente fac parte din transmisia sinaptică chimică?",
+"e": "Secvența include intrarea Ca2+, exocitoza veziculelor, difuzia și legarea de receptori. Eliberarea depinde de creșterea Ca2+ citosolic.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Depolarizarea terminalului presinaptic și intrarea Ca2+",
+"Fuziunea veziculelor sinaptice cu membrana presinaptică",
+"Difuzia transmițătorului prin fanta sinaptică",
+"Legarea transmițătorului de receptori postsinaptici",
+"Eliberarea transmițătorului independent de Ca2+"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9m1ti0x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Care este diferența esențială dintre receptorii ionotropici și cei metabotropici?",
+"e": "Receptorii ionotropici mediază transmisia rapidă (1-20 ms), iar cei metabotropici sunt cuplați la sisteme de mesageri secunzi ce modulează conductanțe sau metabolismul.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Cei ionotropici sunt canale controlate de ligand cu răspuns rapid; cei metabotropici acționează prin mesageri secunzi",
+"Cei ionotropici acționează prin mesageri secunzi; cei metabotropici sunt canale",
+"Doar cei metabotropici produc EPSP",
+"Cei ionotropici produc efecte lente de ordinul minutelor"
+],
+"a": 0
+},
+{
+"id": "mmxf9m1ti0x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Despre inhibitorii acetilcolinesterazei, care afirmații sunt corecte?",
+"e": "Acetilcolina este degradată prin hidroliză de acetilcolinesteraza extracelulară, nu recaptată, deci inhibarea enzimei prelungește efectul ei.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fizostigmina și neostigmina o inhibă reversibil",
+"Organofosfații și sarinul o inhibă ireversibil",
+"Pot ameliora temporar simptomele din miastenia gravis",
+"Acetilcolina este eliminată din fantă în principal prin reabsorbție în terminal",
+"Inhibarea prelungește acțiunea acetilcolinei în fantă"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9m1ti0x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Care este mecanismul prin care fluoxetina își exercită efectul antidepresiv?",
+"e": "Transportorii de reabsorbție (simport Na+-neurotransmițător) elimină serotonina din fantă; blocarea lor prelungește semnalizarea serotoninergică.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Blochează transportorul de serotonină, reducând reabsorbția",
+"Inhibă acetilcolinesteraza",
+"Blochează canalele de Na+ voltaj-dependente",
+"Clivează proteine ale exocitozei"
+],
+"a": 0
+},
+{
+"id": "mmxf9m1ti0x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care sunt mecanismele prin care cocaina acționează?",
+"e": "Cocaina blochează transportorii monoaminelor și canalele de Na+, de unde efectul de recompensă, anestezia locală și riscul aritmogen.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Inhibă transportorii pentru noradrenalină, serotonină și dopamină",
+"Prin blocarea recaptării dopaminei prelungește semnalizarea în sistemul de recompensă",
+"Blochează canalele de Na+ voltaj-dependente, cu efect anestezic local",
+"Poate provoca aritmii prin blocarea canalelor de Na+ cardiace",
+"Activează acetilcolinesteraza"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9m1ti0x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Care este efectul toxinei botulinice la nivelul sinapsei?",
+"e": "Componentele toxinei sunt peptidaze care clivează proteinele exocitozei, rezultând paralizie flască. Blocarea eliberării glicinei este mecanismul toxinei tetanice.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Clivează proteine implicate în exocitoză (sinaptobrevine, sintaxine) și blochează eliberarea de acetilcolină",
+"Blochează eliberarea de glicină din interneuronii inhibitori",
+"Inhibă ireversibil acetilcolinesteraza",
+"Blochează reabsorbția acetilcolinei"
+],
+"a": 0
+},
+{
+"id": "mmxf9m1ti0x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "flash",
+"q": "Cum explici hiperexcitabilitatea reflexă și spasmele din tetanos?",
+"e": "Pierderea inhibiției glicinergice demască excitația motorie, spre deosebire de botulism, unde este blocată eliberarea de acetilcolină.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Toxina tetanică împiedică selectiv eliberarea glicinei din interneuronii inhibitori medulari, deci se pierde inhibiția și apar hiperexcitabilitate reflexă și spasme violente (trismus, opistotonus)."
+},
+{
+"id": "mmxf9mks315x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre dendrite și conducerea electrotonică sunt corecte?",
+"e": "Dendritele conduc pasiv, cu atenuare, spre corpul celular, și nu au canale rapide de Na+. Propagarea fără diminuare este caracteristică axonului.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Majoritatea dendritelor nu posedă canale rapide de sodiu și nu generează potențiale de acțiune",
+"Modificarea de potențial se propagă electrotonic cu descreștere exponențială cu distanța",
+"Dendritele conduc semnalele în direcție celulipetală",
+"Potențialele de acțiune se propagă în dendrite fără atenuare, ca în axon",
+"Spinii dendritici sunt elementele postsinaptice ale majorității sinapselor excitatorii din SNC"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9mks315x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre sumarea sinaptică sunt corecte?",
+"e": "Potențialul de repaus e cu 10-20 mV sub prag, deci e nevoie de sumare. IPSP hiperpolarizează și îndepărtează membrana de prag.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Un EPSP izolat de 1-2 mV nu aduce de obicei neuronul la prag",
+"Dacă potențialul postsinaptic are durată lungă, sumarea temporală poate avea loc pe o perioadă extinsă",
+"Potențialele postsinaptice de scurtă durată favorizează detectarea de coincidență",
+"Sinapsele inhibitorii sunt mai abundente pe corpul celular",
+"Un IPSP apropie potențialul de membrană de prag"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9mks315x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre sinapsele Gray tip 1 și tip 2 sunt corecte?",
+"e": "Sinapsa asimetrică cu vezicule rotunde este de obicei excitatorie; cea simetrică cu vezicule aplatizate este de obicei inhibitorie.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Tipul 1 are densitate postsinaptică mai groasă (asimetrică)",
+"Tipul 1 conține de obicei vezicule mici, rotunde",
+"Tipul 1 mediază de obicei efect excitator",
+"Tipul 2 are densități pre- și postsinaptice aproximativ egale (simetrică)",
+"Tipul 2 mediază de obicei efect excitator"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9mks315x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre recaptarea neurotransmițătorilor sunt corecte?",
+"e": "Recaptarea e condusă de gradientul de Na+. Acetilcolina este eliminată prin hidroliză enzimatică, nu prin recaptare.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Este cel mai utilizat mecanism de eliminare a transmițătorului din fantă",
+"Transportorii pentru GABA, noradrenalină, dopamină și serotonină fac simport cu Na+",
+"Gradientul electrochimic al Na+ furnizează energia pentru captare",
+"Acetilcolina este eliminată în principal prin recaptare",
+"Fiecare transportor are 12 domenii transmembranare"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9mks315x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre receptorii GABA-A sinaptici și extrasinaptici sunt corecte?",
+"e": "Receptorii extrasinaptici diferă prin subtip și subunități, deci au proprietăți și sensibilitate farmacologică distincte.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Cei sinaptici mediază inhibiție fazică, de scurtă durată",
+"Cei extrasinaptici pot produce inhibiție tonică susținută",
+"Benzodiazepinele potențează inhibiția fazică",
+"Benzodiazepinele au efect redus sau absent asupra inhibiției tonice mediate de anumiți receptori extrasinaptici",
+"Receptorii extrasinaptici au întotdeauna aceeași compoziție în subunități ca cei sinaptici"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9mks315x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "De ce conducerea saltatorie într-un axon mielinizat este mai rapidă decât într-un axon nemielinizat de același diametru?",
+"e": "Mielina izolează axonul, iar activitatea electrică e limitată la noduri, bogate în canale de Na+, spre care curentul difuzează cu atenuare minimă.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Mielina crește densitatea canalelor de K+ de-a lungul întregului axon",
+"Curentul ionic traversează membrana doar la nodurile Ranvier, iar depolarizarea se transmite cu pierderi mici între noduri",
+"Mielina mărește capacitatea membranei de a stoca sarcină",
+"Potențialul de acțiune are amplitudine mai mare la axonii mielinizați"
+],
+"a": 1
+},
+{
+"id": "mmxf9mks315x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Ce rol are Ca2+ în transmisia sinaptică chimică?",
+"e": "Depolarizarea presinaptică deschide canale de Ca2+, iar creșterea Ca2+ citosolic declanșează fuziunea veziculelor cu membrana.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Se leagă de receptorii postsinaptici ionotropici pentru a-i deschide",
+"Intră în terminalul presinaptic și declanșează exocitoza veziculelor andocate",
+"Este cotransportat cu neurotransmițătorul la recaptare",
+"Hidrolizează neurotransmițătorul din fantă"
+],
+"a": 1
+},
+{
+"id": "mmxf9mks315x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Un pacient cu miastenia gravis se ameliorează temporar după un inhibitor reversibil al colinesterazei. Care este mecanismul?",
+"e": "Inhibarea acetilcolinesterazei împiedică hidroliza ACh, care rămâne mai mult în fantă și stimulează mai eficient receptorii.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Crește sinteza de receptori nicotinici",
+"Crește eliberarea veziculară de acetilcolină",
+"Crește persistența acetilcolinei în fantă, prelungind acțiunea ei asupra receptorilor",
+"Blochează recaptarea acetilcolinei în terminal"
+],
+"a": 2
+},
+{
+"id": "mmxf9mks315x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Virusul rabic ajunge de la terminațiile nervoase periferice la SNC prin:",
+"e": "Virusul rabic folosește transportul retrograd, dinspre terminații spre corpul celular.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"transport anterograd rapid pe microtubuli",
+"transport retrograd axonal",
+"conducere electrotonică în dendrite",
+"difuzie prin fanta sinaptică în sânge"
+],
+"a": 1
+},
+{
+"id": "mmxf9mks315x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Care fibre nervoase conduc cel mai rapid și inervează fibrele musculare scheletice extrafuzale?",
+"e": "Fibrele Aα au diametrul cel mai mare (13-20 μm) și viteza de 70-120 m/s, fiind motoneuronii alfa.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fibrele Aα",
+"Fibrele Aδ",
+"Fibrele B",
+"Fibrele C"
+],
+"a": 0
+},
+{
+"id": "mmxf9mks315x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "mcq",
+"q": "Care este rolul receptorilor presinaptici de tip α2-adrenergic?",
+"e": "Receptorii presinaptici inhibă în general eliberarea transmițătorului, prevenind acumularea excesivă în fantă.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Cresc eliberarea de noradrenalină prin feedback pozitiv",
+"Inhibă eliberarea transmițătorului printr-un feedback negativ",
+"Degradează noradrenalina din fantă",
+"Realizează recaptarea noradrenalinei"
+],
+"a": 1
+},
+{
+"id": "mmxf9mks315x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "flash",
+"q": "Ce este conducerea celulifugă și care structură o realizează?",
+"e": "Axonul este specializat pentru conducerea excitației spre terminații, iar dendritele transmit semnalele spre soma.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Conducerea potențialelor de acțiune dinspre corpul celular spre terminațiile axonale, realizată de axon. Dendritele conduc în sens opus (celulipetal)."
+},
+{
+"id": "mmxf9mks315x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "flash",
+"q": "Ce sunt corpusculii Nissl și ce funcție reflectă?",
+"e": "Proteinele sintetizate în soma sunt apoi livrate axonului prin transport axonal.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Aglomerări de reticul endoplasmatic rugos și ribozomi liberi din neuroni; reflectă rolul corpului celular ca principal centru biosintetic, unde se sintetizează majoritatea proteinelor neuronale."
+},
+{
+"id": "mmxf9mks315x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "flash",
+"q": "Cum acționează toxina botulinică și cea tetanică la nivel molecular, și de ce efectele clinice sunt opuse?",
+"e": "Efectul depinde de tipul de neuron afectat: motor excitator versus interneuron inhibitor.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Ambele clivează proteine implicate în exocitoză. Botulinica blochează eliberarea acetilcolinei la placa motorie (paralizie flască), iar cea tetanică blochează eliberarea glicinei din interneuronii inhibitori medulari (hiperexcitabilitate, spasme)."
+},
+{
+"id": "mmxf9mn4729x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 1. Neuronul si conducerea, Sinapsa",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre clasificarea fibrelor nervoase periferice și viteza de conducere sunt corecte?",
+"e": "Fibrele C sunt nemielinizate și lente; Aγ inervează fusurile musculare (intrafuzal); B sunt preganglionare autonome mielinizate; diametrul mai mare crește viteza. Fibrele Aδ sunt mielinizate, deci afirmația finală este falsă.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fibrele C sunt nemielinizate și conduc cel mai lent (aproximativ 0,5-2 m/s)",
+"Fibrele Aγ inervează fibrele musculare intrafuzale",
+"Fibrele B sunt fibre autonome preganglionare mielinizate",
+"La același grad de mielinizare, fibrele cu diametru mai mare conduc mai rapid",
+"Fibrele Aδ sunt nemielinizate și transmit căldura"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9q7cg0x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre receptorul NMDA al glutamatului, următoarele afirmații sunt adevărate:",
+"e": "NMDA este permeabil la Ca2+, blocat de Mg2+ dependent de voltaj, iar deblocarea necesită depolarizare plus glutamat, deci detectează coincidența activității pre- și postsinaptice. Efectele rapide sunt mediate de AMPA/kainat, canale cationice Na+/K+.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Este foarte permeabil la Ca2+",
+"La potențial de repaus canalul este blocat de Mg2+",
+"Deschiderea canalului necesită legarea glutamatului și depolarizarea membranei postsinaptice",
+"Mediază în principal efectele sinaptice foarte rapide, fiind permeabil doar la K+",
+"Funcționează ca detector de coincidență"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9q7cg0x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "În potențierea pe termen lung (LTP) au loc următoarele procese:",
+"e": "Ca2+ activează CaMKII, care fosforilează AMPA; NO sintetizat din arginină difuzează retrograd și crește cGMP prin guanilat ciclază, mărind eliberarea de glutamat. cGMP crește, nu scade.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Influx de Ca2+ prin receptorii NMDA",
+"Activarea protein kinazei II dependente de Ca2+-calmodulină",
+"Fosforilarea receptorilor AMPA, care facilitează transmiterea sinaptică",
+"Sinteza de NO din arginină, care difuzează către terminația presinaptică",
+"Scăderea cGMP presinaptic, ceea ce reduce eliberarea de glutamat"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9q7cg0x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre receptorii GABAA:",
+"e": "Bicuculina este antagonist competitiv; picrotoxina este cea care blochează canalul (necompetitiv). Celelalte afirmații sunt corecte.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Sunt canale ionice pentamerice, din aceeași clasă structurală cu receptorii nicotinici",
+"Sunt selectiv permeabili la Cl-",
+"Benzodiazepinele potențează efectul GABA legându-se la un loc adițional",
+"Bicuculina este un antagonist necompetitiv care blochează canalul de clorură",
+"Muscimolul este un agonist"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9q7cg0x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Astrocitele contribuie la homeostazia SNC prin:",
+"e": "Astrocitele reglează K+, glutamatul, pH-ul și apa (AQP4). LCR este produs în mare parte de plexurile coroide acoperite de celule ependimare.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Captarea excesului de K+ extracelular",
+"Captarea glutamatului și transformarea lui în glutamină",
+"Limitarea variațiilor pH-ului extracelular",
+"Aquaporina-4 la nivelul terminațiilor perivasculare",
+"Sinteza lichidului cefalorahidian la nivelul plexurilor coroide"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9q7cg0x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Care dintre următoarele structuri sunt organe circumventriculare, unde bariera hematoencefalică este permeabilă?",
+"e": "Aceste regiuni au receptori care detectează modificări ale compoziției sângelui (osmolaritate, glucoză), deci necesită difuzie facilă. Cortexul și cerebelul au barieră intactă.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Area postrema",
+"Epifiza (glanda pineală)",
+"Anumite părți ale hipotalamusului",
+"Cortexul motor",
+"Cerebelul"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9q7cg0x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Reglarea fluxului sanguin cerebral:",
+"e": "CO2 este reglatorul dominant, O2 are efect mai redus. Cuplarea flux-activitate stă la baza PET și fMRI.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Hipercapnia produce vasodilatație cerebrală",
+"Hipocapnia prin hiperventilație scade fluxul sanguin cerebral",
+"O pO2 arterială sub 50 mmHg produce vasodilatație",
+"Efectul O2 este mai puternic decât cel al CO2",
+"Fluxul regional crește în zonele cu activitate neuronală crescută"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9q7cg0x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este rolul principal al blocului de Mg2+ al receptorului NMDA la potențialul de repaus?",
+"e": "Blocajul este dependent de voltaj și dispare la depolarizare, permițând influxul de Ca2+ doar la activitate coincidentă.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Împiedică intrarea Ca2+ până când membrana este depolarizată și glutamatul este legat",
+"Crește permeabilitatea la Cl-",
+"Blochează receptorii AMPA",
+"Inactivează glutamatul din fanta sinaptică"
+],
+"a": 0
+},
+{
+"id": "mmxf9q7cg0x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "De ce activarea GABAA într-un neuron aflat la potențial de repaus nu modifică semnificativ potențialul de membrană, dar reduce eficiența intrărilor excitatorii?",
+"e": "Aceasta este inhibiția de tip șunt: curentul de Cl- fixează potențialul în jurul ECl și scurtcircuitează depolarizările.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Potențialul de echilibru al Cl- este apropiat de potențialul de repaus, iar canalele deschise șuntează curenții excitatori",
+"Canalul este permeabil la K+ și hiperpolarizează puternic",
+"Receptorul este cuplat la proteina G",
+"GABA blochează eliberarea de glutamat presinaptic"
+],
+"a": 0
+},
+{
+"id": "mmxf9q7cg0x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care circuit explică creșterea contrastului perceptiv la marginile unui stimul?",
+"e": "Neuronii de chiar în afara marginii sunt inhibați de vecinii activi fără a fi excitați, iar cei din interiorul marginii sunt puțin inhibați, deci contrastul crește.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Inhibiția laterală",
+"Inhibiția feedforward",
+"Potențarea pe termen lung",
+"Inhibiția tonică"
+],
+"a": 0
+},
+{
+"id": "mmxf9q7cg0x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Ce caracterizează inhibiția feedforward?",
+"e": "IPSP disinaptic urmează EPSP monosinaptic cu întârziere minimă, creând detectare precisă a coincidenței. Varianta cu înapoi-inhibiție descrie feedback-ul.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Aferenta excită atât celulele principale, cât și interneuronii inhibitori, îngustând fereastra de însumare temporală",
+"Neuronul activ excită un interneuron care îl inhibă înapoi",
+"Inhibiția apare doar presinaptic prin receptori GABAB",
+"Este o formă de autoreglare care limitează activitatea sub un nivel critic"
+],
+"a": 0
+},
+{
+"id": "mmxf9q7cg0x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Un pacient are PAM 90 mmHg și PIC 30 mmHg. Care este PPC aproximativă și ce se întâmplă dacă PIC crește fără creșterea PAM?",
+"e": "PPC ≈ PAM − PIC = 90 − 30 = 60 mmHg. Creșterea PIC cu PAM constantă reduce PPC.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"60 mmHg; PPC scade",
+"120 mmHg; PPC crește",
+"60 mmHg; PPC crește",
+"120 mmHg; PPC scade"
+],
+"a": 0
+},
+{
+"id": "mmxf9q7cg0x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care afirmație despre LCR este corectă?",
+"e": "Producția (~500 ml/zi) e independentă de presiune, resorbția prin vilozitățile arahnoidiene crește odată cu presiunea. LCR iese prin orificiile Magendie și Luschka.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Viteza de reabsorbție depinde de presiunea LCR, iar producția e relativ independentă de aceasta",
+"Este absorbit în principal în plexurile coroide",
+"Iese din sistemul ventricular prin acvaductul cerebral",
+"Se formează în ritm de circa 35 ml pe zi"
+],
+"a": 0
+},
+{
+"id": "mmxf9q7cg0x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Explică mecanismul excitotoxicității glutamatergice.",
+"e": "Este un mecanism patogenic fundamental în leziunile cerebrale acute și bolile neurodegenerative.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "În ischemie sau traumatism glutamatul se acumulează în fanta sinaptică (eliberare masivă, recaptare afectată), activează excesiv receptorii NMDA și AMPA, cu influx excesiv de Ca2+. Supraîncărcarea cu Ca2+ activează enzime distructive, perturbă mitocondriile și produce radicali liberi, ducând la edem, stres oxidativ și moarte neuronală."
+},
+{
+"id": "mmxf9q7cg0x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Enunță principiul Monro-Kellie și consecința epuizării compensării.",
+"e": "Explică de ce edemul sau hidrocefalia pot reduce perfuzia cerebrală.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Volumul total al țesutului cerebral, sângelui intracranian și LCR este aproximativ constant în craniul rigid; creșterea uneia dintre componente trebuie compensată prin scăderea celorlalte. După epuizarea compensării (LCR și sânge venos), chiar mici creșteri de volum cresc brusc PIC și scad PPC."
+},
+{
+"id": "mmxf9q7cg0x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Prin ce mecanisme acționează receptorii GABAB?",
+"e": "Spre deosebire de GABAA (canal de Cl-, inhibiție rapidă), GABAB produce inhibiție metabotropică.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Sunt receptori cuplați la proteina G (dimeri), pre- și postsinaptici: inhibă canalele de Ca2+ voltaj-dependente, reducând eliberarea transmițătorului, și deschid canalele de K+, reducând excitabilitatea postsinaptică. Baclofenul este agonist."
+},
+{
+"id": "mmxf9qr2k15x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre receptorii AMPA și kainat ai glutamatului, următoarele afirmații sunt adevărate:",
+"e": "AMPA și kainat sunt receptori ionotropici rapizi, permeabili la Na+ și K+, iar kainat are distribuție restrânsă. Blocul de Mg2+ este caracteristic NMDA, iar receptorii cuplați la proteina G sunt cei metabotropici.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Sunt canale cationice mixte, permeabile în principal la Na+ și mai puțin la K+",
+"Mediază efecte sinaptice rapide, cu modificarea potențialului postsinaptic în 0,1–2 ms",
+"Sunt receptori cuplați la proteina G",
+"Receptorii kainat au o distribuție mai restrânsă decât NMDA și AMPA",
+"Sunt blocați de Mg2+ la potențialul de repaus, la fel ca receptorii NMDA"
+],
+"a": [
+0,
+1,
+3
+]
+},
+{
+"id": "mmxf9qr2k15x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Rolul oxidului nitric (NO) în LTP include:",
+"e": "NO este un mesager retrograd care difuzează liber, nu este stocat în vezicule. Prin cGMP crește eliberarea presinaptică de glutamat.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Este sintetizat postsinaptic de NO sintază din arginină",
+"Difuzează liber în celula presinaptică",
+"Activează guanilat ciclaza și crește cGMP",
+"Determină eliberarea unei cantități mai mari de glutamat la fiecare potențial de acțiune",
+"Se eliberează din vezicule sinaptice, ca neurotransmițătorii clasici"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9qr2k15x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre farmacologia receptorilor GABA, sunt adevărate:",
+"e": "Baclofenul este agonist GABAB, nu antagonist GABAA. Celelalte afirmații descriu corect acțiunile compușilor.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Benzodiazepinele se leagă la un situs suplimentar și facilitează legarea GABA",
+"Muscimolul este un agonist al receptorului GABAA",
+"Bicuculina este antagonist competitiv al GABAA",
+"Picrotoxina blochează canalul de clorură al GABAA (antagonist necompetitiv)",
+"Baclofenul este antagonist al receptorului GABAA"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9qr2k15x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre circulația și rezorbția LCR:",
+"e": "Producția este relativ independentă de presiune, dar reabsorbția depinde de ea. Celelalte afirmații corespund circulației LCR descrise.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"LCR părăsește ventriculii prin orificiul Magendie și orificiile Luschka",
+"Cea mai mare parte este absorbită în sinusurile venoase ale durei mater prin vilozitățile arahnoidiene",
+"Viteza de producție depinde puternic de presiunea LCR",
+"Viteza de reabsorbție depinde de presiunea LCR",
+"Puncția lombară recoltează LCR din cisterna lombară"
+],
+"a": [
+0,
+1,
+3,
+4
+]
+},
+{
+"id": "mmxf9qr2k15x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Reglarea fluxului sanguin cerebral prin gaze respiratorii:",
+"e": "CO2 este reglatorul dominant, iar O2 are efect mai redus și apare doar la hipoxie marcată.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Hipercapnia produce vasodilatație cerebrală",
+"Hipocapnia produce vasoconstricție și scade fluxul",
+"Hiperventilația voluntară poate reduce fluxul cu până la 35%",
+"pO2 sub 50 mmHg produce vasodilatație",
+"Oxigenul are efect mai puternic decât CO2"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9qr2k15x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre sistemul glimfatic:",
+"e": "Sistemul glimfatic funcționează maxim în somnul cu unde lente și mai puțin în veghe.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Este o cale perivasculară dependentă de aquaporina-4 de pe terminațiile astrocitare",
+"Aduce LCR în parenchim pe cale periarterială",
+"Elimină deșeurile metabolice pe trasee perivenoase",
+"Activitatea este maximă în somnul cu unde lente",
+"Este mai activ în veghe decât în somn"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9qr2k15x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este consecința principală a concentrării aquaporinei-4 la terminațiile perivasculare ale astrocitelor?",
+"e": "AQP4 este canal de apă; el permite mișcarea apei și funcționarea căii glimfatice.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Facilitează fluxul de apă ca răspuns la gradienții osmotici și susține circulația glimfatică",
+"Transportă glutamatul spre capilare",
+"Sintetizează LCR",
+"Blochează difuzia CO2"
+],
+"a": 0
+},
+{
+"id": "mmxf9qr2k15x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "De ce inhibiția GABAergică de tip șunt este mai eficientă dacă sinapsa inhibitoare se află între sinapsa excitatorie și locul de inițiere a potențialului de acțiune?",
+"e": "Deschiderea canalelor de Cl- ține potențialul aproape de ECl și derivează curentul excitator situat distal.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Curentul excitator este scurtcircuitat de conductanța la Cl- înainte să ajungă la zona de inițiere",
+"Sinapsa inhibitoare eliberează mai mult GABA",
+"Cl- depolarizează puternic membrana",
+"Se blochează canalele de Ca2+ presinaptice"
+],
+"a": 0
+},
+{
+"id": "mmxf9qr2k15x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Cum este eliminat GABA din fanta sinaptică?",
+"e": "Recaptarea prin transportori specifici (GAT1 neuronal, GAT3 astrocitar) încheie semnalul; GAD sintetizează GABA din glutamat.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Prin GAT1 pe terminațiile GABAergice și GAT3 pe astrocite",
+"Prin difuzie în sânge peste BHE",
+"Prin hidroliză de acetilcolinesterază",
+"Exclusiv prin GAD"
+],
+"a": 0
+},
+{
+"id": "mmxf9qr2k15x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este diferența funcțională dintre receptorii GABAA extrasinaptici și cei sinaptici?",
+"e": "Receptorii sinaptici mediază inhibiția fazică rapidă, iar cei extrasinaptici inhibiția tonică difuză.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Cei extrasinaptici, activați de GABA în concentrații mici, produc inhibiție tonică susținută",
+"Cei extrasinaptici produc doar inhibiție fazică",
+"Cei sinaptici sunt cuplați la proteina G",
+"Cei sinaptici sunt permeabili la Na+"
+],
+"a": 0
+},
+{
+"id": "mmxf9qr2k15x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "De ce creierul este deosebit de vulnerabil la ischemie?",
+"e": "Creierul consumă ~20% din O2 și primește ~15% din debitul cardiac, dar are rezerve mici; ischemia de câteva minute produce leziuni ireversibile.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Necesar metabolic mare și rezerve energetice limitate",
+"Nu are circulație proprie",
+"Neuronii nu consumă oxigen",
+"Fluxul sanguin este mai mic decât în alte organe"
+],
+"a": 0
+},
+{
+"id": "mmxf9qr2k15x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "De ce amortizează LCR eficient șocurile asupra creierului?",
+"e": "Flotabilitatea și transmiterea uniformă a presiunii reduc deformarea locală a țesutului.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Densitatea creierului este aproape egală cu a LCR, deci plutește, iar presiunea se distribuie uniform",
+"LCR este foarte vâscos",
+"Creierul este fixat rigid de craniu",
+"LCR absoarbe energia prin evaporare"
+],
+"a": 0
+},
+{
+"id": "mmxf9qr2k15x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Definește receptorul NMDA ca detector de coincidență.",
+"e": "Această integrare produce un răspuns mai mare decât glutamatul singur și stă la baza inducerii LTP.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Canalul se deschide doar când glutamatul este legat (activitate presinaptică) și membrana postsinaptică este depolarizată (îndepărtarea blocului de Mg2+), integrând activitatea pre- și postsinaptică."
+},
+{
+"id": "mmxf9qr2l15x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Ce este inhibiția laterală și ce efect perceptiv are?",
+"e": "Neuronii din afara marginii sunt inhibați fără a fi excitați, iar cei din interior sunt excitați și inhibați de puțini vecini.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Scăderea răspunsului unui neuron când vecinii săi sunt activi, prin interneuroni inhibitori; suprimă neuronii din afara marginii stimulului și accentuează contrastul la margini."
+},
+{
+"id": "mmxf9qr2l15x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Cum reglează CO2 fluxul sanguin cerebral și ce se întâmplă cu autoreglarea la pCO2 crescut?",
+"e": "Vasodilatația preexistentă reduce capacitatea de compensare la variații ale presiunii arteriale.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Hipercapnia dilată arteriolele cerebrale și crește fluxul (≈5% per mmHg între 20–60 mmHg), hipocapnia le contractă. La pCO2 ridicat arteriolele sunt deja dilatate, iar platoul autoreglării se îngustează."
+},
+{
+"id": "mmxf9rbp330x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre receptorii GABAB, sunt adevărate următoarele afirmații:",
+"e": "GABAB este metabotropic, dimer, pre- și postsinaptic, iar baclofenul este agonistul său. Canalul de Cl- și picrotoxina țin de GABAA.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Sunt receptori cuplați la proteina G, formați din dimeri de subunități distincte",
+"Se găsesc atât presinaptic, cât și postsinaptic",
+"Sunt canale ionice pentamerice permeabile la Cl-",
+"Sunt activați selectiv de baclofen",
+"Sunt blocați de picrotoxină prin obstruarea canalului de clorură"
+],
+"a": [
+0,
+1,
+3
+]
+},
+{
+"id": "mmxf9rbp330x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre benzodiazepine și alți modulatori ai receptorului GABAA sunt corecte?",
+"e": "Benzodiazepinele sunt modulatori alosterici pozitivi, cu situs în subunitatea gamma. Bicuculina este antagonist competitiv, iar muscimolul este agonist.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Benzodiazepinele se leagă la un situs suplimentar, distinct de situsul GABA",
+"Facilitează legarea GABA și cresc efectul său agonist",
+"Sensibilitatea la benzodiazepine depinde de o porțiune a subunității gamma",
+"Bicuculina este un antagonist necompetitiv care blochează canalul de Cl-",
+"Muscimolul este un antagonist convulsivant al receptorului GABAA"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9rbp330x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre producerea și dinamica LCR sunt corecte:",
+"e": "Producția este activă, în plexurile coroide, iar reabsorbția este presiune-dependentă prin vilozitățile arahnoidiene. LCR iese prin orificiile Magendie și Luschka, nu prin Monro.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Producția este relativ independentă de presiunea LCR și de tensiunea arterială sistemică",
+"Reabsorbția depinde de presiunea LCR",
+"Se formează zilnic circa 500 ml, cu reînnoire de aproximativ 4 ori pe zi",
+"Vilozitățile arahnoidiene funcționează ca valve către sinusurile venoase ale durei mater",
+"Ieșirea din sistemul ventricular se face prin orificiile Monro"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9rbp330x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre circulația sanguină cerebrală sunt adevărate:",
+"e": "Creierul are circa 2% din masa corporală, dar un consum mare; ischemia peste câteva minute produce leziuni neuronale ireversibile.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Creierul primește circa 15% din debitul cardiac",
+"Consumă aproximativ 20% din oxigenul organismului",
+"Fluxul pe unitatea de masă este mai mare în substanța cenușie decât în cea albă",
+"Reprezintă circa 20% din masa corporală",
+"Ischemia de câteva minute este de obicei complet reversibilă"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9rbp330x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Despre inhibiția feedback (recurentă) sunt adevărate:",
+"e": "Ultima variantă descrie inhibiția feedforward, nu feedback.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Un neuron activ excită un interneuron inhibitor care îl inhibă înapoi",
+"Este un mecanism de autoreglare care limitează activitatea sub un nivel critic",
+"Interneuronii pot fi activați de colaterale axonale recurente",
+"Poate genera inhibiție laterală, prin inhibarea mai multor celule principale",
+"Presupune ca fibra aferentă să excite simultan neuronul excitator și pe cel inhibitor"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9rbp330x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care enzimă sintetizează GABA și de ce este utilă în cartografierea căilor GABAergice?",
+"e": "GAD transformă glutamatul în GABA și marcarea sa imunohistochimică identifică neuronii GABAergici.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Glutamatdecarboxilaza, prezentă doar în neuronii GABAergici din creier",
+"Glutaminaza, prezentă în toți neuronii",
+"NO sintaza, prezentă în astrocite",
+"Anhidraza carbonică, prezentă în plexurile coroide"
+],
+"a": 0
+},
+{
+"id": "mmxf9rbp330x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este efectul scăderii pCO2 (hipocapnie, de exemplu prin hiperventilație) asupra circulației cerebrale?",
+"e": "Hipocapnia contractă arteriolele cerebrale; hiperventilația voluntară poate reduce fluxul cu până la 35%.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Vasoconstricție cerebrală și scăderea fluxului sanguin",
+"Vasodilatație cerebrală și creșterea fluxului",
+"Fără modificare, datorită autoreglării",
+"Creșterea fluxului doar în substanța albă"
+],
+"a": 0
+},
+{
+"id": "mmxf9rbp330x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "De ce zona chemoreceptoare declanșatoare a vomei din area postrema răspunde la substanțe circulante?",
+"e": "Area postrema este organ circumventricular, deci substanțele difuzează ușor în interstițiu și pot acționa asupra receptorilor.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Se află într-o zonă cu BHE permeabilă, un organ circumventricular",
+"Are endoteliu fenestrat doar la nivelul plexurilor coroide",
+"Neuronii de aici nu au receptori, ci doar astrocite",
+"Barieră este complet etanșă, iar substanțele trec prin transport activ"
+],
+"a": 0
+},
+{
+"id": "mmxf9rbp330x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este rolul conversiei glutamatului în glutamină în astrocite?",
+"e": "Captarea glutamatului previne excitotoxicitatea, iar glutamina refolosită de neuroni închide ciclul glutamat-glutamină.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Elimină glutamatul din spațiul extracelular, iar glutamina este returnată neuronilor pentru resinteza neurotransmițătorilor",
+"Transformă glutamatul în NO pentru LTP",
+"Generează direct GABA în astrocite",
+"Crește concentrația extracelulară de glutamat"
+],
+"a": 0
+},
+{
+"id": "mmxf9rbp330x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care dintre următoarele caracterizează inhibiția tonică GABAergică?",
+"e": "Receptorii extrasinaptici, sensibili la GABA în concentrații mici, produc inhibiție persistentă, spre deosebire de cea fazică sinaptică.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Este mediată de receptori extrasinaptici activați de concentrații scăzute de GABA extracelular și este susținută",
+"Este rapidă și de scurtă durată, mediată de receptori sinaptici",
+"Este mediată exclusiv de canale de K+ prin proteina G",
+"Apare doar după eliberarea masivă de GABA în fanta sinaptică"
+],
+"a": 0
+},
+{
+"id": "mmxf9rbp330x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Ce rol are NO în LTP, conform mecanismului presinaptic?",
+"e": "NO, sintetizat postsinaptic din arginină, difuzează liber către terminația presinaptică unde cGMP amplifică eliberarea de glutamat.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Difuzează retrograd, activează guanilat ciclaza presinaptică și cGMP crește eliberarea de glutamat",
+"Blochează canalul NMDA prin Mg2+",
+"Fosforilează receptorii AMPA postsinaptic",
+"Activează direct canalele de K+ presinaptice"
+],
+"a": 0
+},
+{
+"id": "mmxf9rbp330x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Cum limitează inhibiția feedforward fereastra de timp a sumării temporale?",
+"e": "Întârzierea disinaptică scurtă a inhibiției restrânge fereastra de sumare.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Aferența excită atât celula principală, cât și un interneuron inhibitor; IPSP disinaptic urmează EPSP monosinaptic cu întârziere minimă, deci potențialul de acțiune poate apărea doar în intervalul îngust dintre cele două, ceea ce permite detectarea precisă a coincidenței."
+},
+{
+"id": "mmxf9rbp330x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Ce este autoreglarea fluxului sanguin cerebral?",
+"e": "Modificarea rezistenței vasculare compensează variațiile presiunii de perfuzie.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Capacitatea vaselor cerebrale de a menține fluxul sanguin aproximativ constant într-un interval larg al presiunii arteriale (aprox. 50-150 mmHg), prin vasodilatație la presiuni mici și vasoconstricție la presiuni mari."
+},
+{
+"id": "mmxf9rbp330x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Ce rol au celulele endoteliale cerebrale în bariera hematoencefalică?",
+"e": "Izolarea selectivă se datorează caracteristicilor structurale ale endoteliului, nu unei bariere complet impermeabile.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Limitează difuzia pasivă a substanțelor hidrosolubile; nutrienții (glucoză, aminoacizi esențiali, peptide) trec prin transportori specifici, iar produsele metabolice sunt eliminate tot prin transport selectiv."
+},
+{
+"id": "mmxf9rbp330x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este diferența dintre hidrocefalie și edemul cerebral?",
+"e": "Sunt fenomene distincte, dar ambele pot crește PIC și, după epuizarea compensării, reduc perfuzia cerebrală.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Hidrocefalia este acumulare de LCR în ventriculi prin obstrucție sau resorbție afectată; edemul este acumulare de apă în țesutul cerebral",
+"Hidrocefalia este acumulare de apă în parenchim; edemul este dilatarea ventriculilor",
+"Ambele cresc PIC doar la sugari",
+"Edemul nu influențează presiunea intracraniană"
+],
+"a": 0
+},
+{
+"id": "mmxf9rlgb45x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre fluxul sanguin cerebral și consumul de oxigen ale creierului sunt corecte?",
+"e": "Creierul are un necesar metabolic mare, iar substanța cenușie, bogată în corpi neuronali și sinapse, este mai intens irigată. Fluxul regional crește cu activitatea neuronală (baza fMRI/PET), iar ischemia de peste câteva minute produce leziuni ireversibile.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Creierul reprezintă aproximativ 2% din masa corporală, dar primește circa 15% din debitul cardiac",
+"Creierul consumă aproximativ 20% din oxigenul utilizat de întregul organism",
+"Fluxul sanguin raportat la unitatea de masă este aproximativ de patru ori mai mare în substanța cenușie decât în substanța albă",
+"Fluxul sanguin regional este independent de activitatea neuronală locală",
+"Ischemia cerebrală de câteva minute este în general complet reversibilă, fără leziuni neuronale"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9rlgb45x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care dintre următoarele evenimente are loc în celula presinaptică în mecanismul presinaptic care menține LTP, după difuzia NO din neuronul postsinaptic?",
+"e": "NO difuzează liber în terminalul presinaptic, activează guanilat ciclaza și crește cGMP, ceea ce amplifică eliberarea de glutamat la fiecare potențial de acțiune.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Activarea guanilat ciclazei și creșterea cGMP, cu eliberare mai mare de glutamat la fiecare potențial de acțiune",
+"Blocarea canalelor de Ca2+ voltaj-dependente și scăderea eliberării de glutamat",
+"Hidroliza cGMP și scăderea sensibilității receptorilor AMPA",
+"Activarea glutamatdecarboxilazei și sinteza de GABA"
+],
+"a": 0
+},
+{
+"id": "mmxf9rlgb45x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care este diferența esențială dintre mecanismul de acțiune al bicuculinei și cel al picrotoxinei asupra receptorului GABAA?",
+"e": "Bicuculina concurează cu GABA pentru situsul de legare, iar picrotoxina obstruează porul canalului de clorură, deci acționează necompetitiv. Ambele sunt convulsivante.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Bicuculina este antagonist competitiv la situsul GABA, iar picrotoxina blochează canalul de Cl- (antagonist necompetitiv)",
+"Bicuculina este agonist, iar picrotoxina este antagonist competitiv",
+"Bicuculina potențează GABA prin subunitatea gamma, iar picrotoxina prin situsul barbituricelor",
+"Ambele blochează receptorul GABAB prin proteina G"
+],
+"a": 0
+},
+{
+"id": "mmxf9rlgb45x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "mcq",
+"q": "Care dintre următoarele modificări ale dinamicii LCR este corect descrisă?",
+"e": "Producția de LCR de către plexurile coroide este relativ independentă de presiune și de tensiunea arterială, iar reabsorbția prin vilozitățile arahnoidiene depinde de presiunea LCR, ceea ce limitează creșterea presiunii.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Producția de LCR depinde strict de presiunea intraventriculară, iar reabsorbția este independentă de aceasta",
+"Producția de LCR este relativ independentă de presiunea LCR, iar reabsorbția crește odată cu presiunea LCR",
+"Atât producția, cât și reabsorbția sunt independente de presiune",
+"Producția scade proporțional cu creșterea tensiunii arteriale sistemice"
+],
+"a": 1
+},
+{
+"id": "mmxf9rlgb45x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 2. Glutamat si GABA, Homeostazia SN",
+"k": "flash",
+"q": "Ce reprezintă inhibiția de tip șunt mediată de receptorii GABAA și de ce nu depolarizează sau hiperpolarizează semnificativ o celulă aflată în repaus?",
+"e": "Efectul inhibitor apare când membrana este depolarizată de alte intrări sinaptice, deoarece curentul de Cl- o readuce spre potențialul de echilibru al Cl-.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Activarea GABAA deschide canale de Cl- și ancorează potențialul de membrană în jurul potențialului de echilibru al Cl- (aprox. -75 mV), apropiat de cel de repaus. Astfel, curentul de Cl- scurtcircuitează intrările excitatorii depolarizante, readucând membrana spre acest potențial, fără modificări mari în repaus."
+},
+{
+"id": "mmxf9v96v0x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre fototransducția în bastonașe sunt corecte?",
+"e": "În întuneric canalele cGMP sunt deschise, celula este depolarizată și eliberează glutamat continuu. Lumina izomerizează retinalul 11-cis în all-trans, canalele se închid și celula se hiperpolarizează; fotoreceptorii nu generează potențiale de acțiune.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"În întuneric, canalele dependente de cGMP sunt deschise și există un influx continuu de Na⁺ și Ca²⁺ (curent de întuneric)",
+"Lumina determină închiderea canalelor dependente de cGMP și hiperpolarizarea celulei",
+"În întuneric, fotoreceptorul eliberează cantitate minimă de glutamat",
+"Absorbția fotonului transformă 11-cis-retinalul în forma all-trans",
+"Fotoreceptorii generează potențiale de acțiune ca răspuns la lumină"
+],
+"a": [
+0,
+1,
+3
+]
+},
+{
+"id": "mmxf9v96v0x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "O leziune completă a chiasmei optice, care afectează fibrele încrucișate, produce:",
+"e": "Fibrele care se încrucișează în chiasmă provin din jumătățile nazale ale retinelor, care văd câmpurile vizuale temporale, deci rezultă hemianopsie bitemporală.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Hemianopsie omonimă contralaterală",
+"Hemianopsie bitemporală",
+"Cvadrantanopsie superioară contralaterală",
+"Orbire completă a unui ochi"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96v0x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Care dintre următoarele caracteristici sunt corecte pentru celulele cu conuri, în comparație cu bastonașele?",
+"e": "Conurile sunt specializate pentru vederea de zi, au răspuns rapid, acuitate mare și convergență redusă. Sensibilitatea mare și un singur pigment caracterizează bastonașele.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Acuitate vizuală ridicată, concentrate în fovee",
+"Rezoluție temporală ridicată, timp de integrare scurt",
+"Sensibilitate mare la lumină, specializate pentru vederea nocturnă",
+"Căi retiniene mai puțin convergente",
+"Un singur tip de fotopigment"
+],
+"a": [
+0,
+1,
+3
+]
+},
+{
+"id": "mmxf9v96v0x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "La un pacient, iluminarea ochiului stâng produce constricție pupilară în ochiul drept (consensual), dar nu în ochiul stâng. Cea mai probabilă explicație este:",
+"e": "Reacția consensuală arată că ramura aferentă (nervul optic stâng) este intactă; absența răspunsului direct indică afectarea ramurii eferente stângi, adică nervul oculomotor.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Leziunea nervului optic stâng",
+"Leziunea nervului oculomotor stâng (ramura eferentă)",
+"Leziunea regiunii pretectale bilaterale",
+"Leziunea chiasmei optice"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96v0x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Ce este constanța perceptivă și cum este exemplificată de constanța dimensiunii?",
+"e": "Creierul interpretează imaginea retiniană folosind indicii de profunzime și context, nu o înregistrează pasiv.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Constanța perceptivă este stabilitatea relativă a caracteristicilor percepute ale unui obiect (dimensiune, formă, luminozitate, culoare) deși imaginea retiniană se modifică. De exemplu, o persoană care se apropie are o imagine retiniană tot mai mare, dar o percepem ca apropiindu-se, nu ca mărindu-se."
+},
+{
+"id": "mmxf9v96v0x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre celulele bipolare și ganglionare retiniene sunt adevărate:",
+"e": "Bipolarele ON sunt inhibate de glutamat în întuneric și se depolarizează la lumină, cele OFF invers; doar ganglionarele generează potențiale de acțiune. Centrul ON este inhibat de iluminarea periferiei.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Celulele bipolare ON au receptori mGluR6 și se depolarizează la lumină",
+"Celulele bipolare OFF au receptori AMPA/kainat și se hiperpolarizează la lumină",
+"Celulele ganglionare codifică informația prin potențiale de acțiune",
+"Celulele ganglionare cu centru ON sunt excitate de iluminarea periferiei",
+"Celulele bipolare generează de obicei potențiale de acțiune"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96v0x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Calea dorsală („unde”) a cortexului vizual:",
+"e": "Calea dorsală primește predominant aferențe magnocelulare și merge spre cortexul parietal posterior; calea ventrală („ce”) merge spre lobul temporal.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Proiectează spre cortexul temporal inferior și recunoaște fețele",
+"Proiectează spre cortexul parietal posterior și prelucrează mișcarea, localizarea spațială și profunzimea",
+"Primește exclusiv aferențe din calea parvocelulară",
+"Este implicată în principal în percepția culorilor"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96v0x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Care afirmații despre celulele ganglionare M și P sunt corecte?",
+"e": "M: câmpuri mari, răspuns tranzitoriu, mișcare, straturi magnocelulare. P: mai numeroase, câmpuri mici, culoare și detalii. Ambele clase includ celule ON și OFF.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Celulele M au câmpuri receptive mari și răspund tranzitoriu",
+"Celulele P sunt mai numeroase și sensibile la culoare",
+"Celulele M proiectează spre straturile magnocelulare ale LGN",
+"Celulele P sunt implicate principal în percepția mișcării",
+"Doar celulele M conțin celule cu centru ON și OFF"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96v0x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "De ce axonii neuronilor retinieni proximali nu sunt mielinizați și care este rolul foveei în acest context?",
+"e": "Aceasta explică vederea centrală clară de la nivelul foveei.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Lumina trebuie să traverseze straturile de neuroni retinieni înainte de a ajunge la fotoreceptori, iar lipsa mielinei reduce absorbția și dispersia luminii. În fovee, corpurile neuronilor proximali sunt deplasate lateral, astfel încât fotoreceptorii primesc imaginea cel mai puțin distorsionată."
+},
+{
+"id": "mmxf9v96v0x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Care este mecanismul principal prin care urechea medie compensează diferența de impedanță aer-lichid?",
+"e": "Suprafața timpanului este de ~17 ori mai mare decât talpa scăriței, iar pârghia osiculară (~1,3) crește presiunea la fereastra ovală de ~22 de ori.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Contracția mușchiului scăriței",
+"Raportul mare dintre suprafața timpanului și cea a tălpii scăriței, plus efectul de pârghie al oscioarelor",
+"Egalizarea presiunii prin trompa lui Eustachio",
+"Amplificarea activă de către celulele ciliate externe"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96v0x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre analiza frecvențelor la nivelul membranei bazilare sunt corecte:",
+"e": "Membrana este ~100 μm și rigidă la bază, ~500 μm și laxă la vârf. Sunetele înalte au maximul aproape de bază, cele joase se propagă spre helicotrema, prin undă călătoare.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Baza este mai îngustă și mai întinsă, rezonând la frecvențe înalte",
+"Vârful este mai lat și mai lax, răspunzând la frecvențe joase",
+"Sunetele joase ajung până la helicotrema",
+"Sunetele înalte produc deviația maximă lângă helicotrema",
+"Se formează o undă călătoare"
+],
+"a": [
+0,
+1,
+2,
+4
+]
+},
+{
+"id": "mmxf9v96v0x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "De ce intră K⁺ în celula ciliată și o depolarizează când canalele mecanosensibile se deschid?",
+"e": "Endolimfa are K⁺ ~145 mM și potențial pozitiv; împreună cu potențialul intracelular de −70 mV rezultă ~−150 mV, deci K⁺ intră pasiv și depolarizează celula.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Perilimfa are concentrație mare de K⁺",
+"Endolimfa are K⁺ ridicat și potențial endocohlear de ~+80 mV, creând o forță electrochimică mare (~150 mV) spre interiorul celulei",
+"Celula ciliată pompează activ K⁺ la deschiderea canalelor",
+"Endolimfa este bogată în Na⁺"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96v0x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre inervația organului lui Corti sunt adevărate:",
+"e": "Celulele ciliate interne (un rând, ~3500) sunt senzoriale cu multe aferențe fiecare; fiecare fibră contactează o singură celulă. Cele externe sunt în 3–4 rânduri și primesc eferențe.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fibrele aferente inervează predominant celulele ciliate interne",
+"Fiecare celulă ciliată internă este contactată de ~10 fibre aferente",
+"Axonii eferenți inervează în principal celulele ciliate externe",
+"Fiecare fibră aferentă face sinapsă cu mai multe celule ciliate interne",
+"Celulele ciliate externe sunt dispuse într-un singur rând"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96v0x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "O leziune a buclei Meyer (lobul temporal) determină:",
+"e": "Bucla Meyer poartă informația din retina inferioară, care reprezintă câmpul vizual superior contralateral.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Hemianopsie bitemporală",
+"Cvadrantanopsie homonimă superioară contralaterală",
+"Hemianopsie omonimă inferioară ipsilaterală",
+"Scotom în ochiul ipsilateral"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96v0x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Ce este cuplarea de fază (phase locking) în nervul auditiv și până la ce frecvență persistă?",
+"e": "Aceasta oferă informații temporale despre sunet, utile și pentru localizarea sursei.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Este descărcarea potențialelor de acțiune într-o fază constantă a ciclului unui sunet pur, codificând periodicitatea și faza stimulului. La frecvențe mari fibra nu mai descarcă la fiecare ciclu, dar rămâne cuplată în fază până la ~4 kHz."
+},
+{
+"id": "mmxf9v96z15x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre melanopsină și celulele ganglionare retiniene intrinsec fotosensibile sunt adevărate:",
+"e": "Celulele cu melanopsină absorb maxim în albastru, sunt rare și influențează ritmul circadian prin nucleul suprachiasmatic. Ele generează potențiale de acțiune fără adaptare și mediază constricția pupilară pe termen lung, în timp ce bastonașele mediază constricția tranzitorie.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Au maximul de absorbție în domeniul albastru al spectrului",
+"Reprezintă aproximativ 0,2–1% din celulele ganglionare",
+"Se proiectează către nucleul suprachiasmatic al hipotalamusului",
+"Se adaptează rapid în timpul unei stimulări luminoase continue",
+"Sunt responsabile de constricția pupilară tranzitorie, nu de cea pe termen lung"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Care dintre următoarele afirmații despre organizarea centru–periferie a câmpului receptor al celulelor ganglionare sunt corecte?",
+"e": "Centrul și periferia sunt antagoniste, deci iluminarea difuză dă un răspuns slab. Celulele OFF răspund invers față de cele ON: sunt inhibate de lumina din centru și excitate de cea din periferie.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"O celulă cu centru ON este excitată de iluminarea centrului și inhibată de iluminarea periferiei",
+"Iluminarea difuză a întregului câmp receptor produce un răspuns relativ slab",
+"O celulă cu centru OFF este excitată de iluminarea periferiei",
+"Iluminarea difuză produce răspunsul maxim la celulele cu centru ON",
+"Celulele cu centru OFF cresc frecvența de descărcare la creșterea iluminării centrului"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Care dintre următoarele sunt corecte despre perilimfa și endolimfa cohleei?",
+"e": "Endolimfa din scala media seamănă cu lichidul intracelular (K⁺ mare), este secretată de stria vascularis și are potențial pozitiv (+80 mV). Perilimfa seamănă cu lichidul cefalorahidian.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Endolimfa are concentrație mare de K⁺ și mică de Na⁺",
+"Perilimfa se găsește în scala vestibuli și scala tympani",
+"Endolimfa este secretată de stria vascularis",
+"Endolimfa are un potențial de aproximativ –80 mV față de perilimfă",
+"Perilimfa se aseamănă cu lichidul intracelular prin conținutul de K⁺"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre mușchii urechii medii și protecția auzului sunt adevărate:",
+"e": "Cei doi mușchi reduc transmisia sunetelor intense, dar reflexul este prea lent pentru sunete bruște precum o explozie. Mușchiul scăriței se atașează de scăriță, nu de ciocan.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Mușchiul scăriței este inervat de nervul facial",
+"Mușchiul tensor al timpanului este inervat de nervul trigemen",
+"Contracția lor atenuează mișcările lanțului osicular",
+"Reflexul de contracție protejează eficient împotriva unei explozii bruște",
+"Mușchiul scăriței este atașat de ciocan"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Care dintre afirmațiile despre reflexul pupilar sunt corecte?",
+"e": "Calea: retină, pretectum, nucleii Edinger-Westphal de ambele părți, nervul oculomotor, ganglion ciliar, sfincter pupilar. Proiecția bilaterală explică reacția consensuală, iar dilatarea este simpatică (mușchiul dilatator).",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Aferența este mediată de celule ganglionare care proiectează în regiunea pretectală",
+"Neuronii preganglionari parasimpatici se află în nucleii Edinger-Westphal",
+"Neuronii postganglionari se află în ganglionul ciliar",
+"Proiecția pretectală ajunge doar la nucleul Edinger-Westphal ipsilateral",
+"Dilatarea pupilei este produsă de sfincterul pupilar"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre celulele ciliate interne (CCI) și externe (CCE) sunt adevărate:",
+"e": "CCI formează un rând, CCE trei-patru rânduri, iar stereociliile CCE sunt ancorate în membrana tectorială. Aferențele inervează predominant CCI, iar eferențele predominant CCE.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"CCI sunt dispuse într-un singur rând",
+"CCE sunt dispuse în trei sau patru rânduri",
+"Stereociliile CCE sunt în contact cu membrana tectorială",
+"Majoritatea aferențelor nervului cohlear inervează CCE",
+"Eferențele inervează în principal CCI"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre percepția profunzimii sunt corecte:",
+"e": "Disparitatea binoculară necesită ambii ochi, în timp ce paralaxa de mișcare, perspectiva liniară, ocluziunea și mărimea cunoscută sunt indicii monoculare.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Un obiect mai apropiat decât cel fixat se proiectează bitemporal pe puncte disparate ale retinei",
+"Un obiect mai îndepărtat se proiectează binazal",
+"Paralaxa de mișcare este un indiciu monocular",
+"Disparitatea binoculară este un indiciu monocular",
+"Perspectiva liniară este un indiciu binocular"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre rodopsină și retinal sunt adevărate:",
+"e": "Retinalul absoarbe lumina și izomerizează din 11-cis în all-trans, ceea ce modifică conformația opsinei. Pigmentul se găsește în membrana discurilor din segmentele externe.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Retinalul este un derivat al vitaminei A",
+"În întuneric rodopsina conține 11-cis retinal",
+"Absorbția luminii convertește retinalul în forma all-trans",
+"Opsina este partea care absoarbe lumina",
+"Pigmentul este localizat în corpul celular al fotoreceptorului"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v96z15x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Un pacient are o leziune completă a tractului optic drept. Ce defect de câmp vizual apare?",
+"e": "Tractul optic drept conține fibre pentru câmpul vizual stâng al ambilor ochi, deci apare hemianopsie omonimă contralaterală (stângă).",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Hemianopsie bitemporală",
+"Hemianopsie omonimă stângă",
+"Hemianopsie omonimă dreaptă",
+"Orbire completă a ochiului drept"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96z15x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "De ce baza membranei bazilare răspunde maxim la frecvențe înalte?",
+"e": "Baza are aproximativ 100 μm și este mai întinsă, ca o coardă scurtă și încordată, deci rezonează la frecvențe înalte. Vârful este lat și laxă și răspunde la frecvențe joase.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Este mai lată și mai laxă decât vârful",
+"Este mai îngustă și mai întinsă decât vârful",
+"Conține mai multe celule ciliate externe",
+"Este în contact direct cu helicotrema"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96z15x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Care este răspunsul electric al unui fotoreceptor la lumină?",
+"e": "Lumina închide canalele dependente de cGMP, reducând curentul de întuneric, ceea ce hiperpolarizează celula și scade eliberarea de glutamat.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Depolarizare prin deschiderea canalelor de Na⁺ dependente de cGMP",
+"Hiperpolarizare prin închiderea canalelor dependente de cGMP",
+"Potențial de acțiune propagat către celula bipolară",
+"Creșterea eliberării de glutamat"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96z15x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Care este efectul blocării trompei lui Eustachio, de exemplu în otita medie cu lichid?",
+"e": "Trompa egalizează presiunea dintre urechea medie și exterior, iar blocarea ei creează o diferență de presiune ce poate deforma sau rupe timpanul.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Creșterea impedanței aer-lichid la nivelul ferestrei ovale",
+"Imposibilitatea egalizării presiunii între urechea medie și mediul extern, cu deformarea dureroasă a timpanului",
+"Paralizia mușchiului scăriței",
+"Scăderea potențialului endocohlear"
+],
+"a": 1
+},
+{
+"id": "mmxf9v96z15x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Ce este potențialul endocohlear și care este rolul lui în transducția auditivă?",
+"e": "Forța electrochimică mare explică depolarizarea rapidă a celulei ciliate la deschiderea canalelor.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Este potențialul pozitiv al endolimfei (aproximativ +80 mV) față de perilimfă, generat de stria vascularis. Împreună cu potențialul de repaus al celulei ciliate (–70 mV) creează o diferență de aproximativ 150 mV, care forțează intrarea K⁺ prin canalele mecanosensibile."
+},
+{
+"id": "mmxf9v96z15x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Cum se explică faptul că presiunea sonoră ajunge amplificată la fereastra ovală?",
+"e": "17 × 1,3 ≈ 22.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Suprafața timpanului este de aproximativ 17 ori mai mare decât talpa scăriței, iar lanțul osicular acționează ca o pârghie cu raport de aproximativ 1,3. Rezultă o creștere a presiunii de aproximativ 22 de ori, care compensează diferența de impedanță aer-lichid."
+},
+{
+"id": "mmxf9v96z15x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Prin ce diferă celulele bipolare ON de cele OFF în răspunsul la lumină și în receptorii pentru glutamat?",
+"e": "Același mediator, glutamatul, produce efecte opuse în funcție de tipul de receptor postsinaptic.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Celulele ON au receptori mGluR6, sunt inhibate de glutamat în întuneric și se depolarizează la lumină. Celulele OFF au receptori AMPA/kainat, sunt excitate de glutamat în întuneric și se hiperpolarizează la lumină."
+},
+{
+"id": "mmxf9v97430x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre constanța perceptivă și completarea perceptivă sunt adevărate:",
+"e": "Constanțele se bazează pe interpretarea contextului, nu pe imaginea retiniană brută. La constanța culorii spectrul retinian se modifică, dar culoarea percepută rămâne stabilă.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Constanța formei explică de ce o farfurie circulară privită oblic este percepută tot ca circulară",
+"Constanța luminozității înseamnă că hârtia albă este percepută albă atât la soare, cât și în cameră slab iluminată",
+"Constanța culorii presupune că spectrul luminii care ajunge la retină rămâne neschimbat",
+"Percepția vizuală este o înregistrare pasivă a imaginii retiniene, ca la aparatul fotografic",
+"Presupunerea ocluziunii permite creierului să deducă relații între forme care sunt fragmente ale unui fundal acoperit"
+],
+"a": [
+0,
+1,
+4
+]
+},
+{
+"id": "mmxf9v97430x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre structurile globului ocular și mediile optice sunt corecte:",
+"e": "Coroida aparține tunicii vasculare (uvea), iar discul optic (pata oarbă) nu conține fotoreceptori; conurile sunt maxime în fovee.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Corneea asigură cea mai mare parte a puterii de refracție",
+"Corpul ciliar produce umoarea apoasă și controlează curbura cristalinului",
+"Coroida face parte din tunica nervoasă",
+"Discul optic conține o densitate maximă de conuri",
+"Irisul reglează cantitatea de lumină prin diametrul pupilar"
+],
+"a": [
+0,
+1,
+4
+]
+},
+{
+"id": "mmxf9v97430x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Care asociere dintre mușchiul intraocular, controlul său și efect este corectă?",
+"e": "Dilatatorul pupilei este activat simpatic și produce midriază, în timp ce sfincterul pupilar și mușchiul ciliar sunt parasimpatici.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Sfincterul pupilar – simpatic – midriază",
+"Dilatatorul pupilei – simpatic – midriază",
+"Mușchiul ciliar – simpatic – aplatizarea cristalinului",
+"Sfincterul pupilar – simpatic – mioză"
+],
+"a": 1
+},
+{
+"id": "mmxf9v97430x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Ce efect are transformarea retinalului din 11-cis în all-trans asupra rodopsinei?",
+"e": "Fotoizomerizarea retinalului modifică conformația opsinei, ceea ce declanșează evenimentele fototransducției, care duc la închiderea canalelor cGMP.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Declanșează o schimbare conformațională a opsinei care inițiază cascada transducției",
+"Deschide direct canalele dependente de cGMP",
+"Crește eliberarea de glutamat",
+"Distruge definitiv molecula de opsină"
+],
+"a": 0
+},
+{
+"id": "mmxf9v97430x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre fibrele nervului optic și căile vizuale centrale sunt adevărate:",
+"e": "Cuneusul primește informația din hemiretina superioară și reprezintă câmpul vizual inferior contralateral; girusul lingual reprezintă câmpul superior.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fibrele din retina nazală se încrucișează în chiasmă",
+"Fibrele din retina temporală rămân ipsilaterale",
+"LGN primește informații din hemicâmpul vizual contralateral",
+"Radiația optică se termină în aria Brodmann 17",
+"Cuneusul reprezintă câmpul vizual superior contralateral"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9v97430x5",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Un pacient prezintă hemianopsie omonimă contralaterală cu cruțare maculară. Cea mai probabilă explicație este:",
+"e": "Reprezentarea maculei în V1 este extinsă, deci o leziune corticală poate lăsa neuronii maculari intacți, rezultând cruțare maculară.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Leziune a chiasmei optice",
+"Leziune parțială a cortexului striat care nu distruge toți neuronii ce reprezintă macula",
+"Leziune a nervului optic",
+"Leziune a buclei Meyer"
+],
+"a": 1
+},
+{
+"id": "mmxf9v97430x6",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre organizarea corpului geniculat lateral și a modulelor din V1 sunt corecte:",
+"e": "Blobii sunt implicați în prelucrarea cromatică, nu a orientării.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Straturile magnocelulare sunt două și ventrale",
+"Straturile parvocelulare sunt patru și dorsale",
+"Aferențele celor doi ochi rămân separate în LGN",
+"Coloanele de orientare conțin neuroni selectivi la contururi cu o anumită orientare",
+"Blobii bogați în citocrom-oxidază prelucrează predominant orientarea"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9v97430x7",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Un obiect aflat mai aproape decât punctul de fixare se proiectează pe retine astfel:",
+"e": "Obiectele mai apropiate se proiectează bitemporal, cele mai îndepărtate binazal; disparitatea mai mare indică o distanță față de fixare mai mare.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Pe puncte corespunzătoare, fără disparitate",
+"Bitemporal, pe puncte disparate",
+"Binazal, pe puncte disparate",
+"Doar pe retina unui singur ochi"
+],
+"a": 1
+},
+{
+"id": "mmxf9v97430x8",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre vederea culorilor sunt adevărate:",
+"e": "Există trei tipuri de conuri (S, M, L); bastonașele au un singur tip de fotopigment și sunt acromatice.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Conurile S au sensibilitate maximă în albastru",
+"Conurile M sunt cele mai sensibile în verde",
+"Conurile L sunt cele mai sensibile în roșu",
+"Bastonașele asigură vederea tricromatică",
+"Acromatopsia se testează cu testul Ishihara pentru tricromatopsie normală"
+],
+"a": [
+0,
+1,
+2
+]
+},
+{
+"id": "mmxf9v97430x9",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Care este rolul tensiunii mai mari a membranei bazilare la bază?",
+"e": "Baza este mai îngustă și mai întinsă, ca o coardă scurtă și încordată, deci rezonează la frecvențe înalte.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Face baza să reziste la frecvențe înalte, vibrând doar la sunete joase",
+"Face baza să rezoneze la frecvențe mai înalte decât vârful",
+"Determină ca undele joase să atingă maximul la bază",
+"Elimină unda călătoare"
+],
+"a": 1
+},
+{
+"id": "mmxf9v97430x10",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Ce se întâmplă când stereociliile celulelor ciliate se înclină spre cilul cel mai înalt?",
+"e": "Înclinarea spre cilul cel mai înalt deschide canalele cationice (prin tip-link), K⁺ pătrunde și celula se depolarizează.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Canalele mecanosensibile se închid și celula se hiperpolarizează",
+"Canalele mecanosensibile se deschid și celula se depolarizează",
+"Se oprește complet eliberarea de neurotransmițător",
+"Se modifică potențialul endocohlear"
+],
+"a": 1
+},
+{
+"id": "mmxf9v97430x11",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Ce este tonotopia în cohlee?",
+"e": "Tonotopia se păstrează de-a lungul căii auditive și are la bază proprietățile mecanice ale membranei bazilare.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Organizarea spațială a celulelor ciliate și a fibrelor nervului auditiv astfel încât fiecare punct al membranei bazilare are sensibilitate maximă pentru o frecvență caracteristică; frecvențele cresc logaritmic de la vârf spre bază."
+},
+{
+"id": "mmxf9v97430x12",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "De ce o explozie bruscă poate lezA auzul, deși există reflexul mușchilor urechii medii?",
+"e": "Contracția atenuează mișcările lanțului osicular, dar are o latență prea mare pentru sunete bruște.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Deoarece reflexul de contracție al mușchiului tensor al timpanului și al mușchiului scăriței nu se declanșează suficient de rapid pentru un sunet brusc și intens; protecția este eficientă doar pentru sunete puternice anticipate."
+},
+{
+"id": "mmxf9v97430x13",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Ce reprezintă dB HL și prin ce diferă de dB SPL?",
+"e": "dB SPL se raportează la o presiune de referință fixă (20 µPa), pe când dB HL oferă o scară funcțională standardizată.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "dB HL exprimă intensitatea unui sunet în raport cu pragul auditiv normal al urechii umane la o anumită frecvență, corectând dB SPL în funcție de sensibilitatea auditivă dependentă de frecvență, pe baza curbei pragului la persoane cu auz normal."
+},
+{
+"id": "mmxf9v97430x14",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Despre fibrele aferente ale nervului auditiv, care afirmație este corectă?",
+"e": "Fibrele cele mai sensibile au activitate spontană ridicată, prag apropiat de 0 dB SPL și se saturează la ~40 dB SPL; cele cu prag înalt acoperă sunetele foarte intense.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fibrele cele mai sensibile au activitate spontană redusă și prag înalt",
+"Fibrele cu prag înalt și activitate spontană redusă nu se saturează nici peste 100 dB SPL",
+"Toate fibrele se saturează la aproximativ 40 dB SPL",
+"Fibrele cu prag apropiat de 0 dB SPL au activitate spontană scăzută"
+],
+"a": 1
+},
+{
+"id": "mmxf9v97745x0",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "cm",
+"q": "Despre reflexele care mențin stabilitatea imaginii retiniene și despre proiecțiile retinei către mezencefal sunt corecte:",
+"e": "Stabilitatea imaginii depinde de reflexele vestibulo-ocular și optokinetic; pretectumul mediază reflexul pupilar, iar coliculul superior fixarea privirii. Neuronii postganglionari sunt în ganglionul ciliar, nu în nucleul suprachiasmatic.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Reflexul vestibulo-ocular și reflexul optokinetic contribuie la stabilitatea imaginii pe retină",
+"Regiunea pretectală are un rol important în reacția pupilei la lumină",
+"Proiecția spre coliculul superior contribuie la fixarea privirii, de exemplu în reflexul optokinetic",
+"Neuronii preganglionari parasimpatici ai reflexului pupilar se află în nucleii Edinger-Westphal",
+"Neuronii postganglionari ai reflexului pupilar de constricție se află în nucleul suprachiasmatic"
+],
+"a": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mmxf9v97745x1",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "De ce celulele ciliate externe sunt afectate în mod special dacă membrana tectoria este deplasată sau ridicată experimental?",
+"e": "Stereociliile celulelor ciliate externe sunt în contact strâns cu membrana tectoria, spre deosebire de cele ale celulelor ciliate interne, separate de ea printr-un spațiu îngust.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Stereociliile lor sunt ancorate puternic în membrana tectoria și pot fi smulse din celule",
+"Stereociliile lor sunt separate de membrana tectoria printr-un spațiu larg",
+"Sunt dispuse într-un singur rând, fiind mai expuse",
+"Nu au stereocilii, deci depind de endolimfă"
+],
+"a": 0
+},
+{
+"id": "mmxf9v97745x2",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Care este explicația pentru faptul că fibrele nervului auditiv pot codifica frecvența sunetelor până la ~4 kHz, deși o fibră nu poate genera un potențial de acțiune la fiecare ciclu la frecvențe înalte?",
+"e": "Prin cuplarea de fază, potențialul de acțiune apare într-o anumită fază a ciclului, deși nu la fiecare ciclu, ceea ce păstrează informația temporală până la aproximativ 4 kHz.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Fibra descarcă în aceeași fază a ciclului stimulului, chiar dacă omite unele cicluri",
+"Fibra descarcă continuu cu frecvență constantă, independentă de stimul",
+"Fiecare fibră are o frecvență caracteristică egală cu 4 kHz",
+"Celulele ciliate externe amplifică fiecare ciclu individual"
+],
+"a": 0
+},
+{
+"id": "mmxf9v97745x3",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "mcq",
+"q": "Un pacient cu lezare a cuneusului stâng (deasupra șanțului calcarin) va avea pierderea vederii în:",
+"e": "Cuneusul primește informații din partea superioară a hemiretinei și reprezintă câmpul vizual inferior contralateral, deci o leziune stângă afectează câmpul inferior drept.",
+"src": "Generated from Neurofiziologie lectures",
+"o": [
+"Câmpul vizual inferior drept",
+"Câmpul vizual superior drept",
+"Câmpul vizual inferior stâng",
+"Câmpul vizual superior stâng"
+],
+"a": 0
+},
+{
+"id": "mmxf9v97745x4",
+"s": "physiology",
+"sec": "curs",
+"t": "Curs 3. Analizatorul vizual, Analizatorul auditiv",
+"k": "flash",
+"q": "Cum diferă mecanismul de acțiune al celulelor ganglionare intrinsec fotosensibile (cu melanopsină) față de bastonașe în controlul pupilei și ce proprietate unică au?",
+"e": "Melanopsina permite acestor celule (0,2–1% din celulele ganglionare) să semnalizeze susținut nivelul luminii ambiante, util pentru ritmul circadian și reflexul pupilar prelungit.",
+"src": "Generated from Neurofiziologie lectures",
+"a": "Bastonașele mediază constricția pupilară tranzitorie, în timp ce celulele ganglionare cu melanopsină (maxim în albastru) mediază constricția pe termen lung, proiectând spre nucleul pretectal olivar și nucleul suprachiasmatic. Ele generează potențiale de acțiune fără adaptare în timpul stimulării continue."
 }
 ]
