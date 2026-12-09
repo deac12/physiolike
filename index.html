@@ -48,6 +48,11 @@ nav b svg{width:22px;height:22px;flex:none}
 nav a{flex:none;text-decoration:none;padding:8px 13px;border-radius:9px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;min-height:40px;transition:background .15s,color .15s}
 nav a:hover{color:var(--ink);background:var(--panel)}
 nav a.on{color:var(--ink);background:color-mix(in srgb,var(--dc) 10%,var(--bg));font-weight:600}
+nav .sp{flex:1}nav a.logo{padding:6px 8px 6px 0;color:var(--ink)}nav a.logo:hover{background:none}nav a.logo b{margin:0}nav a.logo b span{display:inline!important}
+nav a.home{gap:7px;color:var(--ink);border:1px solid var(--line);font-weight:600}nav a.home svg{width:17px;height:17px}
+.htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.htiles .mode{text-decoration:none;color:var(--ink);min-height:150px}.htiles .mode .ic{background:color-mix(in srgb,var(--tc) 10%,var(--bg));color:var(--tc)}.htiles .mode em{color:var(--tc)}
+@media(max-width:800px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}.htiles .mode{min-height:0;padding:14px}.htiles .mode span{display:none}}
+.hsec{margin-top:28px}.hsec h2{margin:0 0 12px}
 nav a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--dc)}
 .mute{color:var(--mute)}.small{font-size:14px}
 .hero{border-bottom:1px solid var(--line);padding-bottom:28px}
@@ -353,7 +358,7 @@ function specimen(seed,id){
  return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cl${id}"><circle cx="60" cy="60" r="50"/></clipPath></defs><circle cx="60" cy="60" r="50" fill="var(--${id})" opacity=".12"/><g clip-path="url(#cl${id})">${cells}</g><circle cx="60" cy="60" r="50" fill="none" stroke="var(--${id})" stroke-opacity=".35"/></svg>`}
 const LOGO='<b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="var(--physiology)"/></svg><span>PhysioLike</span></b>';
 function nav(){
- $('#nav').innerHTML=LOGO+[{id:'today',name:'Today'},...SUBJ,{id:'mistakes',name:'Mistakes'},{id:'stats',name:'Stats'}].map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id==='today'||s.id==='stats'||s.id==='mistakes'?'all':s.id})"><span class="dot"></span>${s.name}</a>`).join('');
+ $('#nav').innerHTML=`<a class="logo" href="#today" aria-label="PhysioLike home">${LOGO}</a><span class="sp"></span>${route!=='today'||ses?`<a class="home" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Home</a>`:''}`;
  document.documentElement.style.setProperty('--c',`var(--${ses?ses.c:SN[route]?route:'all'})`)}
 function counts(s){const cs=cardsOf(s);return{cs,due:cs.filter(isDue).length,nw:cs.filter(isNew).length,m:pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length),wk:cs.filter(weak).length}}
 function acc(s,days=7){let n=0,ok=0;for(let i=0;i<days;i++){const d=stats.days[today(new Date(Date.now()-i*DAY))];const x=d&&(s==='all'?d:d[s]);if(x){n+=x.n;ok+=x.ok}}return n?pct(ok,n)+'%':'–'}
@@ -382,19 +387,25 @@ function installBlock(){if(!/github\.io$/.test(location.hostname)||matchMedia('(
  return `<div class="box inst"><div><strong>Install PhysioLike on your phone</strong><p class="mute small" style="margin:4px 0 0">${instEv?'It opens like an app and works offline.':ios?'In Safari, tap the Share button, then <b>Add to Home Screen</b>. It opens like an app and works offline.':'In Chrome, open the ⋮ menu and tap <b>Add to Home screen</b> or <b>Install app</b>. It opens like an app and works offline.'}</p></div><div class="btns">${instEv?'<button class="pri" data-inst="1">Install</button>':''}<button class="ghost" data-inst="0">Hide</button></div></div>`}
 function LS_get(k){try{return localStorage.getItem('pl_'+k)}catch(e){return null}}
 function viewToday(){
- const t=counts('all'),sampleOnly=!shared.length;
- return `<section class="band wrap"><div class="today"><div><h1>Today</h1><p class="mute">${t.due} due · ${t.nw} new · ${streak()} day streak · 7-day accuracy ${acc('all')}</p></div>
- <div class="acts"><button class="pri" data-go="review" data-s="all">Mixed review (${t.due+Math.min(t.nw,20)})</button><button data-go="exam" data-s="all">Mixed mock exam</button></div></div>
- ${installBlock()}${examBlock()}<div class="slides" style="margin-top:12px">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div>
- ${sampleOnly?'<p class="mute small">The questions now are a small sample set. They are replaced by questions built from your module bibliography as soon as it is added.</p>':''}
+ const t=counts('all'),sampleOnly=!shared.length,still=cardsOf('all').filter(stillW).length,ic=d=>`<i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
+ return `<section class="band wrap"><h1>Home</h1><p class="mute">${t.due} due · ${t.nw} new · ${streak()} day streak · 7-day accuracy ${acc('all')}</p>
+ ${installBlock()}
+ <div class="htiles">
+ <button class="mode go" data-go="review" data-s="all" style="--tc:var(--all)">${ic('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/>')}<strong>Today's review</strong><span>Due cards plus new ones, all subjects mixed.</span><em>${t.due+Math.min(t.nw,20)} cards →</em></button>
+ <button class="mode" data-go="exam" data-s="all" style="--tc:var(--all)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
+ <a class="mode" href="#mistakes" style="--tc:var(--bad)">${ic('<path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.1"/>')}<strong>Mistakes</strong><span>Every question you got wrong, with answers.</span><em>${still} still wrong →</em></a>
+ <a class="mode" href="#stats" style="--tc:var(--all)">${ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<strong>Stats</strong><span>Progress per topic and past mock exams.</span><em>${streak()} day streak →</em></a>
+ </div>
+ <div class="hsec"><h2>Subjects</h2><div class="slides">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}${s.subs?'-'+s.subs[0].id:''}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div></div>
+ <div class="hsec">${examBlock()}</div>
  <div class="cols sec"><div class="box"><h2>Activity</h2><p class="mute small">Short daily sessions beat long cramming. Aim to clear what is due every day.</p><div class="heat">${heat()}</div></div>
- <div class="box"><h2>How this app teaches</h2><div class="methods">
+ <details class="box fold"><summary>How this app teaches<span>Spaced repetition, active recall, interleaving</span></summary><div class="methods">
  <div><h3>Spaced repetition</h3><p>Each card comes back just before you would forget it: 1 day, 3 days, then longer gaps as you get it right.</p></div>
  <div><h3>Active recall</h3><p>You answer before you see the answer. Retrieving is what builds memory, rereading is not.</p></div>
  <div><h3>Testing and feedback</h3><p>Quizzes give instant explanations; mock exams hold feedback until the end, like the real thing.</p></div>
  <div><h3>Interleaving</h3><p>Mixed sessions shuffle topics and subjects, which trains you to pick the right concept, not just recall it.</p></div>
  <div><h3>Confidence rating</h3><p>Saying how sure you were catches lucky guesses, which then return sooner.</p></div>
- </div></div></div></section>`}
+ </div></details></div></section>`}
 function viewSubject(id){
  const S=SN[id],key=S.subs&&sub&&sub!=='toate'?id+':'+sub:id,k=counts(key),topics={};
  for(const c of k.cs)(topics[c.t]||(topics[c.t]=[])).push(c);
