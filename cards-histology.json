@@ -1,0 +1,3689 @@
+[
+{
+"id": "hi-lp-001",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "Pe preparatul de trahee (HE), cartilajul hialin se găsește în:",
+"o": [
+"Submucoasă",
+"Epiteliul de suprafață",
+"Mucoasă",
+"Tunica mijlocie a peretelui traheei"
+],
+"a": 3,
+"e": "De o parte și de alta a cartilajului se află pericondrul. Substanța fundamentală apare omogenă, palid albăstruie, cu condrocite izolate sau în grupuri.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-002",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "Stratul intern al pericondrului:",
+"o": [
+"Este fibro-vascular, cu fibre de colagen, fibrocite și vase",
+"Conține condrocite dispuse în condroplaste",
+"Este celular și conține condroblaste",
+"Este separat de cartilaj printr-o limită netă"
+],
+"a": 2,
+"e": "Stratul extern este fibro-vascular. Între pericondru și cartilaj nu există o limită precisă; trecerea este treptată.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-003",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "Condroblastele din pericondru au:",
+"o": [
+"Numeroși nuclei și talie gigantă",
+"Citoplasmă acidofilă și nucleu hipercrom",
+"Aspect lenticular, cu axul lung paralel cu suprafața cartilajului",
+"Formă rotundă, grupate în grupuri izogene"
+],
+"a": 2,
+"e": "Au citoplasmă bazofilă și nucleu ovalar, alungit, eucrom. Sunt celule în activitate, care sintetizează matricea.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-004",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "Condrocitele din cartilajul hialin sunt dispuse în lacune numite:",
+"o": [
+"Areole",
+"Lacune Howship",
+"Condroplaste",
+"Osteoplaste"
+],
+"a": 2,
+"e": "Sunt rotunde sau ovalare (poligonale în grupuri), cu citoplasmă bazofilă și nucleu rotund sau ovalar, hipercrom.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-005",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "În grupurile izogene axiale, condrocitele sunt:",
+"o": [
+"Așezate în inel sau în coroană",
+"Izolate, fiecare în matricea ei",
+"Dispuse paralel cu suprafața cartilajului",
+"Așezate unele peste altele, ca monedele într-un fișic"
+],
+"a": 3,
+"e": "Grupurile izogene au 3–8 celule. În grupurile coronare celulele sunt așezate radiar, în inel sau coroană.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-006",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "Matricea teritorială este:",
+"o": [
+"Substanța fundamentală condensată, mai intens bazofilă, din jurul condrocitelor și al grupurilor izogene",
+"Substanța fundamentală palidă dintre grupurile izogene",
+"Stratul extern al pericondrului",
+"Zona de resorbție de pe marginea traveelor"
+],
+"a": 0,
+"e": "Substanța fundamentală mai palidă dintre grupuri este matricea interteritorială.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-007",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "mcq",
+"q": "Fibrele de colagen din cartilajul hialin nu se disting deoarece:",
+"o": [
+"Există doar în pericondru",
+"Sunt foarte fine, submicroscopice, mascate de substanța fundamentală",
+"Sunt dizolvate de colorația HE",
+"Lipsesc complet din cartilajul hialin"
+],
+"a": 1,
+"e": "Cartilajul hialin are substanță fundamentală semidură, abundentă, și puține fibre, mascate de aceasta.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-008",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Pe osul uscat și șlefuit se studiază:",
+"o": [
+"Celulele osoase vii",
+"Componenta organică a osului",
+"Măduva roșie hematogenă",
+"Componenta minerală a osului"
+],
+"a": 3,
+"e": "Osul spongios colorat HE este decalcificat, deci arată componenta organică.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-009",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Un osteon, pe secțiune transversală, este format din:",
+"o": [
+"Canal Volkmann central, fără lamele",
+"Areole cu măduvă hematogenă",
+"Canal Havers central, înconjurat de 8–15 lamele osoase concentrice",
+"3–4 lamele arcuate fără canal"
+],
+"a": 2,
+"e": "Osul compact este format din sisteme haversiene (osteoane) și interhaversiene.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-010",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Canalele Volkmann:",
+"o": [
+"Leagă canalele haversiene între ele și nu sunt înconjurate de lamele osoase",
+"Sunt lacunele osteocitelor",
+"Sunt înconjurate de lamele concentrice",
+"Sunt paralele cu canalele Havers"
+],
+"a": 0,
+"e": "Au diametru mare și traiect oblic sau transversal; pe osul șlefuit apar negre.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-011",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Sistemele interhaversiene (intermediare) sunt:",
+"o": [
+"Zone de resorbție osoasă",
+"Trabecule care delimitează areole",
+"Lamele osoase arcuate, cu osteoplaste, care leagă osteoanele între ele",
+"Canale care leagă canalele Havers"
+],
+"a": 2,
+"e": "Pe osul uscat și șlefuit se văd printre osteoane.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-012",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Aspectul „de păianjen” al osteoplastelor se datorează:",
+"o": [
+"Fibrelor de colagen dintre lamele",
+"Canaliculelor lungi, subțiri, ramificate care pornesc din osteoplaste",
+"Prelungirilor osteoclastelor",
+"Canalelor Volkmann"
+],
+"a": 1,
+"e": "Prin canalicule osteoplastele vecine comunică între ele. Osteoplastele sunt cavități lenticulare pe marginea lamelelor.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-013",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Areolele osului spongios conțin:",
+"o": [
+"Lamele osoase concentrice",
+"Cartilaj hialin",
+"Canale Havers",
+"Măduvă roșie hematogenă"
+],
+"a": 3,
+"e": "Osul spongios are aspect buretos, cu trabecule (travee) scurte și neregulate, care delimitează areolele.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-014",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Osteoblastele de pe preparatul de os spongios (HE):",
+"o": [
+"Se găsesc doar în lacunele Howship",
+"Sunt turtite, în osteoplaste, cu nucleu hipercrom",
+"Sunt dispuse în șiraguri pe marginea traveelor, cu citoplasmă bazofilă abundentă și nuclei eucromi",
+"Sunt gigante, multinucleate, cu citoplasmă acidofilă"
+],
+"a": 2,
+"e": "Au formă cuboidală, ovalară sau triunghiulară.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-015",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Osteocitele sunt:",
+"o": [
+"Celule cuboidale în șiraguri, cu citoplasmă bazofilă",
+"Celule gigante cu numeroși nuclei hipocromi",
+"Celule turtite, lenticulare, în osteoplaste, cu citoplasmă redusă eozinofilă și nucleu hipercrom",
+"Celule în grupuri izogene"
+],
+"a": 2,
+"e": "Nucleul este ovalar sau alungit, uneori ratatinat.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-016",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Osteoclastele:",
+"o": [
+"Sunt numeroase în tot țesutul osos",
+"Sunt celule gigante, multinucleate, cu citoplasmă acidofilă, prezente doar în zonele de remodelare",
+"Sunt mononucleate, cu citoplasmă bazofilă",
+"Stau în osteoplaste"
+],
+"a": 1,
+"e": "Se dispun pe marginea areolelor, în contact cu traveea, în lacuna Howship (zona de resorbție, mai palid colorată). Nucleii sunt hipocromi.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-017",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Lacuna Howship este:",
+"o": [
+"Zona de resorbție osoasă, mai palid colorată, unde osteoclastul vine în contact cu traveea",
+"Canalul central al osteonului",
+"Spațiul medular al osului spongios",
+"Lacuna în care se află condrocitul"
+],
+"a": 0,
+"e": "Osteoclastele sunt prezente numai unde are loc remodelarea osoasă.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-018",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Fibra musculară netedă izolată, pe secțiune longitudinală, apare ca o celulă:",
+"o": [
+"Cu striații transversale regulate",
+"Fusiformă, cu citoplasmă omogenă eozinofilă și un singur nucleu central, alungit, hipocrom",
+"Ramificată, cu nuclei hipercromi",
+"În formă de panglică, cu nuclei multipli la periferie"
+],
+"a": 1,
+"e": "Axul lung al nucleului este paralel cu axul lung al celulei; extremitățile sunt efilate, centrul bombat.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-019",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "În fascicule, fibrele musculare netede sunt aranjate astfel încât:",
+"o": [
+"Fibrele sunt separate prin discuri intercalare",
+"Nucleii sunt aliniați pe același rând",
+"Extremitatea unei fibre se găsește la mijlocul fibrei vecine",
+"Capetele fibrelor se ating cap la cap"
+],
+"a": 2,
+"e": "Pe preparatul de vezică urinară de broască fasciculele au orientare variabilă, cu aspect de rețea.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-020",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "În musculara jejunului:",
+"o": [
+"Stratul intern are fibre circulare, iar cel extern fibre longitudinale",
+"Fibrele sunt striate scheletale",
+"Stratul intern are fibre longitudinale, iar cel extern circulare",
+"Există un singur strat, oblic"
+],
+"a": 0,
+"e": "Pe secțiunea transversală a jejunului, fibrele circulare apar secționate longitudinal (fusiforme), iar cele longitudinale apar secționate transversal (rotunde, cu nucleu central rotund).",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-021",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Preparatul de mușchi neted din vezica urinară de broască:",
+"o": [
+"Nu este o secțiune, ci o etalare pe lamă, după îndepărtarea mucoasei prin pensulare",
+"Este o impregnație argentică",
+"Este o secțiune transversală colorată HE",
+"Este un preparat de os șlefuit"
+],
+"a": 0,
+"e": "Permite observarea atât a fasciculelor, cât și a fibrelor musculare netede izolate.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-022",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Nucleii fibrei musculare striate scheletale sunt:",
+"o": [
+"Absenți pe secțiune longitudinală",
+"Multipli, alungiți, hipocromi, așezați la periferie sub sarcolemă",
+"Doi, centrali, hipercromi",
+"Unic, central, alungit"
+],
+"a": 1,
+"e": "Pe secțiune transversală se vede de obicei zero, unul sau maximum doi nuclei periferici, în funcție de nivelul secțiunii.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-023",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Colonetele Leydig reprezintă:",
+"o": [
+"Țesutul conjunctiv dintre fascicule",
+"Striațiile transversale, alternanța discurilor clare și întunecate",
+"Striațiile longitudinale date de aranjamentul miofibrilelor",
+"Grupurile de miofibrile de pe secțiunea transversală"
+],
+"a": 2,
+"e": "Se întind de la un capăt la celălalt al fibrei.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-024",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Câmpurile Cohnheim se observă:",
+"o": [
+"Pe secțiune longitudinală, ca benzi alternante",
+"În mușchiul neted, între fibre",
+"Doar în colorația cu impregnație argentică",
+"Pe secțiune transversală, ca grupuri de miofibrile (puncte eozinofile) delimitate de septe fine de sarcoplasmă"
+],
+"a": 3,
+"e": "Pe secțiune transversală fibra striată este rotund-ovalară.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-025",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Striațiile transversale ale fibrei musculare scheletale:",
+"o": [
+"Apar doar pe secțiune transversală",
+"Sunt paralele cu axul lung al fibrei",
+"Sunt date de nucleii aliniați",
+"Sunt date de alternanța discurilor întunecate (puternic eozinofile) și clare (palid eozinofile), perpendiculare pe axul fibrei"
+],
+"a": 3,
+"e": "Sunt paralele între ele și așezate la distanțe egale. Sarcoplasma este eozinofilă și heterogenă.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-026",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Impregnațiile argentice (Golgi, Cajal):",
+"o": [
+"Nu evidențiază prelungirile",
+"Colorează doar nucleii în albastru",
+"Colorează mielina în roz",
+"Colorează atât celula nervoasă cât și prelungirile ei în negru"
+],
+"a": 3,
+"e": "Neuronul poate fi vizualizat și cu HE. Nevrogliile se pun în evidență prin impregnații cu Ag sau Au (Golgi, Cajal, Del Rio Hortega).",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-027",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Neuronul piramidal din scoarța cerebrală are:",
+"o": [
+"Formă de pară, cu baza spre stratul granular",
+"Pericarion triunghiular, cu vârful spre suprafața scoarței și axonul pornind din mijlocul bazei",
+"Pericarion triunghiular, cu vârful spre profunzime",
+"Axonul pornind din vârful triunghiului"
+],
+"a": 1,
+"e": "Din vârfurile triunghiului pleacă una sau mai multe dendrite bogat ramificate (arbore dendritic).",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-028",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Astrocitul protoplasmatic apare ca o celulă:",
+"o": [
+"În formă de pară, cu 1–3 dendrite groase",
+"Mare, stelată, cu nucleu veziculos bine nucleolat",
+"Cu corp mare, triunghiular, și un axon lung",
+"Cu corp foarte mic și foarte multe prelungiri scurte, groase, bogat ramificate"
+],
+"a": 3,
+"e": "Uneori pe suprafața prelungirilor sunt prezente asperități. Se caută în jurul neuronilor piramidali.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-029",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Astrocitul protoplasmatic se găsește în:",
+"o": [
+"Substanța cenușie",
+"Canalul ependimar",
+"Substanța albă",
+"Sistemul nervos periferic"
+],
+"a": 0,
+"e": "Astrocitul fibros se găsește în substanța albă; oligodendroglia și microglia apar în ambele.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-030",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Care celulă glială aparține sistemului nervos periferic?",
+"o": [
+"Oligodendrocitul",
+"Celula ependimară",
+"Microglia",
+"Celula Schwann"
+],
+"a": 3,
+"e": "SNP: celule satelite și celule Schwann. SNC: astrocite, oligodendrocite, celule ependimare, microglii.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-031",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Neuronii multipolari din coarnele anterioare ale măduvei (HE) sunt:",
+"o": [
+"Mici, cu nucleu hipercrom, fără prelungiri",
+"În formă de pară, pe un singur rând",
+"Mari, stelați, cu citoplasmă bogată eozinofilă și nucleu rotund, central, veziculos, bine nucleolat",
+"Triunghiulari, cu vârful spre suprafață"
+],
+"a": 2,
+"e": "Printre ei se văd numeroși nuclei mici, hipercromi: celule gliale și neuroni mici de asociație.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-032",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Pe secțiunea transversală a măduvei spinării:",
+"o": [
+"Neuronii mari se află în coarnele posterioare",
+"Canalul ependimar se află în substanța albă",
+"Substanța cenușie, în formă de H, înconjoară canalul ependimar, iar substanța albă este la exterior",
+"Substanța albă este centrală, iar cea cenușie la exterior"
+],
+"a": 2,
+"e": "Substanța albă este acoperită de meninge. Neuronii multipolari mari sunt în coarnele anterioare, cei mai mici în cele posterioare.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-033",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Straturile scoarței cerebeloase, de la suprafață spre profunzime, sunt:",
+"o": [
+"Molecular, granular, celule Purkinje",
+"Molecular, celule Purkinje, granular",
+"Celule Purkinje, molecular, granular",
+"Granular, celule Purkinje, molecular"
+],
+"a": 1,
+"e": "Substanța cenușie este la exterior (scoarța cerebeloasă), substanța albă în interior (arborele vieții).",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-034",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Celula Purkinje:",
+"o": [
+"Are corp mic și prelungiri scurte cu asperități",
+"Are pericarion triunghiular cu vârful spre suprafață",
+"Are formă de pară; din vârf pleacă 1–3 dendrite groase ramificate în stratul molecular, iar axonul pleacă din bază spre substanța albă",
+"Se găsește în coarnele anterioare ale măduvei"
+],
+"a": 2,
+"e": "Formează un singur rând de celule, cu baza spre stratul granular. Citoplasma este eozinofilă, nucleul mare, hipocrom, central.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-035",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Cel mai gros și mai bogat în celule strat al scoarței cerebeloase este:",
+"o": [
+"Stratul granular",
+"Pia mater",
+"Stratul molecular",
+"Stratul celulelor Purkinje"
+],
+"a": 0,
+"e": "Stratul molecular, imediat sub meninge, are aspect fibrilar, fiind format mai ales din prelungirile neuronilor subiacenți.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-lp-f01",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul cartilaginos",
+"k": "flash",
+"q": "Descrie pericondrul cartilajului hialin.",
+"a": "Două straturi: extern fibro-vascular (fibre de colagen, puține fibrocite, vase) și intern celular (condroblaste lenticulare, cu axul lung paralel cu suprafața, citoplasmă bazofilă, nucleu ovalar alungit eucrom). Trecerea spre cartilaj este treptată, fără limită precisă.",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-f02",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul osos",
+"k": "flash",
+"q": "Ce celule recunoști pe preparatul de os spongios (HE) și cum arată?",
+"a": "Osteoblaste: în șiraguri pe marginea traveelor, cuboidale/ovalare, citoplasmă bazofilă abundentă, nuclei eucromi. Osteocite: în osteoplaste, turtite, citoplasmă redusă eozinofilă, nucleu hipercrom. Osteoclaste: puține, gigante, multinucleate, citoplasmă acidofilă, în lacunele Howship (zone de remodelare).",
+"src": "LP 1: Țesutul conjunctiv cartilaginos și osos"
+},
+{
+"id": "hi-lp-f03",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul muscular",
+"k": "flash",
+"q": "Cum deosebești la microscop fibra musculară netedă de cea striată scheletală?",
+"a": "Netedă: fusiformă, citoplasmă omogenă eozinofilă, un singur nucleu central, alungit, hipocrom. Striată scheletală: panglică (longitudinal) sau rotund-ovalară (transversal), sarcoplasmă heterogenă cu striații longitudinale (colonete Leydig) și transversale (discuri clare/întunecate), nuclei multipli periferici sub sarcolemă; pe transversal, câmpuri Cohnheim.",
+"src": "LP 4: Țesutul muscular"
+},
+{
+"id": "hi-lp-f04",
+"s": "histology",
+"sec": "lp",
+"t": "Țesutul nervos",
+"k": "flash",
+"q": "Ce straturi are scoarța cerebeloasă și ce conține fiecare?",
+"a": "Molecular (sub meninge): aspect fibrilar, prelungiri ale neuronilor subiacenți, inclusiv dendritele Purkinje. Stratul celulelor Purkinje: un singur rând de celule în formă de pară. Granular: lângă substanța albă, cel mai gros și mai bogat în celule.",
+"src": "LP 11: Țesutul nervos"
+},
+{
+"id": "hi-curs-001",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Colagenul de tip I reprezintă din matricea osoasă aproximativ:",
+"o": [
+"10%",
+"75%",
+"50%",
+"95%"
+],
+"a": 3,
+"e": "Mineralele (hidroxiapatită) se găsesc în fibre și în substanța fundamentală.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-002",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Osul imatur (primar) se caracterizează prin:",
+"o": [
+"Lipsa celulelor",
+"Osteoane bine formate",
+"Lamele concentrice regulate",
+"Aspect neorganizat, nelamelar, cu mai multe celule"
+],
+"a": 3,
+"e": "Osul matur (lamelar) este format din osteoane.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-003",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "mcq",
+"q": "Calusul osos apare în vindecarea fracturii după aproximativ:",
+"o": [
+"1 săptămână",
+"3–4 luni",
+"2 zile",
+"5 ani"
+],
+"a": 1,
+"e": "Hematom → țesut de granulație (1 săpt) → calus fibrocartilaginos (3–4 săpt) → calus osos → remodelare.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-004",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osteocite, sunt adevărate:",
+"o": [
+"Participă la homeostazia calciului sanguin",
+"Sunt celule osoase mature, înconjurate complet de matrice",
+"Derivă din monocite",
+"Osteocitele de resorbție pot resorbi cantități mici de matrice (osteoliză osteocitică)",
+"Sunt celule multinucleate"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Au 3 stadii: în repaus, formatoare, de resorbție. Moartea lor duce la resorbție de către osteoclaste.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-005",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osteoclaste, sunt adevărate:",
+"o": [
+"Prezintă microvili în contact cu osul",
+"Sunt celule mari, multinucleate",
+"Creează un mediu acid pentru mobilizarea Ca",
+"Sunt localizate în osteoplaste",
+"Secretă osteoid"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Osteoidul e secretat de osteoblaste; în osteoplaste stau osteocitele.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-006",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Componentele substanței fundamentale secretate de osteoblaste (BMP) includ:",
+"o": [
+"Catepsina K",
+"Osteonectina",
+"Osteocalcina",
+"Colagenul de tip II",
+"Sialoproteinele"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "Catepsina K este a osteoclastului; osul are colagen de tip I.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-007",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osteon (sistemul Havers), sunt adevărate:",
+"o": [
+"Canalul Havers conține vase mici și nervi",
+"Are lamele concentrice în jurul unui canal central",
+"Toate osteoanele au aceeași vârstă",
+"Se găsește în principal în osul spongios",
+"Axul lung este de obicei paralel cu axul lung al osului"
+],
+"a": [
+0,
+1,
+4
+],
+"e": "Osteoanele au mărimi și vârste variabile; formează osul compact.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-008",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osificarea intramembranoasă, sunt adevărate:",
+"o": [
+"Spiculii cresc prin apoziție",
+"Începe cu agregarea celulelor mezenchimale în centre de osificare",
+"Formează oasele lungi",
+"Se formează pe un model de cartilaj hialin",
+"Celulele osteoprogenitoare se diferențiază în osteoblaste"
+],
+"a": [
+0,
+1,
+4
+],
+"e": "Zona devine mai vascularizată; osteoblastele prinse în matrice devin osteocite.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-009",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "În zona de osteoid a plăcii de creștere:",
+"o": [
+"Se formează os spongios primar",
+"Vasele și țesutul conjunctiv invadează spațiile lăsate de condrocitele moarte",
+"Osteoblastele depun osteoid pe spiculii calcificați",
+"Cartilajul este resorbit",
+"Condrocitele se divid în coloane"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Diviziunea în coloane are loc în zona de proliferare.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-010",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Remodelarea osoasă:",
+"o": [
+"Are loc toată viața",
+"Implică osteoclaste și osteoblaste",
+"Se oprește după închiderea plăcilor de creștere",
+"Repară microfracturile zilnice",
+"Reglează calciul și fosforul sanguin"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Menține și rezistența scheletului.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-011",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre structura osului lung, sunt adevărate:",
+"o": [
+"Diafiza este din os compact",
+"Epifiza este din os spongios",
+"Cavitățile sunt tapetate de endost cu celule osteoprogenitoare",
+"Suprafața externă e acoperită de periost",
+"Suprafața articulară e acoperită de periost"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Suprafața articulară este acoperită de cartilaj articular.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-012",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Celulele osteoprogenitoare:",
+"o": [
+"Derivă din monocite",
+"Derivă din celula mezenchimală",
+"Se găsesc în stratul intern al periostului",
+"Sunt multinucleate",
+"Se găsesc în endost"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "Dau naștere osteoblastelor (și fibroblastelor, condroblastelor).",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-013",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osteoblaste, sunt adevărate:",
+"o": [
+"Resorb osul prin catepsina K",
+"Secretă osteoidul",
+"Au citoplasmă bazofilă datorită RER abundent",
+"Sunt multinucleate",
+"Sunt celule cubice/poligonale"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "Resorbția este funcția osteoclastului.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-014",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Markeri serici ai activității osteoblastice sunt:",
+"o": [
+"Mioglobina",
+"Osteocalcina",
+"Anhidraza carbonică",
+"Catepsina K",
+"Fosfataza alcalină"
+],
+"a": [
+1,
+4
+],
+"e": "Catepsina K și anhidraza carbonică țin de osteoclast.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-015",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Osteoclastul:",
+"o": [
+"Folosește pompe de protoni ATP-dependente",
+"Creează lacuna Howship",
+"Se găsește în osteoplast",
+"Degradează componenta organică cu catepsina K și metaloproteinaze",
+"Derivă din linia monocitară"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "În osteoplaste stau osteocitele.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-016",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre matricea osoasă, sunt adevărate:",
+"o": [
+"Conține colagen de tip II",
+"Duritatea se datorează hidroxiapatitei",
+"Colagenul I reprezintă ~95% din componenta organică",
+"Mineralele lipsesc din fibre",
+"Rezistența se datorează colagenului"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "Mineralele se găsesc în fibre și în substanța fundamentală.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-017",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre reglarea hormonală a osului:",
+"o": [
+"Parathormonul stimulează resorbția osoasă",
+"Calcitonina inhibă resorbția și crește calcificarea osteoidului",
+"Calcitonina stimulează osteoclastele",
+"Parathormonul crește calcemia",
+"Calcitonina scade calcemia"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-018",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Osul imatur (primar):",
+"o": [
+"Are mai multe celule decât osul matur",
+"Are lamele concentrice regulate",
+"Este format din osteoane bine formate",
+"Are aspect neorganizat, nelamelar",
+"Este os lamelar"
+],
+"a": [
+0,
+3
+],
+"e": "Osul matur este lamelar, format din osteoane.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-019",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre canalele osului compact:",
+"o": [
+"Canalele Volkmann leagă canalele Havers între ele",
+"Canalele Volkmann sunt paralele cu osteonul",
+"Canalul Havers conține vase mici și nervi",
+"Canaliculele leagă lacunele între ele",
+"Canalele Volkmann leagă canalele Havers cu cavitatea medulară"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "Canalele Volkmann sunt transversale/oblice.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-020",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre lamelele osului compact:",
+"o": [
+"Lamelele interstițiale sunt lamele noi în formare",
+"Fibrele de colagen sunt paralele în aceeași lamelă",
+"Fibrele au orientări diferite în lamele succesive",
+"Toate osteoanele au aceeași vârstă",
+"Lamelele interstițiale sunt resturi de osteoane vechi"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "Arată remanierea continuă a osului.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-021",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre periost, sunt adevărate:",
+"o": [
+"Acoperă suprafața externă a osului",
+"Stratul intern conține celule osteoprogenitoare",
+"Acoperă suprafața articulară",
+"Tapetează cavitatea medulară",
+"Fibrele Sharpey îl ancorează la os la inserția ligamentelor"
+],
+"a": [
+0,
+1,
+4
+],
+"e": "Suprafața articulară are cartilaj; cavitatea medulară e tapetată de endost.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-022",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Osificarea endocartilaginoasă:",
+"o": [
+"Pornește de la un model de cartilaj hialin",
+"Formează oasele scurte",
+"Formează oasele lungi",
+"Nu implică cartilaj",
+"Formează oasele late ale craniului"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Oasele late se formează prin osificare intramembranoasă.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-023",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Zonele plăcii de creștere includ:",
+"o": [
+"Zona de rezervă",
+"Zona de hipertrofie",
+"Zona plexiformă",
+"Zona de proliferare",
+"Zona de osteoid"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "A cincea zonă este cea de eroziune/resorbție.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-024",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "În zona de hipertrofie a plăcii de creștere:",
+"o": [
+"Condrocitele se divid în coloane",
+"Matricea este comprimată în benzi lineare",
+"Osteoblastele depun osteoid",
+"Condrocitele se hipertrofiază",
+"Condrocitele secretă fosfatază alcalină"
+],
+"a": [
+1,
+3,
+4
+],
+"e": "Diviziunea în coloane = zona de proliferare; osteoid = zona de osteoid.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-025",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Etapele vindecării unei fracturi includ:",
+"o": [
+"Calusul fibrocartilaginos",
+"Calusul osos, apoi remodelarea",
+"Hematomul",
+"Țesutul de granulație",
+"Formarea plăcii de creștere"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Calusul fibrocartilaginos apare la 3–4 săptămâni, calusul osos la 3–4 luni.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-026",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osteocite:",
+"o": [
+"Moartea lor duce la resorbție de către osteoclaste",
+"Sunt precursori ai osteoblastelor",
+"Secretă catepsina K",
+"Stau în osteoplaste",
+"Comunică prin canalicule"
+],
+"a": [
+0,
+3,
+4
+],
+"e": "",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-027",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Despre osul spongios și compact:",
+"o": [
+"Osul spongios mai este numit trabecular",
+"Osul spongios predomină în epifiză",
+"Osul compact predomină în diafiză",
+"Diafiza este tapetată la exterior de endost",
+"Osteoanele formează osul spongios"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Osteoanele formează osul compact.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-028",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Mediul acid creat de osteoclast:",
+"o": [
+"Rezultă din activitatea anhidrazei carbonice",
+"Dizolvă componenta minerală",
+"Este produs de fosfataza alcalină",
+"Necesită pompe de protoni ATP-dependente",
+"Degradează singur colagenul fără enzime"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Componenta organică necesită catepsina K și metaloproteinaze.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-029",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Osificarea intramembranoasă:",
+"o": [
+"Osteoblastele prinse în matrice devin osteocite",
+"Începe cu centre de osificare din mezenchim",
+"Formează oasele late",
+"Pornește de la cartilaj hialin",
+"Zona devine mai vascularizată"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-030",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Componente ale matricei secretate de osteoblaste:",
+"o": [
+"Osteocalcina",
+"Sialoproteine",
+"Osteonectina",
+"Colagen de tip I",
+"Colagen de tip II"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Colagenul II este al cartilajului.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-031",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "cm",
+"q": "Remodelarea osoasă:",
+"o": [
+"Este realizată de osteoclaste și osteoblaste",
+"Există doar în copilărie",
+"Explică existența lamelelor interstițiale",
+"Continuă toată viața",
+"Repară microfracturile"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-032",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "flash",
+"q": "Enumeră cele 4 tipuri de celule osoase și rolul fiecăreia.",
+"a": "Osteoprogenitoare (precursori, din mezenchim; periost intern și endost), osteoblaste (secretă osteoidul și îl calcifică), osteocite (mature, în osteoplaste, mențin matricea), osteoclaste (multinucleate, din linia monocitară, resorb osul).",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-033",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "flash",
+"q": "Descrie mecanismul resorbției osoase de către osteoclast.",
+"a": "Anhidraza carbonică produce acid carbonic (bicarbonat + H+); protonii sunt pompați transcelular de pompe ATP-dependente; mediul acid dizolvă mineralul; componenta organică e degradată de catepsina K și metaloproteinaze; rezultă lacuna Howship.",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-034",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "flash",
+"q": "Enumeră cele 5 zone ale plăcii de creștere.",
+"a": "1. cartilaj de rezervă; 2. proliferare (coloane); 3. hipertrofie (fosfatază alcalină); 4. eroziune/resorbție (condrocitele degenerează, matricea se calcifică, pătrund vase); 5. osteoid (osteoblastele depun osteoid, se formează os spongios primar).",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-035",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul osos",
+"k": "flash",
+"q": "Care sunt etapele vindecării unei fracturi?",
+"a": "Hematom → țesut de granulație (~1 săptămână) → calus fibrocartilaginos/moale (3–4 săptămâni) → calus osos (3–4 luni) → remodelare (luni–ani).",
+"src": "Curs: Osul și celulele osoase"
+},
+{
+"id": "hi-curs-036",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Tubii T străbat fibra musculară la nivelul:",
+"o": [
+"Benzii H",
+"Liniei M",
+"Joncțiunii dintre banda I și banda A",
+"Striei Z"
+],
+"a": 2,
+"e": "Sunt invaginații ale sarcolemei, comunică cu spațiul extracelular.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-037",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Miofibrilele ocupă din volumul fibrei musculare aproximativ:",
+"o": [
+"95%",
+"20%",
+"80%",
+"50%"
+],
+"a": 2,
+"e": "Grosime 0,2–2 μ, paralele cu axul fibrei.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-038",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "mcq",
+"q": "Celula musculară netedă are lungimea de aproximativ:",
+"o": [
+"20–50 cm",
+"15–20 μ",
+"150 μ",
+"1–2 mm"
+],
+"a": 1,
+"e": "Diametru 3–8 μ; cele mai mari în uterul gravid.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-039",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre sarcolema fibrei musculare striate, sunt adevărate:",
+"o": [
+"Conține complexul distrofină-glicoproteine",
+"Prezintă invaginații regulate: tubii T",
+"Integrinele leagă membrana bazală prin receptorii pentru laminină",
+"Conține caveole cu caveolină ca structură caracteristică",
+"Nu are membrană bazală"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Caveolele sunt caracteristice mușchiului neted; toate celulele musculare au lamina bazală.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-040",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre reticulul sarcoplasmic al fibrei striate, sunt adevărate:",
+"o": [
+"Lumenul lui comunică liber cu spațiul extracelular",
+"Este un reticul endoplasmic rugos modificat",
+"Stochează Ca2+ în repaus",
+"Formează sistemul tubular longitudinal L",
+"Cisternele terminale stau lângă un tub T"
+],
+"a": [
+2,
+3,
+4
+],
+"e": "Tubii T comunică cu exteriorul; RS este REN modificat.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-041",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Creatinfosfokinaza (CPK) din fibra musculară:",
+"o": [
+"Fixează oxigenul",
+"Reface rezervele de ATP",
+"Este o proteină contractilă",
+"Participă la catabolizarea creatinei în creatinină",
+"Desface creatin-fosfatul în creatină și fosfat"
+],
+"a": [
+1,
+3,
+4
+],
+"e": "Mioglobina fixează oxigenul. Creatininemia reflectă masa musculară și funcția renală.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-042",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre discurile miofibrilei, sunt adevărate:",
+"o": [
+"Discul A este anizotrop",
+"Discul I are ~0,8 μ și e împărțit de stria Z",
+"Banda H conține stria Z",
+"Discul A are ~1,5 μ",
+"Discul I este izotrop în lumină polarizată"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Banda H este în mijlocul benzii A și conține linia M.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-043",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Fibrele musculare albe:",
+"o": [
+"Sunt fibre mari",
+"Asigură mișcări de precizie",
+"Sunt rapide (fast twitch)",
+"Obosesc greu",
+"Au puțină mioglobină și mitocondrii"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "Au rezistență mică la oboseală; sunt bogat inervate.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-044",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre celula musculară netedă, sunt adevărate:",
+"o": [
+"Este fusiformă",
+"Are un singur nucleu central",
+"Are miofibrile organizate în sarcomere",
+"Are citoplasmă eozinofilă omogenă",
+"Nucleul se scurtează și devine spiralat în contracție"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Lipsesc miofibrilele, discurile și sarcomerul.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-045",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Contracția mușchiului neted:",
+"o": [
+"Este influențată de hormoni ca ocitocina și estrogenii",
+"Poate fi tonică",
+"Poate fi ritmică, miogenă",
+"Necesită plăci motorii tipice",
+"Este involuntară"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "Unele punți actină-miozină permanente explică tonusul intrinsec.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-046",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Țesutul muscular striat scheletic:",
+"o": [
+"Este sub control vegetativ",
+"Are contracții puternice, rapide, voluntare",
+"Este format din sincițiu multinucleat",
+"Este atașat oaselor",
+"Include mușchii striați viscerali (limbă, faringe, diafragm)"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "Controlul vegetativ și hormonal privește mușchiul neted.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-047",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Celule non-musculare cu proprietăți contractile sunt:",
+"o": [
+"Pericitele",
+"Celulele mioepiteliale",
+"Celulele satelite",
+"Miofibroblaștii",
+"Fibroblaștii obișnuiți"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Celulele satelite sunt celule stem musculare.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-048",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Terminologie specifică celulei musculare:",
+"o": [
+"Sarcomerul = nucleul",
+"Reticulul sarcoplasmic = RER",
+"Reticulul sarcoplasmic = REN",
+"Sarcolema = membrana celulară",
+"Sarcoplasma = citoplasma"
+],
+"a": [
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-049",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Markeri imunohistochimici ai țesutului muscular:",
+"o": [
+"GFAP – mușchi neted",
+"Desmina – diferențiere miogenă",
+"Mioglobina – specifică mușchiului striat",
+"Actina – marker citoplasmatic",
+"Caldesmona – predominant în mușchiul neted"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "GFAP este markerul astrocitelor.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-050",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre colorațiile țesutului muscular:",
+"o": [
+"Masson-Goldner: colagen verde",
+"Masson-Goldner: fibre musculare maro",
+"Van Gieson: colagen verde",
+"Van Gieson: fibre musculare galbene",
+"Van Gieson: colagen roșu"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-051",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre țesutul conjunctiv al mușchiului scheletic:",
+"o": [
+"Perimisiumul înconjoară un fascicul",
+"Endomisiumul conține vasele cu diametrul cel mai mare",
+"Endomisiumul înconjoară fiecare fibră",
+"Epimisiumul înconjoară mușchiul",
+"Perimisiumul este format doar din reticulină"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "Vasele cele mai mari sunt în epimisium.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-052",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Mușchii pentru mișcări grosiere (fesieri) au:",
+"o": [
+"Lipsă de epimisium",
+"Relativ puțin țesut conjunctiv",
+"Mult țesut conjunctiv",
+"Fascicule voluminoase",
+"Fascicule mici"
+],
+"a": [
+1,
+3
+],
+"e": "Mușchii extrinseci ai ochiului au fascicule mici și mult țesut conjunctiv.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-053",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Fibra musculară striată scheletică:",
+"o": [
+"Nucleii nu se mai pot divide",
+"Are un singur nucleu central",
+"Este un sincițiu multinucleat",
+"Nu are membrană bazală",
+"Are nuclei periferici, sub sarcolemă"
+],
+"a": [
+0,
+2,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-054",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Celulele satelite:",
+"o": [
+"Participă la regenerare",
+"Sunt celule gliale",
+"Se află în endomisium, în afara laminei bazale",
+"Sunt situate între sarcolemă și lamina bazală",
+"Sunt celule stem musculare"
+],
+"a": [
+0,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-055",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Tubii T:",
+"o": [
+"Fac parte din reticulul sarcoplasmic",
+"Sunt invaginații ale sarcolemei",
+"La mamifere sunt la joncțiunea benzilor A și I",
+"Comunică cu spațiul extracelular",
+"Există și în mușchiul neted"
+],
+"a": [
+1,
+2,
+3
+],
+"e": "Mușchiul neted nu are sistem T.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-056",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre sarcomer:",
+"o": [
+"Conține două jumătăți de bandă I",
+"Este cuprins între două linii M",
+"Conține o bandă A întreagă",
+"Este cuprins între două strii Z",
+"Măsoară 2–3 μ în repaus"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-057",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre filamentele subțiri:",
+"o": [
+"Conțin troponină",
+"Sunt ancorate în stria Z",
+"Conțin tropomiozină",
+"Sunt formate din actină F",
+"Se găsesc numai în banda A"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Doar filamentele groase de miozină sunt numai în banda A.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-058",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre filamentele groase:",
+"o": [
+"Au aranjament bipolar",
+"Sunt formate din miozină",
+"Conțin troponină",
+"Sunt ancorate în stria Z",
+"Se găsesc numai în banda A"
+],
+"a": [
+0,
+1,
+4
+],
+"e": "Miozina are formă de crosă de golf.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-059",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre miofibrile:",
+"o": [
+"Lipsesc în fibra striată",
+"În secțiune longitudinală formează colonetele Leydig",
+"În secțiune transversală formează câmpurile Cohnheim",
+"Sunt paralele cu axul fibrei",
+"Ocupă ~80% din volumul fibrei"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-060",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Fibrele musculare roșii:",
+"o": [
+"Au multă mioglobină",
+"Au multe mitocondrii",
+"Sunt rezistente la oboseală",
+"Sunt mici",
+"Sunt rapide și obosesc ușor"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Predomină în mușchii posturali.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-061",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Celula musculară netedă:",
+"o": [
+"Are 3–8 μ diametru",
+"Este cea mai mare în uterul gravid",
+"Are 15–20 μ lungime",
+"Este multinucleată",
+"Are miofibrile cu striații"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-062",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Mușchiul neted nu are:",
+"o": [
+"Actină",
+"Sarcomere",
+"Sistem tubular T",
+"Troponină",
+"Nucleu"
+],
+"a": [
+1,
+2,
+3
+],
+"e": "Troponina este înlocuită de calmodulină și caldesmonă.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-063",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre corpii denși ai mușchiului neted:",
+"o": [
+"Sunt joncțiuni gap",
+"Conțin α-actinină",
+"Pot fi subsarcolemali (arii dense)",
+"Conțin caveolină",
+"Sunt echivalentul striei Z"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-064",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Despre caveolele mușchiului neted:",
+"o": [
+"Sunt invaginații ale sarcolemei",
+"Conțin caveolină",
+"Sunt corpi denși",
+"Sunt bogate în colesterol",
+"Sunt sarcomere incomplete"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-065",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Contracția mușchiului neted:",
+"o": [
+"Necesită tubi T",
+"Începe prin legarea Ca2+ de troponina C",
+"Implică kinaza lanțurilor ușoare de miozină",
+"Începe prin legarea Ca2+ de calmodulină",
+"Celulele sunt sincronizate prin nexusuri"
+],
+"a": [
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-066",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Mușchiul striat visceral se găsește în:",
+"o": [
+"Limbă",
+"Partea superioară a esofagului",
+"Faringe",
+"Diafragm",
+"Vezica urinară"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Vezica urinară are mușchi neted.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-067",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "cm",
+"q": "Mușchiul neted formează componenta musculară din:",
+"o": [
+"Tractul gastro-intestinal",
+"Limbă",
+"Vasele de sânge",
+"Uter",
+"Vezica urinară"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-068",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "flash",
+"q": "Descrie organizarea țesutului conjunctiv din mușchiul scheletic.",
+"a": "Endomisium: fibre de reticulină în jurul fiecărei fibre, cu cele mai fine vase și nervi. Perimisium: țesut mai dens în jurul unui fascicul, vase și nervi mai mari. Epimisium: manșon gros în jurul mai multor fascicule (mușchiul), vasele și nervii cei mai mari; se continuă cu tendonul, prinse de os prin fibre Sharpey.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-069",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "flash",
+"q": "Descrie cuplarea excitație-contracție în fibra striată.",
+"a": "Influxul de la joncțiunea neuromusculară produce o undă de depolarizare pe sarcolemă; aceasta pătrunde prin tubii T, iar la triade e transmisă reticulului sarcoplasmic (sistemul L), care eliberează Ca2+; filamentele de actină glisează printre cele de miozină (ATP, miozin-ATP-ază) și sarcomerul se scurtează.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-070",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "flash",
+"q": "Compară fibrele roșii, albe și intermediare.",
+"a": "Roșii: mici, multă mioglobină și mitocondrii, lente, rezistente la oboseală, mușchi posturali. Albe: mari, puțină mioglobină, rapide, obosesc ușor, tensiune mare, mișcări fine de precizie. Intermediare: caractere intermediare.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-071",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul muscular",
+"k": "flash",
+"q": "Care sunt diferențele structurale principale dintre mușchiul striat scheletic și cel neted?",
+"a": "Striat: sincițiu multinucleat, nuclei periferici, miofibrile cu sarcomere, tubi T și triade, troponină, plăci motorii. Neted: celulă fusiformă mică, nucleu unic central, fără sarcomere, tubi T sau sistem L, corpi denși, caveole, calmodulină și caldesmonă, joncțiuni gap.",
+"src": "Curs: Țesutul muscular scheletic și neted"
+},
+{
+"id": "hi-curs-072",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Cei mai mari neuroni (până la 125 µ) sunt:",
+"o": [
+"Neuronii bipolari din retină",
+"Celulele Betz",
+"Celulele amacrine",
+"Celulele granulare"
+],
+"a": 1,
+"e": "Dimensiunile neuronilor variază între 4 și 125 µ.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-073",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Fanta sinaptică are o lățime de:",
+"o": [
+"1 nm",
+"200–300 nm",
+"2–3 µm",
+"20–30 nm"
+],
+"a": 3,
+"e": "Conține glicocalix (material electronodens).",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-074",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "În porocitoză se formează un por tranzitor de:",
+"o": [
+"20–30 nm",
+"100 nm",
+"1 µm",
+"1 nm"
+],
+"a": 3,
+"e": "Nu implică fuziunea membranelor; apare în prezența calciului.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-075",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "mcq",
+"q": "Microglia reprezintă aproximativ:",
+"o": [
+"25% din celulele SNC",
+"5% din celulele SNC",
+"50% din celulele SNC",
+"0,1% din celulele SNC"
+],
+"a": 1,
+"e": "Morfologia variază după starea de activitate.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-076",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre corpii Nissl, sunt adevărate:",
+"o": [
+"Sunt prezenți în somă și în dendrite",
+"Corespund RER",
+"Sunt vizibili doar în ME",
+"Sunt absenți în conul de emergență și axon",
+"Se colorează cu eozină"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Sunt bazofili și vizibili în MO.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-077",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre dendrite, sunt adevărate:",
+"o": [
+"Sunt deseori multiple, scurte și ramificate",
+"Iau naștere din conul de emergență",
+"Transmit informații eferente sub formă de potențial de acțiune",
+"Nu sunt niciodată mielinizate",
+"Au spini dendritici"
+],
+"a": [
+0,
+3,
+4
+],
+"e": "Dendritele transmit informații aferente, ca potențial excitator sau inhibitor.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-078",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Componenta presinaptică (butonul terminal) conține:",
+"o": [
+"Joncțiuni strânse cu membrana postsinaptică",
+"Canale de Ca2+ voltaj-dependente",
+"Proteine de transport pentru recaptarea neurotransmițătorilor",
+"Vezicule sinaptice cu neurotransmițători",
+"Numeroase mitocondrii mici"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "Densitatea presinaptică este bogată în t-SNARE și sinaptotagmină.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-079",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre porocitoză, sunt adevărate:",
+"o": [
+"Nu implică fuziunea membranelor",
+"Vezicula nu mai este reciclată",
+"Veziculele sunt ancorate prin SNARE și sinaptotagmină",
+"Porul tranzitor are 20–30 nm",
+"Necesită prezența calciului"
+],
+"a": [
+0,
+2,
+4
+],
+"e": "Porul are 1 nm; după eliberare se formează o veziculă de endocitoză pentru reîncărcare.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-080",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Funcțiile astrocitelor includ:",
+"o": [
+"Stocarea glucozei sub formă de glicogen",
+"Formarea tecii de mielină în SNC",
+"Formarea cicatricei gliale",
+"Homeostazia ionică",
+"Menținerea barierei hemato-encefalice"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "Mielina SNC este formată de oligodendrocite.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-081",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre oligodendrocitele mielinizante, sunt adevărate:",
+"o": [
+"Sunt celule mici, de 6–8 µ",
+"Mielinizează un singur segment al unui singur axon",
+"Prelungirile lor merg spre mai mulți axoni",
+"Nu conțin gliofilamente",
+"Exprimă proteina S100"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "Un singur segment de axon este mielinizat de celula Schwann (SNP).",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-082",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Proteine specifice mielinei SNC sunt:",
+"o": [
+"MBP",
+"P0",
+"MAG",
+"MOG",
+"GFAP"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "P0 este abundentă în mielina SNP.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-083",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre ependimocite, sunt adevărate:",
+"o": [
+"Stratul subependimar este nișă pentru celulele stem neurale",
+"Tapetează ventriculii și canalul ependimar",
+"Sunt unite prin joncțiuni gap",
+"Sunt macrofage ale SNC",
+"Cele ciliate facilitează circulația LCR"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "Macrofagele SNC sunt microgliile.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-084",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre celulele Schwann, sunt adevărate:",
+"o": [
+"O celulă mielinizează un singur segment de axon",
+"Sunt așezate pe o membrană bazală",
+"Sunt celule ale SNC",
+"Celulele satelite din ganglioni sunt celule Schwann non-mielinizante",
+"Există forme mielinizante și non-mielinizante"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Celulele Schwann sunt în SNP.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-085",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Nevroglia SNC cuprinde:",
+"o": [
+"Oligodendrocitele",
+"Celulele ependimare",
+"Astrocitele",
+"Celulele satelite",
+"Celulele Schwann"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Schwann și satelite sunt în SNP.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-086",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre microglie:",
+"o": [
+"Are originea în MOH",
+"Este formată din macrofagele SNC",
+"Reprezintă ~5% din celulele SNC",
+"Formează mielina",
+"Derivă din neuroectoderm"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-087",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Markeri imunohistochimici ai neuronului:",
+"o": [
+"CD68",
+"NFP",
+"GFAP",
+"Sinaptofizina",
+"NSE"
+],
+"a": [
+1,
+3,
+4
+],
+"e": "GFAP – astrocite; CD68 – microglie activată.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-088",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre sinaptofizină:",
+"o": [
+"Este cel mai utilizat marker neuronal",
+"Se găsește în mielină",
+"Dă marcaj difuz în neuron și neuropil",
+"Este glicoproteină a membranei veziculelor presinaptice",
+"Este marker al astrocitelor"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-089",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Clasificarea după polaritate:",
+"o": [
+"Unipolari – cortexul motor",
+"Bipolari – retină",
+"Multipolari – măduvă și creier",
+"Bipolari – mucoasa olfactivă",
+"Unipolari – ganglioni spinali"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-090",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Nucleul neuronului este:",
+"o": [
+"Unic",
+"Multiplu și periferic",
+"Voluminos",
+"Cu nucleol proeminent",
+"Sferic"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "Aspect de celulă cu activitate metabolică intensă.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-091",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Citoscheletul neuronal:",
+"o": [
+"Neurofilamentele sunt formate din GFAP",
+"Proteina MAP este asociată microtubulilor",
+"Microfilamentele de actină ajută creșterea ordonată a neuritului",
+"Neurotubulii asigură transportul axonal",
+"Neurofilamentele mențin forma somei și neuritului"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-092",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Incluziuni neuronale legate de vârstă sau patologie:",
+"o": [
+"Corpusculii Hirano",
+"Corpusculii Marinescu",
+"Corpusculii Lewy",
+"Lipofuscina",
+"Corpii Nissl"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Corpii Nissl sunt RER, nu incluziuni.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-093",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre boala Parkinson, la curs:",
+"o": [
+"Pierderea neuronilor",
+"Corpusculi Lewy",
+"Pierderea pigmentației substanței nigra",
+"Corpusculi Hirano",
+"Corpusculi Marinescu patologici"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Hirano – Alzheimer.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-094",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre axon:",
+"o": [
+"Ia naștere din conul de emergență",
+"Se termină printr-un buton terminal",
+"Poate da colaterale recurente",
+"Conține corpi Nissl",
+"Este totdeauna unic"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-095",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Tipuri de sinapse după structurile implicate:",
+"o": [
+"Axoaxonice",
+"Axodendritice",
+"Neuro-musculare",
+"Dendro-osoase",
+"Axosomatice"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-096",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Vezicule sinaptice conțin:",
+"o": [
+"Sinaptofizină în membrană",
+"Mielină",
+"Cromogranină",
+"Neurotransmițători",
+"GFAP"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "Cromogranina = ambalajul neurotransmițătorilor.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-097",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Proteine implicate în legarea veziculelor de membrana presinaptică:",
+"o": [
+"MBP",
+"t-SNARE",
+"Sinaptotagmina-1",
+"v-SNARE",
+"Connexina 43"
+],
+"a": [
+1,
+2,
+3
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-098",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre fanta sinaptică:",
+"o": [
+"Are 20–30 nm",
+"Are 1 nm",
+"Conține joncțiuni strânse",
+"Conține neurotransmițători",
+"Conține glicocalix electronodens"
+],
+"a": [
+0,
+3,
+4
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-099",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Densitatea postsinaptică:",
+"o": [
+"Este bogată în t-SNARE",
+"Traduce interacțiunea neurotransmițător-receptor în semnal intracelular",
+"Conține vezicule cu acetilcolină",
+"Ancorează receptorii",
+"Leagă proteine ce modulează receptorii"
+],
+"a": [
+1,
+3,
+4
+],
+"e": "t-SNARE este presinaptic.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-100",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Caracteristici ultrastructurale ale astrocitelor:",
+"o": [
+"Gliofilamente de GFAP",
+"Teacă de mielină proprie",
+"Joncțiuni gap cu connexina 43",
+"Granule de glicogen, abundente în picioruşe",
+"Corpi Nissl abundenți"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-101",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Astrocitele de tip 2:",
+"o": [
+"Formează glia limitans",
+"Au picioruşe pe axon și corpul celular",
+"Au picioruşe în contact cu sinapsa",
+"Formează bariera hemato-tisulară",
+"Au rol metabolic și trofic"
+],
+"a": [
+1,
+2,
+4
+],
+"e": "Barierele sunt rolul astrocitelor de tip 1.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-102",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Rolul imunologic al astrocitelor:",
+"o": [
+"Este indus și stimulat de microglie",
+"Produc anticorpi",
+"Secretă chemokine",
+"Secretă citokine pro- sau anti-inflamatoare",
+"Sunt limfocite"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-103",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Oligodendrocitele non-mielinizante:",
+"o": [
+"Se mai numesc celule satelite",
+"Fac parte din SNC",
+"Stau în jurul corpului celular neuronal",
+"Sunt celule Schwann",
+"Formează teaca de mielină"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-104",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Despre mielina SNC:",
+"o": [
+"Nodurile sunt acoperite de picioruşele astrocitelor",
+"30% proteine",
+"Are noduri Ranvier",
+"Proteina P0 este cea mai abundentă",
+"70% lipide"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "P0 este în mielina SNP.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-105",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Proteine ale mielinei SNP:",
+"o": [
+"P0",
+"MOG",
+"PLP",
+"GFAP",
+"MAG"
+],
+"a": [
+0,
+2,
+4
+],
+"e": "MOG este specifică SNC.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-106",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Rolurile ependimocitelor:",
+"o": [
+"Nișă pentru celulele stem neurale",
+"Circulația LCR",
+"Secretă hormoni și neuromediatori în LCR",
+"Fagocitoză în inflamație",
+"Schimburi LCR/parenchim (tanicite)"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-107",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "cm",
+"q": "Microglia activată (ameboidă):",
+"o": [
+"Are prelungiri retractate",
+"Este marcată cu CD68",
+"Are corp hipertrofiat, ovoid",
+"Are multe prelungiri fine",
+"Apare în inflamație (fagocitoză)"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "Microglia quiescentă are corp mic și multe prelungiri.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-108",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "flash",
+"q": "Enumeră incluziunile neuronale și semnificația lor.",
+"a": "Granule de secreție (neurosecreția hipotalamică); lipofuscină (degradarea lizozomilor, vârstă); neuromelanină (substanța nigra); corpusculi Marinescu (fără semnificație patologică); corpusculi Lewy (Parkinson); corpusculi Hirano (Alzheimer).",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-109",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "flash",
+"q": "Care sunt cele 3 componente ale citoscheletului neuronal și rolurile lor?",
+"a": "Neurofilamente (NFP) – forma somei și neuritului; neurotubuli (MAP) – transport axonal; microfilamente de actină – transport axonal și creșterea ordonată a neuritului.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-110",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "flash",
+"q": "Compară microglia quiescentă cu cea activată.",
+"a": "Quiescentă: corp mic, multe prelungiri. Activată (ameboidă): prelungiri retractate, corp hipertrofiat ovoid; apare în dezvoltare (eliminarea resturilor) și inflamație (fagocitoză); marcaj CD68.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-111",
+"s": "histology",
+"sec": "curs",
+"t": "Țesutul nervos",
+"k": "flash",
+"q": "Ce sunt astrocitele protoplasmatice vs fibroase?",
+"a": "Protoplasmatice: prelungiri scurte, puține gliofilamente, în substanța cenușie. Fibroase: prelungiri radiare lungi și subțiri, foarte multe gliofilamente, în substanța albă.",
+"src": "Curs: Țesutul nervos"
+},
+{
+"id": "hi-curs-112",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "mcq",
+"q": "Stratul V al cortexului cerebral este:",
+"o": [
+"Stratul granular",
+"Stratul celulelor piramidale mici",
+"Stratul celulelor piramidale mari",
+"Stratul plexiform"
+],
+"a": 2,
+"e": "Ordinea: I plexiform → VI polimorfe.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-113",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "mcq",
+"q": "Axonii celulelor Purkinje:",
+"o": [
+"Se ramifică în T în stratul molecular",
+"Reprezintă segmentul inițial prin care impulsurile sunt conduse în afara cerebelului",
+"Formează stratul granular",
+"Sunt nemielinizați și scurți"
+],
+"a": 1,
+"e": "Axonii celulelor granulare se ramifică în T în stratul molecular.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-114",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "mcq",
+"q": "Umflarea axonului distal începe la:",
+"o": [
+"2 săptămâni",
+"1 oră",
+"3 luni",
+"8–24 de ore după leziune"
+],
+"a": 3,
+"e": "Urmează dezintegrarea granulară a axonului.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-115",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre perineurium, sunt adevărate:",
+"o": [
+"Celulele sunt pavimentoase cu filamente de actină",
+"Între straturi există fibroblaste",
+"Fiecare strat are lamină bazală pe ambele fețe",
+"Este o teacă de celule în jurul unui fascicul nervos",
+"Conține numeroase limfocite și plasmocite"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "Perinervul nu are limfocite sau plasmocite; are puține mastocite și macrofage; fibroblastele lipsesc între straturi.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-116",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Endoneurium-ul conține:",
+"o": [
+"Limfocite numeroase",
+"Fibroblaste (relativ rare)",
+"Macrofage",
+"Fibrile de colagen",
+"Mastocite"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "Este țesut conjunctiv lax, slab vascularizat.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-117",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Cortexul cerebral (substanța cenușie) conține:",
+"o": [
+"Celule Schwann",
+"Sinapse",
+"Corpi neuronali",
+"Axoni și dendrite",
+"Celule gliale de tip central"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "Cortexul este situsul sinapselor; celulele Schwann sunt în SNP.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-118",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre arahnoidă, sunt adevărate:",
+"o": [
+"Este stratul cel mai intern",
+"Trimite trabecule spre pia mater",
+"Conține sinusuri venoase",
+"Căptușește fața internă a durei",
+"Delimitează spațiul subarahnoidian"
+],
+"a": [
+1,
+3,
+4
+],
+"e": "Sinusurile sunt în dura; pia este stratul cel mai intern.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-119",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Cauzele regenerării slabe în SNC sunt:",
+"o": [
+"Resturile de mielină conțin inhibitori ai regenerării",
+"Formarea cicatricei astrocitare",
+"Lipsa neuronilor în SNC",
+"Oligodendrocitele și microglia nu pot fagocita rapid resturile de mielină",
+"Bariera hematoencefalică limitează accesul macrofagelor"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Îndepărtarea mielinei este esențială pentru regenerare.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-120",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "În degenerescența walleriană din SNP:",
+"o": [
+"Se formează o cicatrice astrocitară",
+"Macrofagele din sânge sunt recrutate masiv",
+"Celulele Schwann se divid sub influența GGF",
+"Bariera hemato-nervoasă este întreruptă pe toată lungimea axonului",
+"Celulele Schwann se dediferențiază"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "Cicatricea astrocitară apare în SNC.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-121",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre dura mater, sunt adevărate:",
+"o": [
+"Este stratul cel mai extern",
+"Este un strat fibro-colagen",
+"Se continuă cu adventiția vaselor din cortex",
+"Este străpunsă de vili arahnoidieni",
+"Conține sinusuri venoase"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Pia mater se continuă cu adventiția vaselor.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-122",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Celulele implicate în răspunsul la leziune nervoasă sunt:",
+"o": [
+"Celulele Schwann",
+"Neuronii",
+"Osteoclastele",
+"Macrofagele și microglia",
+"Oligodendrocitele"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "Osteoclastele sunt celule osoase, nu ale țesutului nervos.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-123",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Tipuri de fibre nervoase:",
+"o": [
+"Mielinice",
+"Amielinice",
+"Netede",
+"Nude",
+"Striate"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-124",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Fibra nervoasă periferică mielinică are:",
+"o": [
+"Teacă oligodendrocitară",
+"Teacă Schwann",
+"Teacă de mielină",
+"Teacă endoneurală",
+"Perinerv propriu"
+],
+"a": [
+1,
+2,
+3
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-125",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Fibrele nervoase nude se găsesc:",
+"o": [
+"În substanța cenușie a SNC",
+"La neuronii de asociație cu axon scurt",
+"În fibrele Remak",
+"La extremitățile terminale ale ramificațiilor axonale",
+"În nervii periferici mari"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-126",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Sistemul nervos periferic cuprinde:",
+"o": [
+"Măduva spinării",
+"Nervii cranieni și spinali",
+"Cerebelul",
+"Terminațiile nervoase specializate",
+"Ganglionii nervoși"
+],
+"a": [
+1,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-127",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Sistemul nervos autonom asigură:",
+"o": [
+"Mișcările voluntare ale scheletului",
+"Inervația senzitivă a viscerelor",
+"Inervația mușchiului neted",
+"Inervația glandelor",
+"Inervația sistemului de conducere al inimii"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-128",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre perineurium:",
+"o": [
+"Fiecare strat are lamină bazală pe ambele fețe",
+"Conține fibroblaste între straturi",
+"Formează bariera nerv-sânge",
+"Are joncțiuni strânse între celulele aceluiași strat",
+"Celulele sunt pavimentoase"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-129",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Perineuriumul conține:",
+"o": [
+"Limfocite numeroase",
+"Puține mastocite",
+"Plasmocite",
+"Fibroblaste între straturi",
+"Puține macrofage"
+],
+"a": [
+1,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-130",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre epineurium:",
+"o": [
+"Leagă fasciculele într-un pachet comun",
+"Conține adesea țesut adipos",
+"Înconjoară o singură fibră",
+"Conține vasele care hrănesc nervul",
+"Este țesut conjunctiv dens semiordonat"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-131",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre substanța albă a creierului:",
+"o": [
+"Conține axoni",
+"Axonii sunt grupați în tracturi",
+"Conține straturile I–VI",
+"Conține celule gliale",
+"Este situsul principal al sinapselor"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Cortexul (substanța cenușie) este situsul sinapselor.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-132",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Straturi ale cortexului cerebral:",
+"o": [
+"I plexiform",
+"III celule Purkinje",
+"V celule piramidale mari",
+"II celule piramidale mici",
+"IV granular"
+],
+"a": [
+0,
+2,
+3,
+4
+],
+"e": "Stratul III = celule piramidale mijlocii.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-133",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Stratul VI al cortexului cerebral conține:",
+"o": [
+"Celule granulare",
+"Celule fuziforme",
+"Celule piramidale",
+"Celule Betz exclusiv",
+"Celule Purkinje"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-134",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre cerebel:",
+"o": [
+"Are 6 straturi",
+"Celulele Purkinje formează un strat propriu",
+"Stratul molecular este cel mai superficial",
+"Stratul granular conține neuroni mici",
+"Cortexul are 3 straturi"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-135",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Stratul molecular al cerebelului:",
+"o": [
+"Conține câțiva neuroni în coșuleț",
+"Este substanța albă",
+"Conține dendritele celulelor Purkinje",
+"Este cel mai profund strat",
+"Primește axonii celulelor granulare ramificați în T"
+],
+"a": [
+0,
+2,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-136",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Despre meninge:",
+"o": [
+"Dura mater este stratul extern",
+"Arahnoida este stratul mijlociu",
+"Pia și arahnoida sunt unite prin trabecule",
+"Arahnoida conține sinusuri venoase",
+"Pia mater este în contact cu creierul"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-137",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Dura mater:",
+"o": [
+"Este străpunsă de vili arahnoidieni",
+"Este CK pozitivă",
+"Este un strat fibro-colagen",
+"Conține sinusuri venoase tapetate de endoteliu",
+"Se continuă cu adventiția vaselor corticale"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-138",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Arahnoida:",
+"o": [
+"Este stratul cel mai extern",
+"Are un strat de celule epiteliale turtite",
+"Are ax fibrocolagenos cu fibroblaști alungiți",
+"Poate conține cuiburi de celule meningoteliale",
+"Delimitează spațiul subarahnoidian"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-139",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Regenerarea slabă în SNC se explică prin:",
+"o": [
+"Inhibitori ai regenerării din resturile de mielină",
+"Fagocitoza lentă a mielinei de către oligodendrocite și microglie",
+"Lipsa transportului axonal în neuronii centrali",
+"Cicatricea astrocitară",
+"Bariera hematoencefalică limitează macrofagele"
+],
+"a": [
+0,
+1,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-140",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Răspunsul axonal la leziune:",
+"o": [
+"Degenerescență walleriană distal",
+"Degenerescență walleriană proximal",
+"Doar în pericarion",
+"Degenerescență retrogradă proximal",
+"Local, la locul agresiunii"
+],
+"a": [
+0,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-141",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Degenerescența walleriană:",
+"o": [
+"Începe cu tumefierea axonului la 8–24 h",
+"Duce la dezintegrare granulară",
+"Implică dezasamblarea microtubulilor și neurofilamentelor",
+"Apare în pericarion",
+"Apare distal de leziune"
+],
+"a": [
+0,
+1,
+2,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-142",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Degenerescența walleriană în SNC:",
+"o": [
+"Se încheie în 2 săptămâni",
+"Oligodendrocitele mor prin apoptoză",
+"Se formează cicatrice astrocitară",
+"Poate dura luni sau ani",
+"Macrofagele au acces limitat"
+],
+"a": [
+1,
+2,
+3,
+4
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-143",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Cromatoliza:",
+"o": [
+"Nucleul migrează spre periferie",
+"Corpul celular se tumefiază",
+"Corpii Nissl dispar din centru",
+"Apare în pericarion",
+"Apare în segmentul distal"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-144",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "cm",
+"q": "Regenerarea în SNP:",
+"o": [
+"Se formează tuburi endoneurale",
+"Creșterea are loc proximo-distal",
+"Celulele Schwann dediferențiate se divid",
+"Benzile Büngner ghidează noua prelungire",
+"Este realizată de oligodendrocite"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-145",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "flash",
+"q": "Enumeră straturile cortexului cerebral (I–VI).",
+"a": "I plexiform; II celule piramidale mici; III celule piramidale mijlocii; IV granular; V celule piramidale mari; VI celule polimorfe.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-146",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "flash",
+"q": "Descrie cele 3 învelișuri conjunctive ale nervului periferic.",
+"a": "Endoneurium – conjunctiv lax în jurul fiecărei fibre; perineurium – teacă de celule pavimentoase cu joncțiuni strânse în jurul fasciculului (bariera nerv-sânge); epineurium – conjunctiv dens semiordonat ce leagă fasciculele, cu țesut adipos și vase.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-147",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "flash",
+"q": "Care sunt etapele regenerării în SNP?",
+"a": "1) Celulele Schwann dediferențiate se divid și formează tuburi endoneurale (resturile sunt îndepărtate); 2) benzile Büngner ghidează creșterea noii prelungiri; 3) regenerarea axonală are loc proximo-distal.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+},
+{
+"id": "hi-curs-148",
+"s": "histology",
+"sec": "curs",
+"t": "Fibrele nervoase și sistemul nervos",
+"k": "flash",
+"q": "Compară degenerescența walleriană în SNP și SNC.",
+"a": "SNP: celule Schwann se dediferențiază și divid (GGF), macrofage recrutate masiv, mielina îndepărtată în ~2 săptămâni. SNC: oligodendrocitele mor prin apoptoză, acces limitat al macrofagelor, cicatrice astrocitară, durează luni–ani.",
+"src": "Curs: Fibrele nervoase și sistemul nervos"
+}
+]

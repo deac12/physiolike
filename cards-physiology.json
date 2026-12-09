@@ -1,0 +1,1708 @@
+[
+{
+"id": "fz-lp-000",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Viteza de propagare a impulsului nervos depinde în principal de:",
+"o": [
+"Lungimea totală a nervului",
+"Intensitatea stimulului aplicat",
+"Diametrul fibrei și prezența tecii de mielină",
+"Frecvența de stimulare"
+],
+"a": 2,
+"e": "Fibrele groase și mielinizate (ex. fibrele motorii ale mușchilor scheletici) conduc repede; cele subțiri, nemielinizate (ex. filetele viscerosenzitive) conduc lent. Odată inițiat, PA se propagă cu viteză și amplitudine constante.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-001",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Viteza medie de conducere la nivelul nervului ulnar este de aproximativ:",
+"o": [
+"10–20 m/s",
+"25–35 m/s",
+"90–120 m/s",
+"45–60 m/s"
+],
+"a": 3,
+"e": "Valoarea medie este 45–60 m/s; este mai lentă la sugari și vârstnici, scade la răcire și în demielinizare sau pierdere axonală.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-002",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "La electrodul de stimulare, depolarizarea nervului are loc sub:",
+"o": [
+"Anod (polul pozitiv)",
+"Catod (polul negativ)",
+"Electrodul de referință",
+"Electrodul de împământare"
+],
+"a": 1,
+"e": "De aceea viteza de conducere se calculează din distanța dintre catod și electrodul activ de înregistrare.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-003",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "În lucrare, răspunsul motor (EMG) la stimularea nervului ulnar se înregistrează de pe mușchiul:",
+"o": [
+"Abductorul scurt al policelui",
+"Primul interosos dorsal",
+"Abductorul degetului mic (ADM)",
+"Flexor carpi ulnaris"
+],
+"a": 2,
+"e": "Electrodul VIN+ se pune deasupra tendonului ADM la baza falangei proximale a degetului mic, VIN- la jumătatea distanței dintre pliul distal al încheieturii și baza degetului 5.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-004",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Care regulă de siguranță este obligatorie la stimularea electrică la om?",
+"o": [
+"Electrozii se plasează simetric pe ambele brațe",
+"Electrozii se plasează pe aceeași parte a corpului, aproape unul de altul și departe de inimă",
+"Stimularea începe cu intensitatea maximă, apoi se scade",
+"Subiectul nu trebuie să țină apăsat butonul de siguranță"
+],
+"a": 1,
+"e": "Este strict interzisă plasarea electrozilor pe ambele părți ale corpului, pentru că curentul ar putea trece prin inimă. Stimularea începe de la intensitatea minimă și crește progresiv.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-005",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Pe înregistrare, potențialul de acțiune compus al nervului ulnar corespunde:",
+"o": [
+"Deflexiunii mari negative",
+"Ultimei unde a traseului",
+"Primei unde pozitive după artefactul de stimulare",
+"Artefactului bifazic de la 1 ms"
+],
+"a": 2,
+"e": "Artefactul de stimulare apare ca undă bifazică ascuțită la 1 ms; deflexiunea mare negativă este produsă de mișcarea degetelor prin contracție. ΔT se măsoară de la vârful artefactului la începutul undei pozitive.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-006",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Distanța catod–electrod activ este 24 cm, iar ΔT măsurat este 4,8 ms. Viteza de conducere este:",
+"o": [
+"5 m/s",
+"500 m/s",
+"115 m/s",
+"50 m/s"
+],
+"a": 3,
+"e": "v = d / t = 0,24 m / 0,0048 s = 50 m/s. Atenție la transformarea cm în m și ms în s.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-007",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Care dintre următorii factori scade viteza de conducere nervoasă?",
+"o": [
+"Creșterea intensității stimulului",
+"Răcirea membrului",
+"Prezența tecii de mielină",
+"Creșterea diametrului fibrei"
+],
+"a": 1,
+"e": "Viteza scade la răcire, la sugari și vârstnici, în demielinizare și pierdere axonală. Intensitatea stimulului nu modifică viteza (legea tot sau nimic).",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-008",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "flash",
+"q": "Ce este potențialul de acțiune compus și de ce viteza lui rămâne aproape normală în leziunile nervoase ușoare?",
+"a": "Este suma potențialelor de acțiune ale tuturor fibrelor care formează nervul mixt. Viteza lui depinde în primul rând de fibrele cele mai rapide (de obicei motoneuronii), așa că rămâne aproape normală până la o distrugere masivă a neuronilor sau a tecii de mielină.",
+"e": "",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-009",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "De ce, în înregistrarea conducerii nervoase, electrodul de pe intrarea negativă (firul alb) este considerat electrod activ?",
+"o": [
+"Pentru a elimina artefactul de stimulare",
+"Pentru că se află mai aproape de catod",
+"Pentru a obține o deflexiune inițială ascendentă, conform convenției clinice",
+"Pentru a dubla amplitudinea semnalului"
+],
+"a": 2,
+"e": "PA propagat este mai negativ față de electrodul de referință; cu electrodul activ pe intrarea pozitivă, deflexiunea inițială ar fi descendentă.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-010",
+"s": "physiology",
+"sec": "lp",
+"t": "Viteza de conducere nervoasă",
+"k": "mcq",
+"q": "Pentru determinarea pragului și a răspunsului maxim, intensitatea stimulului se crește în trepte de 5 V până când:",
+"o": [
+"Subiectul simte durere",
+"Frecvența ajunge la 10 Hz",
+"Apare primul răspuns de contracție",
+"Amplitudinea răspunsului nu mai crește"
+],
+"a": 3,
+"e": "Frecvența rămâne constantă la 1 Hz. Nivelul la care amplitudinea nu mai crește este răspunsul maxim; mișcarea degetului trebuie detectată cu mult înainte de durere.",
+"src": "LP: Măsurarea vitezei de conducere nervoasă"
+},
+{
+"id": "fz-lp-011",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Unitatea motorie (UM) este formată din:",
+"o": [
+"Placa motorie și fibra musculară corespunzătoare",
+"Un α-motoneuron împreună cu toate fibrele musculare pe care le inervează",
+"Un singur fus neuromuscular",
+"Toate fibrele unui mușchi"
+],
+"a": 1,
+"e": "UM este cea mai mică unitate funcțională pe care sistemul nervos o poate comanda separat. În medie un motoneuron inervează ~600 de fibre (250 milioane fibre / ~420000 motoneuroni).",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-012",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Unitățile motorii cele mai mici (aproximativ 10 fibre) se găsesc la nivelul:",
+"o": [
+"Mușchilor paravertebrali",
+"Cvadricepsului",
+"Gastrocnemianului",
+"Mușchilor oculari"
+],
+"a": 3,
+"e": "Mușchii care fac mișcări foarte fine au UM mici; mușchii mari, care cer forță dar coordonare mai puțin fină, au UM de până la 2000 de fibre.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-013",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Principalul mecanism de creștere a forței unui mușchi este:",
+"o": [
+"Creșterea potențialului de repaus",
+"Hipertrofia acută a fibrelor",
+"Recrutarea spațială (creșterea numărului de UM active)",
+"Recrutarea temporală (creșterea frecvenței)"
+],
+"a": 2,
+"e": "Recrutarea spațială este mecanismul principal. Recrutarea temporală apare de obicei doar când aproape toate UM au fost recrutate.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-014",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Conform „principiului mărimii”, UM mici sunt recrutate primele deoarece:",
+"o": [
+"Au cele mai multe fibre musculare",
+"Au viteză de conducere mai mare",
+"Motoneuronul lor are pragul mai apropiat de potențialul de repaus",
+"Sunt inervate de fibre gama"
+],
+"a": 2,
+"e": "Pe măsură ce forța necesară crește, sunt racolate progresiv UM tot mai mari. Asta permite mișcări fine la forță mică (scris, pian).",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-015",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Pentru a produce aceeași forță, un mușchi obosit:",
+"o": [
+"Activează mai puține UM",
+"Nu mai poate recruta UM mari",
+"Folosește doar UM mici",
+"Activează un număr mai mare de UM"
+],
+"a": 3,
+"e": "Când UM mici obosesc și nu mai realizează forța necesară, sunt recrutate tot mai multe UM mari.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-016",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Contracția ușoară produce pe EMG:",
+"o": [
+"Traseul simplu (200–400 µV, 3–4 ms, 4–10 cicli/s)",
+"Traseul interferențial",
+"Ritmul Piper",
+"Traseul intermediar (15–25 cicli/s)"
+],
+"a": 0,
+"e": "Traseul simplu permite analiza potențialelor de unitate motorie ca durată, formă, amplitudine și frecvență, deci are mare importanță clinică.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-017",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Care traseu EMG nu mai prezintă porțiuni de linie izoelectrică?",
+"o": [
+"Traseul interferențial",
+"Traseul de repaus",
+"Traseul simplu",
+"Traseul intermediar"
+],
+"a": 0,
+"e": "Apare la contracția maximă; amplitudinea generală este 1000–1200 µV (chiar 2000 µV).",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-018",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Ritmul Piper se înregistrează la:",
+"o": [
+"Mușchiul denervat",
+"Contracția maximală cu contrapresiune, prin descărcare sincronă la 45–60 cicli/s",
+"Contracția ușoară",
+"Mușchiul în repaus"
+],
+"a": 1,
+"e": "La efortul muscular limită, motoneuronii periferici tind să descarce sincron.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-019",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "În boala musculară (miopatie), potențialele de unitate motorie sunt:",
+"o": [
+"Înlocuite de fasciculații",
+"De amplitudine scăzută și durată mai scurtă",
+"Complet absente",
+"De amplitudine mare, prin reinervare"
+],
+"a": 1,
+"e": "Numărul fibrelor din fiecare UM scade; numărul potențialelor nu scade, dar sunt mai mici și mai scurte.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-020",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Fibrilațiile înregistrate pe EMG în boala neuronului motor se datorează:",
+"o": [
+"Reinervării colaterale",
+"Descărcării spontane a axonilor supraviețuitori",
+"Contracției voluntare maxime",
+"Descărcării spontane a fibrelor musculare denervate"
+],
+"a": 3,
+"e": "Descărcarea spontană a axonilor motori supraviețuitori dă fasciculații. Reinervarea de către neuronii sănătoși produce unde mai mari, iar traseul interferențial este mult redus.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-021",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Contracția în care mușchiul se alungește activ (ex. coborârea unei greutăți) se numește:",
+"o": [
+"Excentrică",
+"Izometrică",
+"Concentrică",
+"Izotonică pură fără sarcină"
+],
+"a": 0,
+"e": "Izometrică: lungimea și unghiul articulației nu se modifică (strângerea pumnului). Concentrică: mușchiul se scurtează activ (ridicarea greutății).",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-022",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "În lucrarea cu dinamometrul, momentul instalării oboselii musculare se determină ca:",
+"o": [
+"Timpul până la prima contracție",
+"Timpul până când forța maximă scade la 50%",
+"Timpul până dispare semnalul EMG",
+"Durata calibrării"
+],
+"a": 1,
+"e": "Se selectează zona dintre punctul de forță maximă și punctul de 50% din forța maximă; durata acesteia este timpul până la oboseală.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-023",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "mcq",
+"q": "Acetilcolina eliberată la placa neuromotorie acționează pe receptori:",
+"o": [
+"GABA-A",
+"Muscarinici M2",
+"Adrenergici β1",
+"Nicotinici"
+],
+"a": 3,
+"e": "Activarea receptorilor colinergici nicotinici depolarizează fibra musculară, urmată de contracție.",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-024",
+"s": "physiology",
+"sec": "lp",
+"t": "Electromiografia (EMG)",
+"k": "flash",
+"q": "De ce camera de examinare EMG trebuie să aibă 21–24 °C și de ce se lucrează într-o cameră Faraday?",
+"a": "La temperaturi mai scăzute apar frisoane, contracții care modifică traseul EMG. Camera Faraday elimină zgomotul electromagnetic.",
+"e": "",
+"src": "LP: Electromiografia"
+},
+{
+"id": "fz-lp-025",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Semnalul EEG reflectă în principal:",
+"o": [
+"Potențialul de membrană al unui singur neuron",
+"Activitatea postsinaptică sincronă a populațiilor de neuroni piramidali corticali",
+"Activitatea celulelor gliale",
+"Potențialele de acțiune axonale"
+],
+"a": 1,
+"e": "EEG nu este simpla sumare a PA. Neuronii piramidali contribuie mult datorită dendritelor apicale lungi, orientate paralel.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-026",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Potențialele postsinaptice contribuie la EEG mai mult decât potențialele de acțiune deoarece:",
+"o": [
+"Se propagă nedecremental",
+"Durează mai mult, ceea ce favorizează sumarea",
+"Au amplitudine mai mare",
+"Apar doar în somă"
+],
+"a": 1,
+"e": "PA au durată scurtă și produc un transfer mic de sarcini, deci se sumează greu.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-027",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Care ritm (8–13 Hz) apare în veghe relaxată cu ochii închiși și se atenuează la deschiderea ochilor?",
+"o": [
+"Delta",
+"Beta",
+"Teta",
+"Alfa"
+],
+"a": 3,
+"e": "Alfa: amplitudine 20–100 µV, fusuri de 1–3 s, predominant parietal și occipital.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-028",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Ritmul beta are:",
+"o": [
+"Frecvență >13–30 Hz și amplitudine foarte mică (5–10 µV)",
+"Frecvență 4–8 Hz și amplitudine 30–70 µV",
+"Frecvență 8–13 Hz și amplitudine 20–100 µV",
+"Frecvență <4 Hz și amplitudine 50–200 µV"
+],
+"a": 0,
+"e": "Beta se înregistrează normal frontal, iar pe o arie mai extinsă în activitate mentală intensă.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-029",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Ritmul teta (4–<8 Hz) este ritmul dominant:",
+"o": [
+"La copiii între 2 și 5 ani și la adulți în primele faze ale somnului",
+"La adultul treaz cu ochii deschiși",
+"Doar în somnul REM",
+"La adultul în calcul mental"
+],
+"a": 0,
+"e": "Se înregistrează în zona temporală și frontală.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-030",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Ritmul delta (0,1–<4 Hz, 50–200 µV) este prezent în mod normal:",
+"o": [
+"În timpul calculului mental",
+"La adultul treaz relaxat",
+"La deschiderea ochilor",
+"Doar în somnul profund și la copii până la 2–3 ani"
+],
+"a": 3,
+"e": "Prezența undelor delta la adultul treaz are caracter patologic.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-031",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Fusurile de somn (11–16 Hz) și complexele K caracterizează stadiul:",
+"o": [
+"N1",
+"N2",
+"N3",
+"REM"
+],
+"a": 1,
+"e": "N1 este tranziția veghe–somn (alfa înlocuit de teta). N3 are unde delta în cel puțin 20% din interval.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-032",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Somnul REM se caracterizează prin:",
+"o": [
+"Tonus muscular crescut",
+"Unde delta ample și predominanță parasimpatică",
+"Fusuri de somn și complexe K",
+"EEG desincronizat, atonia mușchilor posturali și predominanță simpatică"
+],
+"a": 3,
+"e": "Tonusul dispare cu excepția mușchilor oculari și respiratori. La adult REM ocupă 20–25% din somn, de 4–6 ori pe noapte, episoadele lungindu-se spre dimineață.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-033",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "În sistemul de plasare a electrozilor „10–20”, distanța de referință (100%) în plan sagital este:",
+"o": [
+"Distanța nazion–inion",
+"Circumferința craniului",
+"Distanța vertex–mastoidă",
+"Distanța dintre cei doi lobi ai urechii"
+],
+"a": 0,
+"e": "În plan transversal, 100% este distanța dintre meatul urechii stângi și drepte. Electrozii se pun la intersecțiile liniilor.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-034",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Când la amplificator se conectează un electrod activ și unul indiferent (ex. lobul urechii), montajul se numește:",
+"o": [
+"Transversal",
+"Bipolar",
+"Unipolar",
+"Diferențial dublu"
+],
+"a": 2,
+"e": "Doi electrozi activi conectați la același amplificator formează un sistem bipolar.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-035",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Semnul EEG al descărcării epileptice este:",
+"o": [
+"Creșterea ritmului alfa",
+"Fusurile de somn",
+"Vârful sau unda ascuțită de amplitudine mare, uneori urmată de undă lentă (complex vârf–undă)",
+"Traseul nul"
+],
+"a": 2,
+"e": "Descărcarea apare când o populație largă de neuroni descarcă cu sincronism anormal. Între crize EEG-ul poate fi normal.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-036",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "Conform clasificării ILAE 2025, absențele sunt:",
+"o": [
+"Crize cu debut focal",
+"Crize motorii tonico-clonice",
+"Crize non-motorii cu debut generalizat",
+"Crize cu debut necunoscut"
+],
+"a": 2,
+"e": "Absențele sunt episoade scurte de întrerupere a conștienței, de câteva secunde, cu oprirea activității și privire fixă.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-037",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "mcq",
+"q": "La o sinapsă excitatorie pe dendrita apicală, intrarea cationilor creează:",
+"o": [
+"O sursă activă cu pozitivitate extracelulară",
+"Hiperpolarizarea dendritei",
+"Un sink activ cu negativitate extracelulară locală",
+"Un dipol nul"
+],
+"a": 2,
+"e": "Curentul revine prin surse pasive. Atenție: o negativitate EEG nu înseamnă automat excitație, iar o pozitivitate nu înseamnă inhibiție.",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-038",
+"s": "physiology",
+"sec": "lp",
+"t": "Electroencefalografia (EEG)",
+"k": "flash",
+"q": "Ce se întâmplă cu ritmul alfa la deschiderea ochilor și la calculul mental, și ce înseamnă un „traseu EEG nul”?",
+"a": "Ritmul alfa se atenuează sau dispare (desincronizare, apare activitate rapidă de tip beta). Traseul EEG nul înseamnă lipsa oricărei activități corticale și indică moartea cerebrală.",
+"e": "",
+"src": "LP: Electroencefalografia"
+},
+{
+"id": "fz-lp-039",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Din punct de vedere electric, globul ocular se comportă ca un dipol cu:",
+"o": [
+"Polul pozitiv la cornee și polul negativ în spatele globului",
+"Polul pozitiv la cristalin",
+"Polul pozitiv la retină și negativ la cornee",
+"Potențial constant de 10 mV"
+],
+"a": 0,
+"e": "Potențialul corneo-retinian variază continuu (0,4–1,0 mV). Mișcarea ochilor rotește dipolul.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-040",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Când corneea se orientează spre un electrod, acesta înregistrează:",
+"o": [
+"Potențial zero",
+"Un potențial negativ",
+"Un artefact bifazic",
+"Un potențial pozitiv"
+],
+"a": 3,
+"e": "Când privim drept înainte semnalul este 0. Acuratețea este ~2°, amplitudinile tipice 5–20 µV.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-041",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Latența tipică a unei sacade este de aproximativ:",
+"o": [
+"200 ms",
+"20 ms",
+"80 ms",
+"800 ms"
+],
+"a": 0,
+"e": "Valori tipice: viteză angulară 400°/s, amplitudine 20°, durată 80 ms, latență 200 ms. Nu se pot modifica voluntar, dar depind de atenție.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-042",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "În timpul cititului, ochiul:",
+"o": [
+"Folosește ~10% din timp pentru mișcare și ~90% pentru fixare",
+"Folosește 50% din timp pentru mișcare",
+"Nu face sacade",
+"Se mișcă continuu și lin"
+],
+"a": 0,
+"e": "O propoziție se citește în ~2 s, din care doar ~1/4 s este mișcare.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-043",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Cititul ni se pare lin, deși privirea sare dintr-un loc în altul, pentru că:",
+"o": [
+"Creierul suprimă imaginile din timpul mișcării globilor oculari",
+"Fixările durează sub 1 ms",
+"Sacadele sunt foarte lente",
+"Retina nu este stimulată în timpul citirii"
+],
+"a": 0,
+"e": "Este suprimarea sacadică a imaginii.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-044",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Când subiectul doar își imaginează mișcarea pendulului (ochii închiși), urmărirea devine:",
+"o": [
+"Identică cu urmărirea reală",
+"Imposibil de înregistrat",
+"Sacadată și neregulată, prin lipsa feed-back-ului vizual",
+"Mai lină decât cu stimul real"
+],
+"a": 2,
+"e": "Urmărirea lină poate fi alterată în unele boli, de ex. schizofrenia.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-045",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Avantajul principal al EOG față de alte metode este că:",
+"o": [
+"Are acuratețe de 0,01°",
+"Potențialul corneo-retinian este perfect constant",
+"Produce disconfort minim și se poate înregistra pe întuneric sau cu ochii închiși",
+"Nu are artefacte musculare"
+],
+"a": 2,
+"e": "Dezavantaje: potențialul corneo-retinian este influențat de factori ca oboseala și apar multe artefacte musculare.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-046",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "Pentru o sacadă de 40°, durata tipică (din tabelul parametrilor) este:",
+"o": [
+"200 ms",
+"400 ms",
+"100 ms",
+"40 ms"
+],
+"a": 2,
+"e": "Pentru un anumit unghi durata sacadei este constantă: 10° = 40 ms, 20° = 60 ms, 30° = 80 ms, 40° = 100 ms, 50° = 120 ms.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-047",
+"s": "physiology",
+"sec": "lp",
+"t": "Electrooculografia (EOG)",
+"k": "mcq",
+"q": "La citirea atentă, comparativ cu cea neatentă:",
+"o": [
+"Apar mai multe sacade, iar privirea se fixează pe începutul cuvântului",
+"Nu apar sacade",
+"Fixarea se face pe ultimul caracter",
+"Apar mai puține sacade, cu fixare pe mijlocul cuvântului"
+],
+"a": 0,
+"e": "La citirea neatentă sunt mai puține sacade și focalizarea este pe mijlocul cuvântului.",
+"src": "LP: Electrooculografia"
+},
+{
+"id": "fz-lp-048",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Dintre mediile optice ale ochiului, cea mai mare putere de refracție (~42 D, conform lucrării) o are:",
+"o": [
+"Umoarea apoasă",
+"Cristalinul",
+"Corpul vitros",
+"Corneea"
+],
+"a": 3,
+"e": "Corneea se află la interfața aer–umoare apoasă, două medii cu densități foarte diferite.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-049",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Canalul Schlemm, situat la nivelul limbusului:",
+"o": [
+"Drenează umoarea apoasă, iar ocluzia lui produce glaucom",
+"Secretă umoarea apoasă",
+"Conține celule cu conuri",
+"Hrănește cristalinul"
+],
+"a": 0,
+"e": "Insuficiența drenajului crește presiunea în camera anterioară (glaucom).",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-050",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Fovea centrală conține:",
+"o": [
+"Nicio celulă receptoare",
+"Numai celule cu conuri",
+"Atât conuri cât și bastonașe în proporții egale",
+"Numai celule cu bastonașe"
+],
+"a": 1,
+"e": "Este zona de maximă sensibilitate, cu imaginea de cea mai bună rezoluție, diurnă, color. Pata oarbă (intrarea nervului optic) nu are receptori.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-051",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "În miopie imaginea se formează:",
+"o": [
+"În fața retinei și se corectează cu lentile divergente (biconcave)",
+"În spatele retinei și se corectează cu lentile convergente",
+"Pe retină, dar deformată",
+"În fața retinei și se corectează cu lentile cilindrice"
+],
+"a": 0,
+"e": "Cauze: diametru antero-posterior crescut sau cristalin prea bombat (ex. la diabetici prin hiperhidratare). Hipermetropia se corectează cu lentile biconvexe, astigmatismul cu lentile cilindrice.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-052",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Un pacient vede de la 5 m doar primul rând al optotipului (care normal se citește de la 50 m). Acuitatea vizuală este:",
+"o": [
+"5/50",
+"5/5",
+"50/5",
+"1/5"
+],
+"a": 0,
+"e": "Acuitatea = distanța de citire (5 m) / distanța de la care ar trebui citit ultimul rând văzut. Normal este 5/5.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-053",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "În experimentul Purkinje-Sanson, imaginea răsturnată a flăcării se formează pe:",
+"o": [
+"Retină",
+"Fața anterioară a cristalinului",
+"Fața anterioară a corneei",
+"Fața posterioară a cristalinului (oglindă concavă)"
+],
+"a": 3,
+"e": "Se văd 3 imagini: 2 drepte (cornee și fața anterioară a cristalinului) și una răsturnată. La acomodare imaginile drepte se mișcă.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-054",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Keratoscopul Placido se folosește pentru a evidenția:",
+"o": [
+"Pata oarbă",
+"Discromatopsiile",
+"Câmpul vizual",
+"Astigmatismul"
+],
+"a": 3,
+"e": "Cercurile concentrice reflectate pe o cornee cu denivelări apar deformate.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-055",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Pata oarbă se pune în evidență cu:",
+"o": [
+"Planșe cu nuanțe de roșu și verde",
+"Experimentul Mariotte (cerc și pătrat)",
+"Keratoscopul Placido",
+"Perimetrul"
+],
+"a": 1,
+"e": "Cu un ochi închis și privirea fixă pe cerc, la o anumită distanță pătratul dispare: imaginea lui cade pe pata oarbă.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-056",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "La reflexul pupilar fotomotor, când lumina este proiectată într-un singur ochi:",
+"o": [
+"Pupila ochiului iluminat se dilată",
+"Apare anizocorie de peste 5 mm",
+"Se micșorează doar pupila ochiului iluminat",
+"Ambele pupile se micșorează sincron, inegalitatea fiziologică nu depășește 2 mm"
+],
+"a": 3,
+"e": "Efectul este mai accentuat la ochiul iluminat, dar nu există criterii de anizocorie.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-057",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Timpul normal de recuperare a unui pigment retinian (proba cu cutia întunecată) nu depășește:",
+"o": [
+"1 secundă",
+"1 minut",
+"30 de minute",
+"10 secunde"
+],
+"a": 3,
+"e": "Se aprinde o lumină albă puternică, apoi o lumină colorată slabă; se cronometrează până când subiectul o vede.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-058",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Licărirea unei lumini intermitente devine greu de perceput (fuziune) la frecvențe de peste:",
+"o": [
+"15 pe secundă",
+"100 pe secundă",
+"5 pe secundă",
+"40 pe secundă"
+],
+"a": 3,
+"e": "Sub 15/s senzația este neplăcută. Latența este ~1/10 s, persistența ~0,15 s. Pe fuziune se bazează cinematografia.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-059",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Retina umană este cea mai sensibilă la lumina:",
+"o": [
+"Albastră",
+"Roșie",
+"Ultravioletă",
+"Verde (~560 nm)"
+],
+"a": 3,
+"e": "Retina nu este stimulată de infraroșu și ultraviolet, dar UV în doze mari o pot distruge ireversibil.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-060",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Grila Hermann (zone gri între pătrate negre) este un exemplu de iluzie:",
+"o": [
+"Fiziologică (diferențe mari de contrast)",
+"Patologică",
+"Optică propriu-zisă (de perspectivă)",
+"Cognitivă"
+],
+"a": 0,
+"e": "Iluzia Ponzo este optică propriu-zisă (perspectivă); figurile Rubin și „spinning dancer” sunt iluzii cognitive.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-061",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Pe bancul optic, lentila de 12 D („ochi miop”) formează imaginea la ~8 cm în loc de 14 cm. Ce lentilă corectează?",
+"o": [
+"O lentilă divergentă de −5 D",
+"O lentilă convergentă de +3 D",
+"O lentilă convergentă de +5 D",
+"O lentilă cilindrică"
+],
+"a": 0,
+"e": "Pentru „ochiul hipermetrop” (lentilă de +4 D, imagine la ~25 cm) se adaugă o lentilă convergentă de +3 D.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-062",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul vizual",
+"k": "mcq",
+"q": "Câmpul vizual se determină cu ajutorul:",
+"o": [
+"Optotipului",
+"Keratoscopului",
+"Perimetrului",
+"Diapazonului"
+],
+"a": 2,
+"e": "Se determină pentru obiect alb și pentru cele trei culori fundamentale, la ambii ochi. Tulburările majore: scotoame, hemianopsii (întotdeauna bilaterale), îngustări.",
+"src": "LP: Explorarea analizatorului vizual"
+},
+{
+"id": "fz-lp-063",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Hipoacuzia de transmisie apare când obstacolul este localizat:",
+"o": [
+"În conductul auditiv extern, timpan, lanțul osicular sau casa medie",
+"În nervul auditiv",
+"În urechea internă",
+"În căile auditive centrale"
+],
+"a": 0,
+"e": "Hipoacuzia de percepție: urechea internă, nervul auditiv sau căile centrale. Mixtă: ambele.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-064",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "La acumetria fonetică, o persoană cu auz normal percepe cuvintele șoptite de la:",
+"o": [
+"25 cm",
+"6 m",
+"1 m",
+"20 m"
+],
+"a": 1,
+"e": "Fiecare ureche se testează separat; examinatorul stă lateral ca să nu se poată face labiolectură. Dacă vocea de conversație se aude sub 25 cm, hipoacuzia este gravă.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-065",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Proba Schwabach (conducerea osoasă, normal ~20 s) este prelungită în:",
+"o": [
+"Auzul normal",
+"Presbiacuzie",
+"Hipoacuzia de transmisie",
+"Hipoacuzia de percepție"
+],
+"a": 2,
+"e": "Prescurtarea duratei este caracteristică hipoacuziei de percepție.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-066",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Un Rinne negativ (conducerea aeriană scade, cea osoasă crește sau rămâne nemodificată) indică:",
+"o": [
+"Leziune corticală",
+"Hipoacuzie de transmisie",
+"Hipoacuzie de percepție",
+"Auz normal"
+],
+"a": 1,
+"e": "Normal, Rinne este pozitiv: aerian 30–40 s, adică dublul duratei pe cale osoasă.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-067",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Rinne pozitiv patologic (aerian > osos, dar ambele cu valori scurtate) apare în:",
+"o": [
+"Otita medie",
+"Hipoacuzia de transmisie",
+"Dopul de cerumen",
+"Hipoacuzia de percepție"
+],
+"a": 3,
+"e": "Raportul aerian/osos se păstrează, dar duratele sunt prescurtate.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-068",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Weber lateralizat la partea bolnavă indică:",
+"o": [
+"Surditate bilaterală simetrică",
+"Hipoacuzie de transmisie unilaterală",
+"Auz normal bilateral",
+"Hipoacuzie de percepție unilaterală"
+],
+"a": 1,
+"e": "Diapazonul se aplică pe vertex. În hipoacuzia de percepție unilaterală, Weber este lateralizat la partea sănătoasă.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-069",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Weber lateralizat la partea sănătoasă indică:",
+"o": [
+"Hipoacuzie de transmisie unilaterală",
+"Hipoacuzie de percepție unilaterală",
+"Perforație de timpan",
+"Auz normal"
+],
+"a": 1,
+"e": "Labirintul lezat nu percepe vibrațiile, deci sunetul se aude doar din partea sănătoasă.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-070",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "La probele cu diapazon descrise în lucrare se folosește un diapazon de:",
+"o": [
+"128 Hz",
+"512 Hz",
+"4096 Hz",
+"1024 Hz"
+],
+"a": 0,
+"e": "Probele cu diapazon sunt metode calitative, folosite la diferențierea hipoacuziei de transmisie de cea de percepție.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-071",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "În audiometria tonală, pragul auditiv se determină:",
+"o": [
+"De la 20 Hz la 20 kHz, în pași de 1 Hz",
+"În pași de octavă, de la 125 Hz la 8 kHz, începând de la 1 kHz",
+"Doar pe cale osoasă",
+"Doar la 1 kHz"
+],
+"a": 1,
+"e": "Intensitatea crește de la 0 dB în trepte de 5 dB până când subiectul aude sunetul. Se testează întâi frecvențele mai mari (2, 4 kHz), apoi cele mai mici (0,5, 0,25 kHz).",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-072",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "mcq",
+"q": "Sensibilitatea maximă a auzului uman este în domeniul:",
+"o": [
+"20–200 Hz",
+"1–5 kHz",
+"200–500 Hz",
+"10–20 kHz"
+],
+"a": 1,
+"e": "Sub 20 Hz și peste 20 kHz vibrațiile nu sunt auzite. În audiometrie, 0 dB înseamnă pragul minim normal la fiecare frecvență.",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lp-073",
+"s": "physiology",
+"sec": "lp",
+"t": "Analizatorul auditiv",
+"k": "flash",
+"q": "Cum interpretezi împreună Rinne și Weber la un pacient cu hipoacuzie unilaterală?",
+"a": "Transmisie: Rinne negativ de partea bolnavă, Weber lateralizat la partea bolnavă, Schwabach prelungit. Percepție: Rinne pozitiv patologic (ambele durate scurtate), Weber lateralizat la partea sănătoasă, Schwabach scurtat.",
+"e": "",
+"src": "LP: Explorarea analizatorului auditiv"
+},
+{
+"id": "fz-lpr-001",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Arcul reflex este format din:",
+"o": [
+"Receptor, centru reflex și organ efector",
+"Receptor, interneuron, motoneuron și mușchi",
+"Receptor, cale aferentă, centru reflex, cale eferentă și organ efector",
+"Cale aferentă, sinapsă și cale eferentă"
+],
+"a": 2,
+"e": "Producerea reflexului necesită integritatea arcului; lezarea oricărei componente modifică calitativ și cantitativ răspunsul.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-002",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Reflexele necondiționate:",
+"o": [
+"Sunt înnăscute, prezente la toți indivizii unei specii",
+"Apar după asocierea repetată cu un excitant indiferent",
+"Se elaborează în cursul vieții",
+"Se sting dacă nu mai sunt necesare"
+],
+"a": 0,
+"e": "Pot fi simple (clipit, tuse, strănut) sau complexe (alimentar, de apărare). Elaborarea și stingerea sunt caracteristice reflexelor condiționate.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-003",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Reflexele monosinaptice (miotatice, osteotendinoase):",
+"o": [
+"Au timp reflex de 8–12 ms",
+"Au cel puțin un interneuron pe traiectul arcului",
+"Au latență foarte scurtă (sub 1–2 ms) și nu iradiază",
+"Iradiază la creșterea intensității stimulului"
+],
+"a": 2,
+"e": "Fibra aferentă face sinapsă direct cu motoneuronul medular; un stimul mai puternic produce doar o contracție mai puternică.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-004",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Timpul reflex al reflexelor polisinaptice este de aproximativ:",
+"o": [
+"200 ms",
+"8–12 ms",
+"Sub 1 ms",
+"50–100 ms"
+],
+"a": 1,
+"e": "Răspunsul este proporțional cu intensitatea stimulului și antrenează tot mai multe grupe musculare (iradiere).",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-005",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Conform legilor lui Pflüger (broasca spinală), extinderea răspunsului la membrul de partea opusă corespunde legii:",
+"o": [
+"Simetriei",
+"Generalizării",
+"Localizării",
+"Unilateralității"
+],
+"a": 0,
+"e": "Ordinea, cu stimul tot mai puternic: localizare (un mușchi) → unilateralitate (membrul stimulat) → simetrie (membrul opus) → iradiere → generalizare (toți mușchii).",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-006",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Cele mai tipice reflexe polisinaptice sunt:",
+"o": [
+"Reflexele osteotendinoase",
+"Reflexul rotulian",
+"Reflexele miotatice",
+"Reflexele de flexie, de îndepărtare de un agent nociv"
+],
+"a": 3,
+"e": "Exemple de stimul: înțepătură, obiect fierbinte. Iradierea este caracteristică reflexelor polisinaptice.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-007",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Conform lucrării practice, centrul reflexului achilean este la nivelul:",
+"o": [
+"C5–C6",
+"L5–S1",
+"L2–L4",
+"Th11–Th12"
+],
+"a": 1,
+"e": "Se percută tendonul lui Achile cu subiectul într-un picior și gamba celuilalt sprijinită pe scaun; se contractă tricepsul sural (flexie plantară). Cursul indică S1–S2.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-008",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Reflexul tricipital (C6–C8) se obține prin percuția:",
+"o": [
+"Tendonului rotulian",
+"Tendonului tricipital deasupra olecranului, cu brațul la orizontală și cotul flectat",
+"Policelui examinatorului aplicat pe tendonul bicepsului la plica cotului",
+"Tendonului lui Achile"
+],
+"a": 1,
+"e": "La reflexul bicipital (C5–C6) se percută policele examinatorului aplicat pe tendonul bicepsului, cu antebrațul flectat și mâna în supinație.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-009",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Pe fișa de lucru, un reflex osteotendinos foarte exagerat (amplu) se notează cu:",
+"o": [
+"„0”",
+"„−”",
+"„++”",
+"„+”"
+],
+"a": 2,
+"e": "„0” = reflex nedeclanșat, „+” = prezent, „++” = foarte exagerat. Reflexele se explorează bilateral, comparativ și simetric.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-010",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Reflexul rotulian are centrul la nivelul:",
+"o": [
+"Th9–Th10",
+"L2–L4",
+"C6–C8",
+"L5–S1"
+],
+"a": 1,
+"e": "Se percută tendonul rotulian cu mâna examinatorului sub genunchi; se contractă cvadricepsul, cu extensia gambei.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-011",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Reflexul cutanat abdominal mijlociu (în dreptul ombilicului) are centrul la nivelul:",
+"o": [
+"Th9–Th10",
+"Th7–Th8",
+"L1–L2",
+"Th11–Th12"
+],
+"a": 0,
+"e": "Superior: Th7–8, paralel cu rebordul costal. Inferior: Th11–12, paralel cu arcada inghinală. Pacientul în decubit dorsal cu membrele inferioare în semiflexie.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-012",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Reflexele cutanate abdominale sunt abolite în:",
+"o": [
+"Leziuni ale arcului reflex medular (polinevrite, radiculite, poliomielită)",
+"Hipertiroidie",
+"Mod fiziologic la copiii sub 2 ani",
+"Oboseală"
+],
+"a": 0,
+"e": "Sunt reflexe polisinaptice, de îndepărtare. Se explorează mai dificil la obezi și la cei cu musculatură foarte dezvoltată.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-013",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Semnul Babinski constă în:",
+"o": [
+"Flexia dorsală a piciorului prin contracția tibialului anterior",
+"Contracția tricepsului sural",
+"Flexia plantară a degetelor",
+"Extensia halucelui cu răsfirarea degetelor în evantai"
+],
+"a": 3,
+"e": "Răspunsul normal la excitarea marginii externe a plantei (L5–S1) este flexia plantară a degetelor. Babinski e fiziologic până la 2 ani; după, indică leziuni ale căilor piramidale.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-014",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Durata contracției și relaxării pe reflexograma achileană este influențată de:",
+"o": [
+"Nivelul hormonilor tiroidieni circulanți",
+"Nivelul cortizolului",
+"Glicemie",
+"Vitamina D"
+],
+"a": 0,
+"e": "Reflexograma este înscrierea grafică a contracției și relaxării tricepsului sural după percuția tendonului lui Achile.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-015",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Valorile normale ale semitimpului de relaxare (T) sub vârsta de 40 de ani sunt:",
+"o": [
+"60–120 ms",
+"124–180 ms",
+"260–340 ms",
+"280–360 ms"
+],
+"a": 2,
+"e": "Peste 40 de ani: 280–360 ms.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-016",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "În hipotiroidie, reflexograma achileană este:",
+"o": [
+"Scurtată",
+"Alungită",
+"Absentă",
+"Nemodificată"
+],
+"a": 1,
+"e": "În hipertiroidie durata este scurtată.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-017",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Metoda se numește „măsurarea semitimpului de relaxare” deoarece:",
+"o": [
+"Se măsoară doar jumătate din contracție",
+"Se înregistrează un singur membru",
+"Se împarte la doi media celor trei înregistrări",
+"Se folosește doar prima jumătate a versantului descendent, finalul fiind artefactat"
+],
+"a": 3,
+"e": "Sfârșitul relaxării are neregularități (A, oscilațiile piciorului) care fac greu de stabilit încrucișarea cu linia de bază.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-018",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "mcq",
+"q": "Pe reflexograma achileană, unda amplă ascendentă corespunde:",
+"o": [
+"Relaxării (R)",
+"Conducerii influxului nervos (N)",
+"Contracției tricepsului sural (C)",
+"Artefactelor de la sfârșit (A)"
+],
+"a": 2,
+"e": "S = stimulul (percuția), N = conducerea receptor–măduvă–mușchi (artefactată de lovitură), C = contracția, R = relaxarea, A = artefacte.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-019",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Timpul de reacție reprezintă:",
+"o": [
+"Intervalul dintre un stimul și reacția voluntară a persoanei",
+"Latența reflexului miotatic",
+"Timpul de conducere pe calea aferentă",
+"Durata contracției musculare"
+],
+"a": 0,
+"e": "Este suma timpilor de percepție, transmisie aferentă, latență corticală, transmisie motorie și execuție. Cu cât sunt mai multe sinapse, cu atât e mai lung.",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-020",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Conform lucrării, reacțiile sunt mai rapide la stimuli:",
+"o": [
+"Dureroși",
+"Tactili",
+"Auditivi",
+"Vizuali"
+],
+"a": 3,
+"e": "Lucrarea menționează reacții mai rapide la stimuli vizuali decât la cei auditivi sau tactili, și la stimuli puternici decât la cei slabi.",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-021",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Care factor scurtează timpul de reacție?",
+"o": [
+"Diazepamul sau fenobarbitalul",
+"Antrenamentul sistematic (ex. la sportivi)",
+"Oboseala",
+"Alcoolul"
+],
+"a": 1,
+"e": "Oboseala, bolile, frigul, altitudinea, alcoolul, unele medicamente (Diazepam, Fenobarbital) și droguri (cocaină) încetinesc reacțiile.",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-022",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Cum variază timpul de reacție cu vârsta?",
+"o": [
+"Crește continuu de la naștere",
+"Este cel mai scurt la copii",
+"Este lung la copii, scade până la 20 de ani, se stabilizează, apoi crește cu înaintarea în vârstă",
+"Este constant toată viața"
+],
+"a": 2,
+"e": "Bărbații reacționează mai rapid decât femeile; atenția, distracția și emoțiile îl influențează.",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-023",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Creșterea progresivă a intensității stimulului:",
+"o": [
+"Lungește timpul de reacție",
+"Scurtează timpul de reacție nelimitat",
+"Nu influențează timpul de reacție",
+"Scurtează timpul de reacție până la o anumită limită"
+],
+"a": 3,
+"e": "După o anumită limită timpul de reacție nu se mai scurtează.",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-024",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "În proba cu linearul, timpul de reacție se calculează cu formula:",
+"o": [
+"t = 2d·g",
+"t = √(2d/g)",
+"t = √(d/2g)",
+"t = d/g"
+],
+"a": 1,
+"e": "Din d = v0·t + gt²/2, cu v0 = 0. d în metri, g = 9,81 m/s².",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-025",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Linearul este prins după 20 cm. Timpul de reacție este aproximativ:",
+"o": [
+"0,14 s",
+"0,45 s",
+"0,02 s",
+"0,20 s (≈202 ms)"
+],
+"a": 3,
+"e": "t = √(2·0,20 / 9,81) = √0,0408 ≈ 0,202 s. Pentru 16–19 ani, 15,9–20,4 cm (180–204 ms) este medie.",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-026",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "mcq",
+"q": "Pentru grupa de vârstă 16–19 ani, un rezultat „excelent” la proba cu linearul este:",
+"o": [
+"7,5–15,9 cm",
+"15,9–20,4 cm",
+"Sub 7,5 cm (sub 124 ms)",
+"Peste 28 cm"
+],
+"a": 2,
+"e": "Peste medie: 7,5–15,9 cm (124–180 ms); medie 15,9–20,4 cm; sub medie 20,4–28 cm; slab peste 28 cm (peste 238 ms).",
+"src": "LP: Determinarea timpului de reacție"
+},
+{
+"id": "fz-lpr-f01",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "flash",
+"q": "Cum se calculează semitimpul de relaxare (T) pe reflexograma achileană?",
+"a": "Din vârful curbei (V) se coboară VO perpendicular pe linia de bază. VO se împarte în două (punctul M). Din M se duce paralela MQ cu linia de bază. Din Q se duce o paralelă cu VO până la linia de bază (punctul P). T = distanța SP. Se înregistrează bilateral, de cel puțin 3 ori, și se face media.",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-f02",
+"s": "physiology",
+"sec": "lp",
+"t": "Reflexele (om și broască)",
+"k": "flash",
+"q": "Care sunt cele 5 legi ale lui Pflüger, în ordinea intensității stimulului?",
+"a": "Localizarea (contracția unui singur mușchi), unilateralitatea (mușchii membrului stimulat), simetria (și membrul opus), iradierea (tot mai multe grupe musculare) și generalizarea (toți mușchii corpului, la stimuli extrem de puternici).",
+"src": "LP: Examinarea reflexelor la om și broască"
+},
+{
+"id": "fz-lpr-f03",
+"s": "physiology",
+"sec": "lp",
+"t": "Timpul de reacție",
+"k": "flash",
+"q": "Ce factori influențează timpul de reacție?",
+"a": "Stimulul (intensitate, tip: vizual mai rapid decât auditiv sau tactil); condițiile (antrenamentul îl scurtează; oboseala, boala, frigul, altitudinea, alcoolul, Diazepam, Fenobarbital, cocaina îl lungesc); subiectul (vârstă, sex: bărbații mai rapizi, atenție, emoții).",
+"src": "LP: Determinarea timpului de reacție"
+}
+]

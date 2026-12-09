@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhysioLike</title>
+<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. Subjects appear as microscope slides with stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, minimal, precise, like a well-made clinical notebook
+   IDEA a box of stained microscope slides: each subject keeps its own stain colour as a quiet accent
+   PICTURE the question card itself, centred with air around it; on Today, four slide tiles with specimens
+   COLOUR white ground, near-black ink, soft grey surfaces; stain accents: arterial red, inflammation orange, capsule teal, eosin magenta
+   TYPE Inter throughout, tight display tracking
+   LAYOUT nav row, quiet subject header with stats, mode cards, topic list; phone stacks title, card, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#17171c,#ececf1);--mute:light-dark(#6a6b76,#9a9ca8);--line:light-dark(#e9e9ee,#24262d);--panel:light-dark(#f7f7f9,#15161a);--card:light-dark(#ffffff,#131418);--ok:light-dark(#12804a,#4fd18f);--bad:light-dark(#c8303f,#ff7584);
+--shadow:0 1px 2px light-dark(rgba(20,20,30,.04),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(20,20,30,.05),rgba(0,0,0,.25));
+--physiology:light-dark(#cf2f3d,#ff6670);--pathophysiology:light-dark(#cc6416,#ff9d52);--pharmacology:light-dark(#0d8789,#44d1cf);--histology:light-dark(#b2307f,#f173c3);--all:light-dark(#2b2d36,#c9ccd6);--c:var(--all);
+--tint:color-mix(in srgb,var(--c) 9%,var(--bg));--onc:light-dark(#fff,#0e0f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,42px)}h2{font-size:20px;letter-spacing:-.02em}h3{font-size:16px;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:8px 16px;font-weight:600;font-size:15px;transition:border-color .15s,background .15s,transform .15s}
+button:hover:not(:disabled){border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--c);border-color:var(--c);color:var(--onc)}
+.pri:hover:not(:disabled){filter:brightness(1.06);border-color:var(--c)}
+.ghost{background:transparent;border-color:transparent;color:var(--mute)}.ghost:hover:not(:disabled){color:var(--ink);background:var(--panel)}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}.band.wrap,nav .wrap{max-width:calc(1120px + 2*max(5vw,16px))}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav b{display:flex;align-items:center;gap:9px;font-size:16px;letter-spacing:-.02em;margin-right:18px;white-space:nowrap}
+nav b svg{width:22px;height:22px;flex:none}
+nav a{flex:none;text-decoration:none;padding:8px 13px;border-radius:9px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;min-height:40px;transition:background .15s,color .15s}
+nav a:hover{color:var(--ink);background:var(--panel)}
+nav a.on{color:var(--ink);background:color-mix(in srgb,var(--dc) 10%,var(--bg));font-weight:600}
+nav a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--dc)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.hero{border-bottom:1px solid var(--line);padding-bottom:28px}
+.hero .row{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between}
+.hero h1{display:flex;align-items:center;gap:14px}.hero h1::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.hero p{margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--card);min-width:min(100%,480px)}
+.figs div{font-size:13px;color:var(--mute);padding:12px 16px;border-left:1px solid var(--line)}.figs div:first-child{border-left:0}
+.figs strong{display:block;font:700 clamp(22px,2.6vw,28px)/1.15 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.subs{display:inline-flex;flex-wrap:wrap;gap:2px;margin-top:18px;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.subs a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:9px;color:var(--mute);min-height:38px;display:inline-flex;align-items:center;transition:background .15s,color .15s}
+.subs a:hover{color:var(--ink)}
+.subs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:12px}
+a.mode{color:inherit;text-decoration:none}a.mode:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-height:168px;font-weight:400}
+.mode:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow)}
+.mode .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--c);margin-bottom:10px}
+.mode .ic svg{width:19px;height:19px}
+.mode strong{font-size:17px;font-weight:650;letter-spacing:-.015em}.mode span{color:var(--mute);font-size:14px;line-height:1.45}
+.mode em{font-style:normal;margin-top:auto;padding-top:12px;font-weight:600;font-size:14px;color:var(--c)}
+.mode.go{background:var(--tint);border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.mode.go .ic{background:var(--c);color:var(--onc)}
+.sec{display:grid;gap:14px;margin-top:40px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.list{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.topic{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 7.5em auto;gap:16px;align-items:center;padding:10px 10px 10px 18px;border-top:1px solid var(--line)}
+.topic:first-child{border-top:0}
+.topic strong{font-weight:550;font-size:15px}
+.bar{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .4s}
+.topic .n{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+.topic button{min-height:38px;padding:6px 12px;font-size:14px}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.slide{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;text-decoration:none;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .15s,box-shadow .15s,border-color .15s}
+.slide:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.slide svg{width:92px;height:92px;display:block}
+.slide .lab{display:flex;flex-direction:column;gap:2px}
+.slide .lab strong{font-size:16px;font-weight:650;letter-spacing:-.015em}.slide .lab span{font-size:13px;color:var(--mute)}
+.slide .bar{margin-top:8px}
+.slide .lab em{font-style:normal;font-weight:600;font-size:13px;color:var(--c);margin-top:6px}
+.today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end}
+.today p{margin:8px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);gap:3px;overflow-x:auto;padding-bottom:4px;margin-top:14px}
+.heat i{width:13px;height:13px;border-radius:3px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 24px;margin-top:14px}
+.methods p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+@media(max-width:800px){.cols,.today{grid-template-columns:minmax(0,1fr)}.topic{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.topic .bar{grid-column:1/-1;order:3}.topic .n{display:none}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+label{font-weight:600;font-size:13px;display:grid;gap:6px;color:var(--mute)}
+input,textarea,select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:color-mix(in srgb,var(--c) 50%,var(--line));outline:none}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+details.fold{border:1px solid var(--line);border-radius:16px;background:var(--card)}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;font-weight:650;font-size:16px;letter-spacing:-.015em}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:20px;font-weight:400;color:var(--mute)}
+details.fold[open]>summary::after{content:"−"}
+details.fold>summary span{font-weight:400;font-size:14px;color:var(--mute);margin-left:auto}
+details.fold .in{padding:0 20px 20px;display:grid;gap:12px}
+details.fold .panel{border:0;padding:0}
+.lib{display:grid;gap:8px;max-height:480px;overflow:auto}
+.lib div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:flex;gap:10px;justify-content:space-between;align-items:start;font-size:15px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--c);white-space:nowrap}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+/* session */
+#ses{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 64px}
+.sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sbar strong{font-size:14px;font-weight:600}
+.sbar .count{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sbar .bar{flex:1;min-width:120px;height:4px}
+.timer{font-weight:650;font-size:15px;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:8px;background:var(--panel)}
+.card{margin-top:18px;border-radius:20px;border:1px solid var(--line);padding:clamp(22px,4vw,36px);background:var(--card);box-shadow:var(--shadow);display:grid;gap:20px}
+.card .q{font-weight:650;font-size:clamp(19px,2.4vw,23px);line-height:1.35;letter-spacing:-.015em;white-space:pre-line}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font-weight:500;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;font-size:16px;line-height:1.4}
+.opt b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.opt:hover:not(:disabled){background:var(--panel)}
+.opt.sel{border-color:var(--c);background:var(--tint)}.opt.sel b{background:var(--c);border-color:var(--c);color:var(--onc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}.opt.right b{background:var(--ok);border-color:var(--ok);color:var(--onc)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}.opt.wrong b{background:var(--bad);border-color:var(--bad);color:var(--onc)}
+.opt:disabled{opacity:1;cursor:default}.opt:disabled:not(.right):not(.wrong):not(.missed){opacity:.55}
+.opts.cm .opt b{border-radius:7px}
+.opt em{grid-column:2;font-style:normal;font-size:12px;font-weight:600;color:var(--ok);margin-top:-6px}
+.opt.missed{border:1px dashed var(--ok);opacity:1}.opt.missed b{border-color:var(--ok);color:var(--ok)}
+.cml{display:grid;gap:3px;margin-bottom:6px;font-size:14px}.cml .ok{color:var(--ok);font-weight:600}.cml .mi{color:var(--ok)}.cml .no{color:var(--bad);text-decoration:line-through}.cml span:not([class]){color:var(--mute)}
+.ans{background:var(--panel);border-radius:12px;padding:14px 16px;white-space:pre-line;font-size:15px;line-height:1.55}
+.verdict{font-weight:700;font-size:18px;letter-spacing:-.015em;display:flex;align-items:center;gap:8px}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.ask{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grade button{display:grid;gap:0;padding:8px}.grade small{font-weight:400;color:var(--mute);font-size:12px}.grade .pri small{color:inherit;opacity:.85}
+.ai{background:var(--panel);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px;margin-top:10px}
+.res{display:grid;gap:8px}
+.rv{border-left:4px solid var(--ok)}.rv.b{border-left-color:var(--bad)}
+.rvh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}.rvh strong{font-weight:600;line-height:1.4}
+.rvn{font-size:12px;font-weight:700;color:var(--mute);min-width:22px;padding-top:2px}.rvs{font-size:13px;font-weight:700;white-space:nowrap;color:var(--ok)}.rv.b .rvs{color:var(--bad)}
+.rvo{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.rvo li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;line-height:1.4}
+.rvo li b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:1px solid var(--line);color:var(--mute)}
+.rvo li em{font-style:normal;font-size:12px;font-weight:600}
+.rvo .c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}.rvo .c b{background:var(--ok);border-color:var(--ok);color:var(--onc)}.rvo .c em{color:var(--ok)}
+.rvo .w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--bg))}.rvo .w b{background:var(--bad);border-color:var(--bad);color:var(--onc)}.rvo .w em{color:var(--bad)}
+.rvo .m{border:1px dashed var(--ok)}.rvo .m b{border-color:var(--ok);color:var(--ok)}.rvo .m em{color:var(--ok)}
+.rvf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.miss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.score h1{font-size:clamp(44px,7vw,64px)}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:28px}
+.exam{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card);display:grid;gap:12px}
+.exam .eh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.exam .eh>div:first-child{display:grid;gap:5px;justify-items:start}
+.exam .eh strong{font-size:16px;font-weight:650;letter-spacing:-.015em}
+.exam .cd{text-align:right;display:grid;gap:2px}.exam .cd b{font-size:36px;line-height:1;letter-spacing:-.04em;color:var(--c);font-weight:700}.exam .cd span{font-size:12px;color:var(--mute)}
+.exam{--c:var(--all);--tint:color-mix(in srgb,var(--c) 7%,var(--bg))}.er{display:flex;align-items:center;gap:14px;padding-top:12px;border-top:1px solid var(--line)}.er .ei{flex:1;display:grid;gap:6px}.er strong{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}.er .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}.er b{color:var(--ink);font-weight:600}.er button{min-height:38px;padding:6px 16px;font-size:14px}
+.exam .plan{display:flex;justify-content:space-between;align-items:center;gap:10px 12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.exam .plan button{min-height:38px;padding:6px 16px;font-size:14px}
+.examtag{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:14px 0 0!important}.examtag .dot{width:7px;height:7px;border-radius:50%;background:var(--c)}.examtag strong{color:var(--ink);font-weight:600}
+.topic strong small{display:none}@media(max-width:800px){.topic strong small{display:block;font-weight:400;font-size:13px;color:var(--mute)}}
+.topic .tb{display:flex;gap:2px;justify-content:flex-end;min-width:200px}.topic .tb [data-sum]{min-width:96px}@media(max-width:800px){.topic .tb{min-width:0}}.topic .tb .on{color:var(--c);background:var(--tint)}
+.sum{padding:6px 24px 22px;border-top:1px solid var(--line);background:var(--panel);font-size:15px;line-height:1.6}
+.sum h4{margin:18px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--c);font-weight:700}
+.sum ul{margin:0;padding-left:18px}.sum li{margin:4px 0}.sum li::marker{color:var(--c)}.sum p{margin:14px 0 0}.sum hr{border:0;border-top:1px solid var(--line);margin:20px 0 6px}.sum .btns{margin-top:18px}
+.chart{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;height:150px;margin-top:18px}
+.chart div{display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.chart i,.legend i{display:block}.k{background:var(--ok)}.w{background:color-mix(in srgb,var(--bad) 45%,transparent)}
+.legend{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}.legend i{width:9px;height:9px;border-radius:2px;margin-left:6px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.exlist{display:grid;margin-top:10px}.exlist>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.exlist>div:first-child{border-top:0}.exlist strong{font-size:14px;font-weight:600}.exlist .n{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.exlist>div{grid-template-columns:minmax(0,1fr) auto}.exlist .bar{grid-column:1/-1}.sum{padding:4px 16px 18px}}
+#atl{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 64px}
+.abar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.abar strong{font-size:15px;font-weight:650}.abar .grow{flex:1}
+.abar [data-anav]{min-width:40px;font-size:20px;padding:4px 10px}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}
+.seg button{min-height:34px;padding:4px 12px;font-size:13px;border:0;background:transparent;color:var(--mute);border-radius:8px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.alay{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+#abox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#111;user-select:none;-webkit-user-select:none}
+#abox.find{cursor:crosshair}#abox img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .15s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.12);border-color:#fff}
+.pin.on{background:#fff;color:var(--c);transform:translate(-50%,-50%) scale(1.15)}
+.pin .tag{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(15,16,20,.85);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;pointer-events:none;border:0}
+.pin.l .tag{left:auto;right:calc(100% + 6px)}.pin.ok{background:var(--ok)}.pin.no{background:var(--bad)}
+@media(prefers-reduced-motion:no-preference){.pin.pulse{animation:pl 1.4s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}}
+.mark{position:absolute;transform:translate(-50%,-50%);color:#fff;background:var(--bad);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid #fff}
+.apanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.slist{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.slist button{width:100%;text-align:left;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-weight:500;font-size:15px;padding:8px 10px;min-height:40px;border-color:transparent;background:transparent}
+.slist button b{width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--c);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.slist button.on{background:var(--tint)}.slist small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:4px;line-height:1.45}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+@media(max-width:600px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aslide em{display:none}}
+.ahead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin:8px 0 8px}.ahead h1{margin:6px 0 4px}
+.atop{display:grid;gap:10px;margin-top:28px}.atop h3{margin:0;font-size:15px;font-weight:650;display:flex;gap:10px;align-items:baseline}.atop h3 span{font-weight:400;font-size:13px;color:var(--mute)}
+.backl{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500}.backl:hover{color:var(--c)}
+.aslide{padding:0;overflow:hidden;text-align:left;display:grid;align-content:start;border-radius:14px;font-weight:400;background:var(--card)}
+.aslide:hover:not(:disabled){box-shadow:var(--shadow);transform:translateY(-1px)}
+.aslide img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--panel)}
+.aslide span{padding:8px 10px 10px;display:grid;gap:2px}.aslide strong{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.aslide em{font-style:normal;font-size:12px;color:var(--mute)}
+@media(max-width:800px){.alay{grid-template-columns:minmax(0,1fr)}.abar strong{flex-basis:100%;order:5}.pin{width:24px;height:24px;font-size:11px}}
+.hide{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:9;box-shadow:var(--shadow)}
+@media(max-width:600px){.mode{min-height:0}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}nav b span{display:none}nav b{margin-right:6px}.sbar strong{order:5;flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){.card.enter{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"><b>PhysioLike</b></div></nav>
+<main id="view"><div class="band wrap"><h1>PhysioLike</h1><p class="mute">Loading your study desk…</p></div></main>
+<div id="toast" class="toast hide" role="status"></div>
+<script>
+{
+const SUBJ=[
+ {id:'physiology',name:'Physiology',blurb:'How the healthy body works, organ system by system.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]},
+ {id:'pathophysiology',name:'Pathophysiology',blurb:'How and why function breaks down in disease.'},
+ {id:'pharmacology',name:'Pharmacology',blurb:'What drugs do to the body, and what the body does to drugs.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]},
+ {id:'histology',name:'Histology',blurb:'Cells and tissues as they look under the microscope.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]}];
+const SN=Object.fromEntries(SUBJ.map(s=>[s.id,s]));
+// Sample starter questions (replaced once your bibliography-based questions are added)
+const SEED=[
+['physiology','Cardiac','mcq','Which phase of the ventricular myocyte action potential is maintained mainly by L-type Ca2+ influx?',['Phase 0','Phase 1','Phase 2','Phase 4'],2,'Phase 2 is the plateau: inward Ca2+ through L-type channels balances outward K+ current. Phase 0 is fast Na+ influx, phase 1 transient K+ outflow, phase 4 resting potential.'],
+['physiology','Renal','mcq','Where along the nephron is most of the filtered Na+ reabsorbed?',['Proximal convoluted tubule','Thick ascending limb','Distal convoluted tubule','Collecting duct'],0,'About two thirds of filtered Na+ and water are reabsorbed isosmotically in the proximal tubule; the thick ascending limb takes about 25%.'],
+['physiology','Respiratory','flash','What is the Haldane effect?','Deoxygenated haemoglobin binds CO2 and H+ more readily than oxygenated haemoglobin. In the lungs, oxygenation of Hb releases CO2; in tissues, O2 unloading increases CO2 carriage.',''],
+['physiology','Respiratory','mcq','Which change shifts the oxyhaemoglobin dissociation curve to the right?',['Fall in temperature','Rise in 2,3-BPG','Respiratory alkalosis','Fall in PCO2'],1,'Right shift (lower affinity, easier unloading): raised CO2, H+ (acidosis), 2,3-BPG, temperature. The other three shift it left.'],
+['physiology','Endocrine','mcq','ADH increases water reabsorption in the collecting duct by:',['Activating ENaC via mineralocorticoid receptors','Inserting aquaporin-2 via V2 receptors and cAMP','Inhibiting NKCC2','Increasing GFR'],1,'ADH binds V2 receptors on principal cells, raises cAMP and PKA, and aquaporin-2 vesicles fuse with the apical membrane.'],
+['physiology','Cardiac','flash','State the Frank-Starling law of the heart.','Within physiological limits, the greater the end-diastolic volume (preload), the greater the stroke volume, because stretched sarcomeres reach a more optimal overlap and higher Ca2+ sensitivity.',''],
+['physiology','Neurophysiology','mcq','The resting membrane potential of a neuron is determined mainly by:',['Na+/K+-ATPase directly','High resting permeability to K+','High resting permeability to Na+','Cl- active transport'],1,'At rest K+ leak channels dominate, so Vm sits close to the K+ equilibrium potential. The pump contributes only a few mV directly but maintains the gradients.'],
+['physiology','Gastrointestinal','mcq','Secretin is released in response to acid in the duodenum and mainly stimulates:',['Gastric acid secretion','Gallbladder contraction','Pancreatic HCO3- secretion','Gastric emptying'],2,'S cells release secretin, which drives HCO3--rich fluid from pancreatic ductal cells to neutralise acid. CCK contracts the gallbladder.'],
+['pathophysiology','Shock','mcq','Low cardiac output, high systemic vascular resistance and high pulmonary capillary wedge pressure suggest:',['Hypovolaemic shock','Septic shock','Cardiogenic shock','Neurogenic shock'],2,'Pump failure: CO falls, SVR rises reflexly and blood backs up so PCWP rises. Hypovolaemic shock has low PCWP; septic and neurogenic have low SVR.'],
+['pathophysiology','Acid-base','mcq','Prolonged vomiting typically causes:',['Metabolic acidosis with hyperkalaemia','Hypochloraemic metabolic alkalosis with hypokalaemia','Respiratory acidosis','Normal anion gap acidosis'],1,'Loss of HCl raises HCO3-; volume loss activates aldosterone, which wastes K+ and H+ and maintains the alkalosis.'],
+['pathophysiology','Inflammation','flash','Name the cardinal signs of acute inflammation and the vascular change behind each.','Rubor and calor (vasodilation, more blood flow), tumor (increased permeability, exudate), dolor (bradykinin, PGE2 sensitising nerves), functio laesa (loss of function).',''],
+['pathophysiology','Oedema','mcq','The main mechanism of oedema in nephrotic syndrome is:',['Raised capillary hydrostatic pressure','Reduced plasma oncotic pressure','Lymphatic obstruction','Increased capillary permeability'],1,'Heavy proteinuria causes hypoalbuminaemia, lowering plasma oncotic pressure so fluid leaves the capillaries (plus renal Na+ retention).'],
+['pathophysiology','Diabetes','mcq','Diabetic ketoacidosis produces which acid-base disturbance?',['High anion gap metabolic acidosis','Normal anion gap metabolic acidosis','Metabolic alkalosis','Respiratory acidosis'],0,'Insulin deficiency drives lipolysis and ketogenesis; acetoacetate and beta-hydroxybutyrate are unmeasured anions that widen the gap.'],
+['pathophysiology','Heart failure','flash','Why does left heart failure cause pulmonary oedema?','Failing LV raises LV end-diastolic and left atrial pressure, which is transmitted back to pulmonary veins and capillaries. Hydrostatic pressure above about 25 mmHg exceeds oncotic pressure and lymph drainage, so fluid floods the interstitium and alveoli.',''],
+['pathophysiology','Hypoxia','mcq','Cyanide poisoning causes which type of hypoxia?',['Hypoxaemic','Anaemic','Circulatory','Histotoxic'],3,'Cyanide inhibits cytochrome c oxidase (complex IV), so cells cannot use O2 even though delivery is normal. Venous blood stays oxygen-rich.'],
+['pathophysiology','Anaemia','mcq','Microcytic, hypochromic anaemia with low serum ferritin indicates:',['Anaemia of chronic disease','Iron deficiency','Thalassaemia trait','Vitamin B12 deficiency'],1,'Low ferritin means depleted iron stores. In anaemia of chronic disease ferritin is normal or high; B12 deficiency is macrocytic.'],
+['pharmacology','Pharmacokinetics','mcq','A drug with a half-life of 6 hours is given at regular intervals. Steady state is reached after about:',['6 hours','12 hours','24 to 30 hours','3 days'],2,'Steady state takes about 4 to 5 half-lives regardless of dose: 4 to 5 x 6 h = 24 to 30 h.'],
+['pharmacology','Cardiovascular','mcq','A dry, persistent cough is a typical adverse effect of:',['ACE inhibitors','Angiotensin receptor blockers','Calcium channel blockers','Thiazides'],0,'ACE also degrades bradykinin; ACE inhibition raises bradykinin and substance P in the airway. ARBs do not, so they are the usual switch.'],
+['pharmacology','Autonomic','mcq','Non-selective beta-blockers should be avoided in a patient with:',['Hypertension','Stable angina','Asthma','Essential tremor'],2,'Blocking beta2 receptors in bronchial smooth muscle can trigger bronchospasm.'],
+['pharmacology','Pharmacodynamics','flash','Define the therapeutic index and why it matters.','TI = TD50 / ED50 (or LD50 / ED50 in animals). A narrow TI (e.g. digoxin, lithium, warfarin) means toxic doses are close to effective ones, so levels must be monitored.',''],
+['pharmacology','Anticoagulants','mcq','Which drug inhibits vitamin K epoxide reductase (VKORC1)?',['Heparin','Warfarin','Apixaban','Clopidogrel'],1,'Warfarin blocks recycling of vitamin K, reducing carboxylation of factors II, VII, IX and X (and proteins C and S).'],
+['pharmacology','Autonomic','mcq','The first-line drug for the muscarinic effects of organophosphate poisoning is:',['Neostigmine','Atropine','Adrenaline','Physostigmine'],1,'Atropine blocks muscarinic receptors (bradycardia, bronchorrhoea, miosis). Pralidoxime reactivates acetylcholinesterase if given early.'],
+['pharmacology','Pharmacodynamics','flash','How do competitive and non-competitive antagonists change an agonist dose-response curve?','Competitive: parallel shift to the right, same maximum (surmountable, EC50 rises). Non-competitive: maximum response falls, often little change in EC50 (not surmountable).',''],
+['pharmacology','Diuretics','mcq','Loop diuretics such as furosemide act by inhibiting:',['ENaC in the collecting duct','NCC in the distal tubule','NKCC2 in the thick ascending limb','Carbonic anhydrase in the proximal tubule'],2,'Blocking the Na+-K+-2Cl- cotransporter abolishes the medullary gradient, giving a powerful diuresis and loss of K+, Ca2+ and Mg2+.'],
+['histology','Epithelium','mcq','The urinary bladder is lined by:',['Simple columnar epithelium','Transitional epithelium (urothelium)','Keratinised stratified squamous','Pseudostratified columnar'],1,'Urothelium has dome-shaped umbrella cells with uroplakin plaques that let the bladder stretch and stay impermeable.'],
+['histology','Respiratory','mcq','Pulmonary surfactant is produced by:',['Type I pneumocytes','Type II pneumocytes','Club cells only','Alveolar macrophages'],1,'Type II pneumocytes store surfactant in lamellar bodies; they also divide to replace type I cells.'],
+['histology','Staining','mcq','Haematoxylin stains which structures blue-purple?',['Collagen and cytoplasm','Nuclei and other basophilic structures','Lipid droplets','Elastic fibres only'],1,'Haematoxylin binds acidic (basophilic) components such as DNA and rRNA. Eosin stains basic proteins in cytoplasm and collagen pink.'],
+['histology','Vessels','flash','List the layers of a muscular artery and their key features.','Tunica intima: endothelium, subendothelial layer, prominent internal elastic lamina. Tunica media: many layers of smooth muscle, external elastic lamina. Tunica adventitia: connective tissue with vasa vasorum and nerves.',''],
+['histology','Digestive','mcq','Paneth cells are found:',['At the base of small intestinal crypts','In gastric pits','In colonic surface epithelium','In the oesophageal glands'],0,'Paneth cells sit at the base of the crypts of Lieberkühn and secrete lysozyme and defensins (eosinophilic apical granules).'],
+['histology','Bone','mcq','Osteoclasts derive from:',['Osteoprogenitor cells','Mesenchymal fibroblasts','Monocyte-macrophage lineage','Chondrocytes'],2,'Osteoclasts are multinucleated cells formed by fusion of monocyte-derived precursors, driven by RANKL and M-CSF.'],
+['histology','Cell junctions','mcq','Which junction allows direct electrical coupling between cells?',['Tight junction','Desmosome','Gap junction','Hemidesmosome'],2,'Gap junctions are channels made of connexons (6 connexins each) that pass ions and small molecules, coupling cardiomyocytes and smooth muscle.'],
+['histology','Digestive','flash','What epithelium lines the oesophagus and why?','Non-keratinised stratified squamous epithelium: it resists abrasion from swallowed food while staying moist.','']
+].map((r,i)=>({id:'s'+i,s:r[0],t:r[1],k:r[2],q:r[3],o:r[2]==='mcq'?r[4]:null,a:r[2]==='mcq'?r[5]:r[4],e:r[2]==='mcq'?r[6]:r[5],src:'sample'}));
+
+const DAY=864e5,LS='physiolike.v1';
+let shared=[],mine=[],srs={},stats={days:{}},db=null,uid=null,sample=null,ses=null,route='today',sub=null;
+const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=v=>String(v).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hide'),2600)}
+const isCM=c=>c.k==='cm',isChoice=c=>c.k==='mcq'||c.k==='cm';
+function cmPts(c,p){if(p==null)return 0;return c.o.reduce((n,_,i)=>n+(c.a.includes(i)===p.includes(i)?1:0),0)}
+const ptsOf=(c,p)=>isCM(c)?cmPts(c,p):(p===c.a?1:0),maxOf=c=>isCM(c)?c.o.length:1,isRight=(c,p)=>ptsOf(c,p)===maxOf(c);
+const picked=()=>{const c=ses.list[ses.i];return isCM(c)?(ses.pick||[]).length>0:ses.pick!==null};
+const L=i=>'ABCDEFGH'[i];
+function valid(c){return c&&SN[c.s]&&typeof c.q==='string'&&c.q&&(c.k==='flash'?typeof c.a==='string':c.k==='cm'?(Array.isArray(c.o)&&c.o.length===5&&Array.isArray(c.a)&&c.a.length>=1&&c.a.length<=4&&c.a.every(i=>Number.isInteger(i)&&i>=0&&i<5)):(Array.isArray(c.o)&&c.o.length>=2&&Number.isInteger(c.a)&&c.a>=0&&c.a<c.o.length))}
+function allCards(){
+ const real=[...files,...shared,...mine];const out=[...real];
+ for(const s of SUBJ){if(real.filter(c=>c.s===s.id).length<10)out.push(...SEED.filter(c=>c.s===s.id))}
+ return out}
+const cardsOf=k=>{const[s,sec]=String(k).split(':');return allCards().filter(c=>(s==='all'||c.s===s)&&(!sec||c.sec===sec))};
+const keyName=k=>{const[s,sec]=String(k).split(':');if(s==='all')return 'all subjects';const S=SN[s];const x=sec&&S.subs?S.subs.find(u=>u.id===sec):null;return S.name+(x?' · '+x.name:'')};
+async function loadFiles(){for(const f of ATLF){try{const r=await fetch(f);if(r.ok){const a=await r.json();if(Array.isArray(a))ATLAS.push(...a.filter(x=>x&&SN[x.s]&&Array.isArray(x.spots)&&typeof x.img==='string'&&/^atlas\/[\w.-]+$/.test(x.img)))}}catch(e){}}for(const f of SUMF){try{const r=await fetch(f);if(r.ok)Object.assign(SUMS,await r.json())}catch(e){}}for(const f of CONTENT){try{const r=await fetch(f);if(!r.ok)continue;const a=await r.json();if(Array.isArray(a))files.push(...a.map(c=>({...c,id:safe(c.id),src:c.src||'bibliography'})).filter(valid))}catch(e){console.warn('content',f,e)}}render()}
+
+// ---- storage: localStorage always, db when available ----
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({srs,stats,mine}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(LS)||'{}');srs=o.srs||{};stats=o.stats||{days:{}};mine=(o.mine||[]).filter(valid)}catch(e){}
+const wq={},busy={};
+function put(path,val){if(!db)return;wq[path]=val;if(!busy[path])flush(path)}
+async function flush(path){busy[path]=1;while(path in wq){const v=wq[path];delete wq[path];try{v===null?await db.doc(path).delete():await db.doc(path).set(v)}catch(e){console.warn('save failed',e)}}busy[path]=0}
+const upath=k=>'data/users/'+uid+'/'+k;
+function saveSrs(id){lsSave();put(upath('c_'+safe(id)),{id,...srs[id]})}
+function saveStats(){if(stats.exams&&stats.exams.length>100)stats.exams=stats.exams.slice(-100);const keys=Object.keys(stats.days).sort();while(keys.length>180)delete stats.days[keys.shift()];lsSave();put(upath('stats'),stats)}
+function saveMine(c,del){lsSave();put('data/users/'+uid+'/lists/mine/'+safe(c.id),del?null:c)}
+
+async function connect(){
+ if(!window.claude?.use)return;
+ try{
+  claude.use('sample').then(s=>{sample=s;render()}).catch(()=>{});
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d||!u)return;uid=safe(await u.id());db=d;
+  const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
+  const [cs,us,ms]=await Promise.race([Promise.all([db.collection('cards').get(),db.collection('data/users/'+uid).get(),db.collection('data/users/'+uid+'/lists/mine').get()]),timeout]);
+  shared=cs.docs.map(d=>{const c={...d.data()};c.id='b_'+safe(d.id);c.src=c.src||'bibliography';return c}).filter(valid);
+  const sd=us.docs.find(d=>d.id==='stats'),sv=sd?sd.data():{};if((sv.reset||0)>(stats.reset||0)){stats={days:{},reset:sv.reset,progReset:sv.progReset}}
+  if((sv.progReset||0)>0)for(const[k,x]of Object.entries(srs))if((x.last||0)<sv.progReset)delete srs[k];
+  for(const d of us.docs){const v=d.data();if(d.id==='stats'){if((v.reset||0)<(stats.reset||0))continue;if(v.days)for(const[k,x]of Object.entries(v.days)){const l=stats.days[k];if(!l||(l.n||0)<(x.n||0))stats.days[k]=x}
+ if(v.topics){stats.topics=stats.topics||{};for(const[k,x]of Object.entries(v.topics)){const l=stats.topics[k];if(!l||(l.n||0)<(x.n||0))stats.topics[k]=x}}
+ if(v.exams){const have=new Set((stats.exams||[]).map(x=>x.t));stats.exams=[...(stats.exams||[]),...v.exams.filter(x=>!have.has(x.t))].sort((a,b)=>a.t-b.t)}}
+   else if(v.id){if((v.last||0)<(stats.progReset||0))continue;const l=srs[v.id];if(!l||(l.last||0)<(v.last||0)){const{id,...r}=v;srs[id]=r}}}
+  const seen=new Set(mine.map(c=>c.id));for(const d of ms.docs){const c={...d.data()};if(valid(c)&&!seen.has(c.id))mine.push(c)}
+  lsSave();render();
+ }catch(e){console.warn('db unavailable',e)}
+}
+
+// ---- spaced repetition (SM-2 style) ----
+function next(st,g){ // g: 1 again,2 hard,3 good,4 easy
+ st={reps:0,ease:2.5,ivl:0,lapses:0,due:0,...st};const now=Date.now();
+ if(g===1){st.lapses++;st.reps=0;st.ease=Math.max(1.3,st.ease-.2);st.ivl=0;st.due=now+10*6e4}
+ else{
+  if(g===2){st.ivl=Math.max(1,Math.round(st.ivl*1.2)||1);st.ease=Math.max(1.3,st.ease-.15)}
+  else if(g===3)st.ivl=st.reps===0?1:st.reps===1?3:Math.round(Math.max(st.ivl,1)*st.ease);
+  else{st.ivl=st.reps===0?3:Math.round(Math.max(st.ivl,1)*st.ease*1.3);st.ease+=.15}
+  st.reps++;st.due=now+st.ivl*DAY}
+ st.last=now;return st}
+const fmtIvl=st=>st.ivl<1?'10 min':st.ivl<31?st.ivl+' d':(st.ivl/30).toFixed(1)+' mo';
+function grade(c,g,ok){
+ const first=srs[c.id]?srs[c.id].first:Date.now();srs[c.id]=next(srs[c.id],g);if(first)srs[c.id].first=first;saveSrs(c.id);
+ const tk=c.s+':'+(c.sec||'')+'|'+c.t,tp=(stats.topics||(stats.topics={}))[tk]||(stats.topics[tk]={n:0,ok:0});tp.n++;if(ok)tp.ok++;
+ const d=today(),day=stats.days[d]||(stats.days[d]={n:0,ok:0});day.n++;if(ok)day.ok++;
+ const sk=day[c.s]||(day[c.s]={n:0,ok:0});sk.n++;if(ok)sk.ok++;saveStats()}
+const isNew=c=>!srs[c.id];
+const isDue=c=>srs[c.id]&&srs[c.id].due<=Date.now();
+const mastery=c=>{const s=srs[c.id];if(!s)return 0;return s.ivl>=21?1:s.ivl>=7?.75:s.ivl>=3?.5:s.reps>0?.3:.1};
+const weak=c=>{const s=srs[c.id];return s&&(s.lapses>0||s.ease<2.3||s.ivl<1)};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+// ---- views ----
+function specimen(seed,id){
+ let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;let cells='';
+ for(let i=0;i<34;i++){const x=12+r()*96,y=12+r()*96,rx=5+r()*6,ry=4+r()*5,a=Math.round(r()*180);
+  cells+=`<g transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="var(--${id})" opacity=".28"/><circle cx="${(x+1).toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6+r()*1.4).toFixed(1)}" fill="light-dark(#3b2a7a,#b9a8ff)" opacity=".8"/></g>`}
+ return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cl${id}"><circle cx="60" cy="60" r="50"/></clipPath></defs><circle cx="60" cy="60" r="50" fill="var(--${id})" opacity=".12"/><g clip-path="url(#cl${id})">${cells}</g><circle cx="60" cy="60" r="50" fill="none" stroke="var(--${id})" stroke-opacity=".35"/></svg>`}
+const LOGO='<b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="var(--physiology)"/></svg><span>PhysioLike</span></b>';
+function nav(){
+ $('#nav').innerHTML=LOGO+[{id:'today',name:'Today'},...SUBJ,{id:'stats',name:'Stats'}].map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id==='today'||s.id==='stats'?'all':s.id})"><span class="dot"></span>${s.name}</a>`).join('');
+ document.documentElement.style.setProperty('--c',`var(--${ses?ses.c:SN[route]?route:'all'})`)}
+function counts(s){const cs=cardsOf(s);return{cs,due:cs.filter(isDue).length,nw:cs.filter(isNew).length,m:pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length),wk:cs.filter(weak).length}}
+function acc(s,days=7){let n=0,ok=0;for(let i=0;i<days;i++){const d=stats.days[today(new Date(Date.now()-i*DAY))];const x=d&&(s==='all'?d:d[s]);if(x){n+=x.n;ok+=x.ok}}return n?pct(ok,n)+'%':'–'}
+const EXAM_DATES=[{sec:'curs',name:'UNIX',what:'Curs exam',date:'2027-01-22'},{sec:'lp',name:'OSPE',what:'Lucrare practică exam',date:'2027-01-27'}];
+const EXAMS=SUBJ.filter(s=>s.subs).flatMap(s=>EXAM_DATES.map(x=>({key:s.id+':'+x.sec,s:s.id,name:x.name,what:s.name+' · '+s.subs.find(u=>u.id===x.sec).name,date:x.date})));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=ds=>{const[y,m,d]=ds.split('-');return +d+' '+MON[m-1]+' '+y};
+function daysTo(ds){const a=new Date(ds+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/DAY)}
+const startedToday=c=>{const s=srs[c.id];return !!(s&&s.first&&today(new Date(s.first))===today())};
+const examOf=key=>EXAMS.find(e=>e.key===key&&daysTo(e.date)>=0);
+function plan(e){const cs=cardsOf(e.key),left=daysTo(e.date),nw=cs.filter(isNew).length,dn=cs.filter(startedToday).length,days=Math.max(1,left-7),tgt=Math.ceil((nw+dn)/days);
+ return{left,nw,dn,tgt,rest:Math.min(nw,Math.max(0,tgt-dn)),due:cs.filter(isDue).length,m:pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length)}}
+const newLim=s=>s==='all'?20:examOf(s)?plan(examOf(s)).rest:15;
+function examBlock(){const ds=EXAM_DATES.filter(x=>daysTo(x.date)>=0);if(!ds.length)return'';
+ return `<div class="exams">${ds.map(x=>{const es=EXAMS.filter(e=>e.name===x.name&&cardsOf(e.key).some(c=>c.src!=='sample')),left=daysTo(x.date);if(!es.length)return'';
+ return `<div class="exam"><div class="eh"><div><span class="chip">${esc(x.name)}</span><strong>${esc(x.what)}</strong><span class="mute small">${fmtD(x.date)}</span></div><div class="cd"><b>${left}</b><span>${left===1?'day':'days'} left</span></div></div>
+ ${es.map(e=>{const p=plan(e),todo=p.rest+p.due;return `<div class="er" style="--c:var(--${e.s})"><div class="ei"><strong><span class="dot"></span>${esc(SN[e.s].name)}</strong><div class="bar"><i style="width:${p.m}%"></i></div><span class="small mute">${p.m}% mastered · ${todo?`today <b>${p.rest} new</b> + <b>${p.due} due</b>`:'✓ today\'s plan done'}</span></div>${todo?`<button class="pri" data-go="review" data-s="${e.key}">Start</button>`:`<button data-go="quiz" data-s="${e.key}">Quiz</button>`}</div>`}).join('')}</div>`}).join('')}</div>`}
+function streak(){let n=0;for(let i=0;;i++){const d=stats.days[today(new Date(Date.now()-i*DAY))];if(d&&d.n)n++;else if(i>0||n>0)break;if(i>400)break}return n}
+function heat(){const out=[];const start=new Date();start.setDate(start.getDate()-start.getDay()-7*15);
+ const max=Math.max(10,...Object.values(stats.days).map(d=>d.n||0));
+ for(let i=0;i<16*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(d>new Date())break;const x=stats.days[today(d)];const v=x?x.n/max:0;
+  out.push(`<i title="${today(d)}: ${x?x.n:0} answers" style="${v?`background:color-mix(in srgb,var(--ok) ${Math.round(25+v*75)}%,transparent)`:''}"></i>`)}
+ return out.join('')}
+function viewToday(){
+ const t=counts('all'),sampleOnly=!shared.length;
+ return `<section class="band wrap"><div class="today"><div><h1>Today</h1><p class="mute">${t.due} due · ${t.nw} new · ${streak()} day streak · 7-day accuracy ${acc('all')}</p></div>
+ <div class="acts"><button class="pri" data-go="review" data-s="all">Mixed review (${t.due+Math.min(t.nw,20)})</button><button data-go="exam" data-s="all">Mixed mock exam</button></div></div>
+ ${examBlock()}<div class="slides" style="margin-top:12px">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div>
+ ${sampleOnly?'<p class="mute small">The questions now are a small sample set. They are replaced by questions built from your module bibliography as soon as it is added.</p>':''}
+ <div class="cols sec"><div class="box"><h2>Activity</h2><p class="mute small">Short daily sessions beat long cramming. Aim to clear what is due every day.</p><div class="heat">${heat()}</div></div>
+ <div class="box"><h2>How this app teaches</h2><div class="methods">
+ <div><h3>Spaced repetition</h3><p>Each card comes back just before you would forget it: 1 day, 3 days, then longer gaps as you get it right.</p></div>
+ <div><h3>Active recall</h3><p>You answer before you see the answer. Retrieving is what builds memory, rereading is not.</p></div>
+ <div><h3>Testing and feedback</h3><p>Quizzes give instant explanations; mock exams hold feedback until the end, like the real thing.</p></div>
+ <div><h3>Interleaving</h3><p>Mixed sessions shuffle topics and subjects, which trains you to pick the right concept, not just recall it.</p></div>
+ <div><h3>Confidence rating</h3><p>Saying how sure you were catches lucky guesses, which then return sooner.</p></div>
+ </div></div></div></section>`}
+function viewSubject(id){
+ const S=SN[id],key=S.subs&&sub&&sub!=='toate'?id+':'+sub:id,k=counts(key),topics={};
+ for(const c of k.cs)(topics[c.t]||(topics[c.t]=[])).push(c);
+ const mcq=k.cs.filter(isChoice).length,ncm=k.cs.filter(isCM).length;
+ return `<section class="hero band"><div class="wrap row"><div><h1>${S.name}</h1><p class="mute">${S.blurb}</p>${S.subs?`<div class="subs" role="tablist">${S.subs.map(u=>`<a role="tab" href="#${id}-${u.id}" class="${sub===u.id?'on':''}">${u.name}</a>`).join('')}</div>`:''}${(e=>e?`<p class="examtag"><span class="dot"></span>${esc(e.name)} on ${fmtD(e.date)} · <strong>${daysTo(e.date)} days left</strong></p>`:'')(examOf(key))}</div>
+ <div class="figs"><div><strong>${k.due}</strong>due now</div><div><strong>${k.nw}</strong>new cards</div><div><strong>${k.m}%</strong>mastered</div><div><strong>${acc(id)}</strong>accuracy, 7 days</div></div></div></section>
+ <section class="band wrap"><div class="modes">
+ <button class="mode go" data-go="review" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></i><strong>Daily review</strong><span>${examOf(key)?`Due cards plus today's new ones, paced to cover everything before ${esc(examOf(key).name)}.`:'Spaced repetition of due cards plus up to 15 new ones.'}</span><em>${k.due+Math.min(k.nw,newLim(key))} cards →</em></button>
+ <button class="mode" data-go="quiz" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.3-1.2 1-1.2 1.8v.6M12 17.6v.1"/><circle cx="12" cy="12" r="9.5"/></svg></i><strong>Quick quiz</strong><span>10 questions, weakest first, explanation after each.</span><em>${Math.min(10,k.cs.length)} questions →</em></button>
+ <button class="mode" data-go="exam" data-s="${key}" ${mcq?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></i><strong>Mock exam</strong><span>${key.includes(':')&&ncm>=10?'30 questions like the real exam: 90% complement multiplu, 10% complement simplu, 75 s each.':'Up to 30 timed questions, 75 s each, results at the end.'}</span><em>${Math.min(30,mcq)} questions →</em></button>
+ <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${atlasCard(id,key)}</div>
+ <div class="sec"><div class="sech"><h2>Topics</h2><span class="mute small">${Object.keys(topics).length} topics · ${k.cs.length} cards</span></div><div class="list">${Object.entries(topics).sort().map(([t,cs])=>{const m=pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length);const sm=(sub&&sub!=='toate'?[sub]:['lp','curs']).map(x=>SUMS[x+'|'+t]).filter(Boolean),op=openSum===t&&sm.length;
+ return `<div class="topic"><strong>${esc(t)}</strong><div class="bar"><i style="width:${m}%"></i></div><span class="n">${m}% · ${cs.length} cards</span><span class="tb">${sm.length?`<button class="ghost${op?' on':''}" data-sum="${esc(t)}" aria-expanded="${!!op}">${op?'Hide':'Summary'}</button>`:''}<button class="ghost" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz →</button></span></div>${op?`<div class="sum">${sm.map(fmtSum).join('<hr>')}<div class="btns"><button class="pri" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz this topic</button><button class="ghost" data-sum="${esc(t)}">Close</button></div></div>`:''}`}).join('')||'<p class="mute" style="padding:16px 18px;margin:0">No cards yet.</p>'}</div></div>
+ <details class="fold" style="margin-top:40px"><summary>Generate questions from your notes<span>Paste text, Claude writes the questions</span></summary><div class="in">
+ <form class="panel" id="gen"><p class="mute small" style="margin:0">Paste a chapter, lecture notes or a summary. Claude writes exam-style questions from it and adds them to this subject.</p>
+ <label for="gtxt">Notes</label><textarea id="gtxt" placeholder="Paste text here…" required></textarea>
+ <div class="row2"><label>How many<select id="gn"><option>10</option><option>15</option><option selected>30</option><option>50</option><option>100</option></select></label><label>Topic name<input id="gt" placeholder="e.g. Renal"></label></div>
+ <button class="pri" id="gbtn" ${sample?'':'disabled'}>Generate questions</button>${sample?'':'<p class="small" style="margin:0;color:var(--bad)">The generator is not available here. Open the app on claude.ai (in the Claude app or a browser, signed in) to use it.</p>'}<div id="gout"></div></form></div></details>
+ <details class="fold" style="margin-top:12px"><summary>Write a card by hand<span>One question at a time</span></summary><div class="in">
+ <form class="panel" id="add">
+ <div class="row2"><label>Type<select id="ak"><option value="mcq">Multiple choice</option><option value="cm">Complement multiplu</option><option value="flash">Flashcard</option></select></label><label>Topic<input id="at" required placeholder="e.g. Cardiac"></label></div>
+ <label for="aq">Question</label><textarea id="aq" required style="min-height:70px"></textarea>
+ <div id="aopts"><label><span id="aol">Options, one per line, correct one first</span><textarea id="ao" style="min-height:96px"></textarea></label></div>
+ <div id="aans" class="hide"><label>Answer<textarea id="aa" style="min-height:70px"></textarea></label></div>
+ <label>Explanation (optional)<textarea id="ae" style="min-height:60px"></textarea></label><button class="pri">Add card</button></form></div></details>
+ <details class="fold" style="margin-top:12px"><summary>Browse all cards<span>${k.cs.length} in ${esc(keyName(key))}</span></summary><div class="in"><input id="lq" placeholder="Search cards"><div class="lib" id="lib"></div></div></details>
+ </section>`}
+function fmtSum(t){let o='',ul=false;const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+ for(const raw of String(t).split('\n')){const l=raw.trim();if(!l)continue;if(l.startsWith('- ')){if(!ul){o+='<ul>';ul=true}o+='<li>'+md(l.slice(2))+'</li>'}else{if(ul){o+='</ul>';ul=false}o+=l.startsWith('## ')?'<h4>'+md(l.slice(3))+'</h4>':'<p>'+md(l)+'</p>'}}return o+(ul?'</ul>':'')}
+function viewStats(){
+ const ds=Object.values(stats.days),tot=ds.reduce((a,d)=>a+(d.n||0),0),all=cardsOf('all'),mast=all.filter(c=>mastery(c)>=.75).length;
+ const cols=[];let mx=1;for(let i=29;i>=0;i--){const d=today(new Date(Date.now()-i*DAY)),x=stats.days[d]||{n:0,ok:0};mx=Math.max(mx,x.n);cols.push([d,x])}
+ const chart=cols.map(([d,x])=>`<div title="${d}: ${x.n} answers${x.n?', '+pct(x.ok,x.n)+'% correct':''}"><i class="w" style="height:${(x.n-x.ok)/mx*100}%"></i><i class="k" style="height:${x.ok/mx*100}%"></i></div>`).join('');
+ const ex=[...(stats.exams||[])].reverse();
+ const groups={};for(const c of all){if(c.src==='sample')continue;const g=c.s+(c.sec?':'+c.sec:''),tk=c.s+':'+(c.sec||'')+'|'+c.t;((groups[g]||(groups[g]={}))[c.t]||(groups[g][c.t]={tk,cs:[]})).cs.push(c)}
+ const tops=Object.entries(groups).map(([g,ts])=>{const rows=Object.entries(ts).map(([t,v])=>{const s=(stats.topics||{})[v.tk]||{n:0,ok:0};return{t,n:s.n,a:s.n?pct(s.ok,s.n):null,m:pct(v.cs.reduce((a,c)=>a+mastery(c),0),v.cs.length)}}).sort((x,y)=>(x.a===null)-(y.a===null)||(x.a??0)-(y.a??0)||x.t.localeCompare(y.t));
+  return `<div class="sec"><div class="sech"><h2>${esc(keyName(g))}</h2><span class="mute small">weakest first</span></div><div class="list" style="--c:var(--${g.split(':')[0]})">${rows.map(r=>`<div class="topic"><strong>${esc(r.t)}<small>${r.a===null?'not practised':r.a+'% correct of '+r.n}</small></strong><div class="bar"><i style="width:${r.a??0}%;${r.a!==null&&r.a<60?'background:var(--bad)':''}"></i></div><span class="n">${r.a===null?'not practised':r.a+'% of '+r.n}</span><span class="tb"><button class="ghost" data-go="quiz" data-s="${g}" data-t="${esc(r.t)}">Quiz →</button></span></div>`).join('')}</div></div>`}).join('');
+ return `<section class="hero band"><div class="wrap row"><div><h1>Stats</h1><p class="mute">How your studying is going, and where to focus next.</p></div>
+ <div class="figs"><div><strong>${tot}</strong>answers</div><div><strong>${acc('all',30)}</strong>accuracy, 30 days</div><div><strong>${streak()}</strong>day streak</div><div><strong>${mast}</strong>of ${all.length} mastered</div></div></div></section>
+ <section class="band wrap"><div class="cols"><div class="box"><div class="sech"><h2>Last 30 days</h2><span class="legend"><i class="k"></i>correct <i class="w"></i>wrong</span></div><div class="chart">${chart}</div><div class="axis"><span>${fmtD(cols[0][0])}</span><span>today</span></div></div>
+ <div class="box"><h2>Mock exams</h2>${ex.length?`<div class="exlist">${ex.slice(0,8).map(x=>`<div><span class="small mute">${fmtD(today(new Date(x.t)))}</span><strong>${esc(keyName(x.k))}</strong><div class="bar" style="--c:var(--${String(x.k).split(':')[0]==='all'?'all':String(x.k).split(':')[0]})"><i style="width:${x.p}%"></i></div><span class="n">${x.p}% · ${x.n} q</span></div>`).join('')}</div>`:'<p class="mute small">No mock exams yet. Take one from a subject page; your scores will show here.</p>'}</div></div>
+ ${tops||'<p class="mute">Answer some questions to see topic stats.</p>'}
+ <details class="fold" style="margin-top:40px"${resetArm?' open':''}><summary>Reset<span>Start your stats from zero</span></summary><div class="in"><p class="mute small" style="margin:0"><strong>Reset stats</strong> clears answers, accuracy, streak, topic stats and mock exam history. <strong>Reset stats and progress</strong> also makes every card new again for spaced repetition. Questions you generated or wrote stay.</p>
+ <div class="btns"><button data-reset="stats">${resetArm==='stats'?'Tap again to confirm':'Reset stats'}</button><button data-reset="all" style="color:var(--bad)">${resetArm==='all'?'Tap again to confirm':'Reset stats and progress'}</button></div></div></details></section>`}
+let resetArm=null;
+function doReset(kind){const now=Date.now();stats={days:{},reset:now,...(kind==='all'?{progReset:now}:{progReset:stats.progReset})};saveStats();if(kind==='all'){for(const id of Object.keys(srs))put(upath('c_'+safe(id)),null);srs={};lsSave()}resetArm=null;render();toast(kind==='all'?'Stats and progress reset':'Stats reset')}
+function lib(id){const q=($('#lq')?.value||'').toLowerCase();
+ $('#lib').innerHTML=cardsOf(id).filter(c=>!q||(c.q+' '+c.t).toLowerCase().includes(q)).map(c=>`<div><span><span class="chip">${esc(c.t)}</span> <span class="tag">${c.src==='mine'?'yours':c.src==='sample'?'sample':'bibliography'}</span><br>${esc(c.q)}</span>${c.src==='mine'?`<button data-del="${esc(c.id)}">Delete</button>`:''}</div>`).join('')}
+function atlasOf(key){const[s,sec]=String(key).split(':');return ATLAS.filter(a=>a.s===s&&(!sec||a.sec===sec))}
+function atlasCard(id,key){const L=atlasOf(key);if(!L.length)return'';const n=L.reduce((a,x)=>a+x.spots.length,0);
+ return `<a class="mode" href="#${id}-${sub||'toate'}-atlas"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></i><strong>Slide atlas</strong><span>Point at structures on real slides, then find or name them.</span><em>${L.length} slides →</em></a>`}
+function viewAtlasHome(id,key){const L=atlasOf(key),n=L.reduce((a,x)=>a+x.spots.length,0),T={};L.forEach((a,i)=>(T[a.t]=T[a.t]||[]).push(i));
+ return `<section class="band wrap"><a class="backl" href="#${id}${sub?'-'+sub:''}">← ${esc(keyName(key))}</a><div class="ahead"><div><h1>Slide atlas</h1><p class="mute" style="margin:0">${L.length} slides · ${n} structures. Open a slide to explore its labels, then test yourself.</p></div>${L.length?`<button class="pri" data-atlq="${esc(key)}">Quiz me on all slides</button>`:''}</div>
+ ${L.length?Object.entries(T).map(([t,ix])=>`<div class="atop"><h3>${esc(t)}<span>${ix.length} slides</span></h3><div class="atlas-grid">${ix.map(i=>{const a=L[i];return`<button class="aslide" data-atl="${i}" data-k="${esc(key)}"><img src="${esc(a.img)}" alt="" loading="lazy"><span><strong>${esc(a.title)}</strong><em>${a.spots.length} structures</em></span></button>`}).join('')}</div></div>`).join(''):'<p class="mute">No slides here yet.</p>'}</section>`}
+function openAtlas(key,i,mode,all){const list=atlasOf(key);if(!list.length)return;atl={key,list,i,mode:mode||'explore',sel:null,lab:false,all:!!all,tot:{ok:0,n:0}};if(atl.mode!=='explore')newRound();drawAtlas();scrollTo(0,0)}
+function newRound(){const a=atl.list[atl.i];atl.order=shuffle(a.spots.map((_,j)=>j));atl.k=0;atl.ans=null;atl.ok=0;mkOpts()}
+function mkOpts(){atl.opts=null;if(atl.mode!=='name'||atl.k>=atl.order.length)return;const a=atl.list[atl.i],tgt=a.spots[atl.order[atl.k]].n;
+ const pool=[...new Set([...a.spots.map(s=>s.n),...ATLAS.filter(b=>b.s===a.s&&b.t===a.t).flatMap(b=>b.spots.map(s=>s.n))])].filter(n=>n!==tgt);atl.opts=shuffle([tgt,...shuffle(pool).slice(0,3)])}
+function logAns(a,ok){const d=today(),day=stats.days[d]||(stats.days[d]={n:0,ok:0});day.n++;if(ok)day.ok++;const sk=day[a.s]||(day[a.s]={n:0,ok:0});sk.n++;if(ok)sk.ok++;
+ const tk=a.s+':'+(a.sec||'')+'|'+a.t,tp=(stats.topics||(stats.topics={}))[tk]||(stats.topics[tk]={n:0,ok:0});tp.n++;if(ok)tp.ok++;saveStats()}
+function drawAtlas(){nav();const a=atl.list[atl.i],m=atl.mode,N=a.spots.length,done=m!=='explore'&&atl.k>=N,tg=m!=='explore'&&!done?a.spots[atl.order[atl.k]]:null;
+ document.documentElement.style.setProperty('--c',`var(--${a.s})`);
+ let dots='',panel='';
+ if(m==='explore'){dots=a.spots.map((s,j)=>`<button class="pin${atl.sel===j?' on':''}${s.x>62?' l':''}" style="left:${s.x}%;top:${s.y}%" data-spot="${j}" aria-label="${esc(s.n)}">${j+1}${atl.lab||atl.sel===j?`<span class="tag">${esc(s.n)}</span>`:''}</button>`).join('');
+  panel=`<p class="ask" style="margin:0">Tap a number on the image or a name below</p><ol class="slist">${a.spots.map((s,j)=>`<li><button class="${atl.sel===j?'on':''}" data-spot="${j}"><b>${j+1}</b><span>${esc(s.n)}${atl.sel===j&&s.d?`<small>${esc(s.d)}</small>`:''}</span></button></li>`).join('')}</ol>
+  <div class="btns"><button class="ghost" data-alab>${atl.lab?'Hide labels':'Show all labels'}</button><button class="pri" data-amode="find">Test me on this slide</button></div>`}
+ else if(done){const pc=pct(atl.ok,N),last=atl.i>=atl.list.length-1;
+  panel=`<div class="score"><h1>${atl.ok}/${N}</h1><p class="mute" style="margin:0">${pc}% on this slide${atl.all?` · ${atl.tot.ok}/${atl.tot.n} so far`:''}</p></div>
+  ${atl.all&&last?`<p style="margin:0"><strong>Atlas quiz finished: ${atl.tot.ok} of ${atl.tot.n} (${pct(atl.tot.ok,atl.tot.n)}%).</strong></p>`:''}
+  <div class="btns">${!last?`<button class="pri" data-anav="1">Next slide →</button>`:''}<button data-around>Try this slide again</button><button class="ghost" data-amode="explore">Explore labels</button></div>`}
+ else if(m==='find'){
+  if(atl.ans){dots=`<span class="pin ok${tg.x>62?' l':''}" style="left:${tg.x}%;top:${tg.y}%">✓<span class="tag">${esc(tg.n)}</span></span>`+(atl.ans.ok?'':`<span class="mark" style="left:${atl.ans.x}%;top:${atl.ans.y}%">✕</span>`)}
+  panel=`<p class="ask" style="margin:0">Find it · ${atl.k+1} of ${N}</p><div class="q" style="font-size:19px;font-weight:650;letter-spacing:-.015em">${atl.ans?'':'Tap on the image: '}<span style="color:var(--c)">${esc(tg.n)}</span></div>
+  ${atl.ans?`<div class="verdict ${atl.ans.ok?'ok':'no'}">${atl.ans.ok?'✓ Correct':'✕ Not there. The green mark shows it.'}</div>${tg.d?`<div class="ans">${esc(tg.d)}</div>`:''}<div class="btns"><button class="pri" data-anext>Next (Enter)</button></div>`:'<p class="mute small" style="margin:0">Tap as close to the structure as you can.</p><div class="btns"><button class="ghost" data-askip>Show me</button></div>'}`}
+ else{dots=`<span class="pin pulse${tg.x>62?' l':''}${atl.ans?(atl.ans.ok?' ok':' no'):''}" style="left:${tg.x}%;top:${tg.y}%">?${atl.ans?`<span class="tag">${esc(tg.n)}</span>`:''}</span>`;
+  panel=`<p class="ask" style="margin:0">Name it · ${atl.k+1} of ${N}</p><div style="font-size:19px;font-weight:650;letter-spacing:-.015em">What is the marked structure?</div>
+  <div class="opts">${atl.opts.map((o,j)=>`<button class="opt ${atl.ans?(o===tg.n?'right':j===atl.ans.pick?'wrong':''):''}" data-aopt="${j}" ${atl.ans?'disabled':''}><b>${L(j)}</b><span>${esc(o)}</span></button>`).join('')}</div>
+  ${atl.ans?`${tg.d?`<div class="ans">${esc(tg.d)}</div>`:''}<div class="btns"><button class="pri" data-anext>Next (Enter)</button></div>`:''}`}
+ $('#view').innerHTML=`<div id="atl"><div class="abar"><button class="ghost" data-atlx>← Back</button><strong>${esc(a.title)}</strong><span class="mute small">${atl.i+1} / ${atl.list.length}</span><span class="grow"></span>
+ <div class="seg" role="tablist">${[['explore','Explore'],['find','Find it'],['name','Name it']].map(([k,t])=>`<button class="${m===k?'on':''}" data-amode="${k}">${t}</button>`).join('')}</div>
+ <button class="ghost" data-anav="-1" ${atl.i?'':'disabled'} aria-label="Previous slide">‹</button><button class="ghost" data-anav="1" ${atl.i<atl.list.length-1?'':'disabled'} aria-label="Next slide">›</button></div>
+ <div class="alay"><div id="abox" class="${m==='find'&&tg&&!atl.ans?'find':''}"><img src="${esc(a.img)}" alt="${esc(a.title)}" width="${a.w}" height="${a.h}">${dots}</div>
+ <div class="apanel"><div><span class="chip">${esc(a.t)}</span> <span class="tag">${esc(a.src||'')}</span></div>${panel}</div></div></div>`}
+function atlasAnswer(ok,x,y,pick){const a=atl.list[atl.i];atl.ans={ok,x,y,pick};if(ok)atl.ok++;if(atl.all){atl.tot.n++;if(ok)atl.tot.ok++}logAns(a,ok);drawAtlas()}
+function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
+function render(){if(atl){drawAtlas();return}
+ if(ses){nav();return}
+ nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():apage?viewAtlasHome(route,curKey()):viewSubject(route);
+ if(SN[route]&&!apage)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
+function curKey(){const S=SN[route];return S&&S.subs&&sub&&sub!=='toate'?route+':'+sub:route}
+function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'?'stats':'today';openSum=null;atl=null;apage=x==='atlas'&&!!SN[route];const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
+function confirmLeave(){return true}
+
+// ---- sessions ----
+function start(mode,s,topic){
+ let cs=cardsOf(s);if(topic)cs=cs.filter(c=>c.t===topic);let list=[];
+ const byScore=a=>a.map(c=>[c,mastery(c)+Math.random()*.35]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+ if(mode==='review')list=[...shuffle(cs.filter(isDue)),...shuffle(cs.filter(isNew)).slice(0,topic?15:newLim(s))];
+ else if(mode==='quiz')list=byScore(cs).slice(0,10);
+ else if(mode==='exam'){const cm=cs.filter(isCM),sm=cs.filter(c=>c.k==='mcq');if(String(s).includes(':')&&cm.length>=10){const ns=Math.min(sm.length,3);list=shuffle([...shuffle(cm).slice(0,30-ns),...shuffle(sm).slice(0,ns)])}else list=shuffle(cs.filter(isChoice)).slice(0,30)}
+ else if(mode==='weak')list=shuffle(cs.filter(weak)).slice(0,20);
+ if(s==='all'&&mode!=='exam')list=shuffle(list);
+ if(!list.length){toast(mode==='review'?'Nothing due. Try a quick quiz or come back tomorrow.':'No cards for this yet.');return}
+ ses={mode,s,c:s==='all'?'all':String(s).split(':')[0],list,i:0,res:[],phase:'q',pick:null,anim:true,t0:Date.now(),lim:mode==='exam'?list.length*75e3:0};
+ if(ses.lim){ses.tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=ses.lim-(Date.now()-ses.t0);if(left<=0){finishExam();return}el.textContent=Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0')},500)}
+ draw();scrollTo(0,0)}
+const MODES={review:'Daily review',quiz:'Quick quiz',exam:'Mock exam',weak:'Weak spots'};
+function draw(){
+ nav();const c=ses.list[ses.i],st=srs[c.id]||{},ex=ses.mode==='exam',A=ses.phase==='a';
+ document.documentElement.style.setProperty('--c',`var(--${c.s})`);
+ let body='';
+ if(isChoice(c)){const cm=isCM(c),P=ses.pick,has=i=>cm?(P||[]).includes(i):P===i,cor=i=>cm?c.a.includes(i):i===c.a;
+  body=`${cm&&!A?'<p class="ask" style="margin:0">Complement multiplu · choose every correct answer (1 to 4)</p>':''}<div class="opts${cm?' cm':''}">${c.o.map((o,i)=>`<button class="opt ${A?(cor(i)&&has(i)?'right':cor(i)?'missed':has(i)?'wrong':''):has(i)?'sel':''}" data-pick="${i}" ${A?'disabled':''} ${cm?`aria-pressed="${has(i)}"`:''}><b>${L(i)}</b><span>${esc(o)}</span>${A&&cm&&cor(i)&&!has(i)?'<em>missed</em>':''}</button>`).join('')}</div>`;
+  if(!A)body+=ex?`<div class="btns"><button class="pri" data-ex ${picked()?'':'disabled'}>Next question</button><button data-ex="skip">Skip</button></div>`
+   :`<div><p class="ask">How sure are you?</p><div class="btns"><button class="pri" data-conf="3" ${picked()?'':'disabled'}>Sure</button><button data-conf="2" ${picked()?'':'disabled'}>Unsure</button><button data-conf="1" ${picked()?'':'disabled'}>Guessing</button></div></div>`;
+  else{const pts=ptsOf(c,ses.pick),ok=pts===maxOf(c);body+=`<div class="verdict ${ok?'ok':'no'}">${cm?`${ok?'✓ ':''}${pts} / 5 points`:ok?'✓ Correct':'✕ Not quite'}</div>${cm?`<p class="mute small" style="margin:-10px 0 0">Correct answers: ${c.a.map(L).join(', ')}. One point per option: for each correct one you chose and each wrong one you left out.</p>`:''}${c.e?`<div class="ans">${esc(c.e)}</div>`:''}${aiBox(c)}<div class="btns"><button class="pri" data-next>Next (Enter)</button></div><p class="mute small" style="margin:0">Comes back in ${fmtIvl(srs[c.id])}.</p>`}
+ }else{
+  if(!A)body=`<p class="mute" style="margin:0">Say or write the answer from memory first, then check.</p><div class="btns"><button class="pri" data-show>Show answer (Space)</button></div>`;
+  else{const pv=[1,2,3,4].map(g=>fmtIvl(next(st,g)));
+   body=`<div class="ans">${esc(c.a)}</div>${c.e?`<p class="mute">${esc(c.e)}</p>`:''}${aiBox(c)}<div><p class="ask">How well did you recall it?</p><div class="grade">${['Again','Hard','Good','Easy'].map((g,i)=>`<button data-grade="${i+1}" class="${i===2?'pri':''}">${g}<small>${pv[i]} · ${i+1}</small></button>`).join('')}</div></div>`}}
+ $('#view').innerHTML=`<div id="ses"><div class="sbar"><button class="ghost" data-quit>← Stop</button><strong>${MODES[ses.mode]}${' · '+esc(keyName(ses.s))}</strong><div class="bar"><i style="width:${pct(ses.i,ses.list.length)}%"></i></div><span class="count">${ses.i+1} / ${ses.list.length}</span>${ex?'<span class="timer" id="tm"></span>':''}</div>
+ <article class="card${ses.anim?' enter':''}"><div><span class="chip">${esc(SN[c.s].name)} · ${esc(c.t)}</span>${c.src==='sample'?' <span class="tag">sample</span>':''}</div><div class="q">${esc(c.q)}</div>${body}</article></div>`;ses.anim=false}
+function aiBox(c){return sample?`<div><button class="ghost" data-ai>✦ Explain this more deeply</button><div class="ai hide" id="ai"></div></div>`:''}
+async function explain(){
+ const c=ses.list[ses.i],box=$('#ai');box.classList.remove('hide');box.textContent='Thinking…';$('[data-ai]').disabled=true;
+ const ans=isCM(c)?c.a.map(i=>c.o[i]).join(' | '):c.k==='mcq'?c.o[c.a]:c.a,picked=isChoice(c)&&ses.pick!=null&&!isRight(c,ses.pick)?`The student chose: "${isCM(c)?ses.pick.map(i=>c.o[i]).join(' | '):c.o[ses.pick]}".`:'';
+ try{await sample(`You are a tutor for a medical student studying ${SN[c.s].name}. Explain this question clearly in under 180 words: the underlying mechanism, why the correct answer is right${picked?', why the student\'s choice is wrong':''}, and one memory hook. Plain text, no markdown headings. Answer in the language of the question.\n\nQuestion: ${c.q}\n${isChoice(c)?'Options: '+c.o.join(' | ')+'\n':''}Correct answer${isCM(c)?'s (multiple-answer question)':''}: ${ans}\n${picked}`,{onText:({text})=>{box.textContent=text}})}
+ catch(e){box.textContent=e.code==='rate_limited'?'Too many requests right now, try again in a minute.':'Could not get an explanation.'}}
+function answer(conf){const c=ses.list[ses.i],pts=ptsOf(c,ses.pick),ok=pts===maxOf(c);grade(c,ok?(conf===3?3:2):1,ok);ses.res.push({c,ok,pick:ses.pick,pts});ses.phase='a';draw()}
+function advance(){ses.i++;ses.phase='q';ses.pick=null;ses.anim=true;if(ses.i>=ses.list.length)summary();else{draw();scrollTo(0,0)}}
+function finishExam(){clearInterval(ses.tick);for(let i=ses.res.length;i<ses.list.length;i++)ses.res.push({c:ses.list[i],ok:false,pick:null,pts:0});for(const r of ses.res)grade(r.c,r.ok?3:1,r.ok);summary()}
+function revItem(x,i){const c=x.c;if(!isChoice(c))return `<div class="miss rv ${x.ok?'':'b'}"><div class="rvh"><span class="rvn">${i+1}</span><strong>${esc(c.q)}</strong><span class="rvs">${x.ok?'✓':'✕'}</span></div><p style="margin:8px 0 0">${esc(c.a)}</p></div>`;
+ const cm=isCM(c),cor=j=>cm?c.a.includes(j):c.a===j,pk=j=>cm?(x.pick||[]).includes(j):x.pick===j,none=x.pick==null||(cm&&!x.pick.length);
+ const st=cm?(none?'0 / 5 · not answered':`${x.pts??0} / 5`):(none?'✕ not answered':x.ok?'✓ correct':'✕ wrong');
+ return `<div class="miss rv ${x.ok?'':'b'}"><div class="rvh"><span class="rvn">${i+1}</span><strong>${esc(c.q)}</strong><span class="rvs">${st}</span></div><ul class="rvo">${c.o.map((o,j)=>{const a=cor(j),y=pk(j),k=a&&y?'c':!a&&y?'w':a?'m':'';return `<li class="${k}"><b>${L(j)}</b><span>${esc(o)}</span><em>${k==='c'?'your answer ✓':k==='w'?'your answer ✕':k==='m'?(cm?'missed':'correct'):''}</em></li>`}).join('')}</ul>${c.e?`<p class="mute small" style="margin:8px 0 0">${esc(c.e)}</p>`:''}</div>`}
+function summary(){
+ clearInterval(ses.tick);const r=ses.res,ok=r.filter(x=>x.ok).length,by={};
+ for(const x of r){const k=x.c.t;(by[k]||(by[k]={n:0,ok:0})).n++;if(x.ok)by[k].ok++}
+ const miss=r.filter(x=>!x.ok),mins=Math.round((Date.now()-ses.t0)/6e4),hasCM=r.some(x=>isCM(x.c)),P=r.reduce((n,x)=>n+(x.pts??(x.ok?1:0)),0),PM=r.reduce((n,x)=>n+(x.pts!==undefined?maxOf(x.c):1),0);
+ if(ses.mode==='exam'&&!ses.logged&&r.length){(stats.exams||(stats.exams=[])).push({t:Date.now(),k:String(ses.s),p:pct(hasCM?P:ok,hasCM?PM:r.length),n:r.length});ses.logged=1;saveStats()}
+ $('#view').innerHTML=`<div id="ses"><article class="card enter"><div class="score"><h1>${r.length?pct(hasCM?P:ok,hasCM?PM:r.length)+'%':'Done'}</h1><p class="mute" style="margin:0">${hasCM?`${P} of ${PM} points · ${ok} of ${r.length} fully correct`:`${ok} of ${r.length} correct`} · ${mins} min · ${MODES[ses.mode]}</p></div>
+ <div class="list">${Object.entries(by).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>`<div class="topic" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;padding-right:18px"><strong>${esc(t)}</strong><div class="bar"><i style="width:${pct(v.ok,v.n)}%"></i></div><span class="n">${v.ok}/${v.n}</span></div>`).join('')}</div>
+ ${ses.mode==='exam'&&r.length?`<div class="rvf"><h2>Your answers</h2><div class="seg" role="tablist"><button class="${ses.rvAll===false?'':'on'}" data-rvall="1">All ${r.length}</button><button class="${ses.rvAll===false?'on':''}" data-rvall="0">Wrong ${miss.length}</button></div></div><div class="res">${r.map((x,i)=>ses.rvAll===false&&x.ok?'':revItem(x,i)).join('')}</div>`:miss.length?`<h2>Review what you missed</h2><div class="res">${miss.map(x=>`<div class="miss"><strong>${esc(x.c.q)}</strong><p style="margin:6px 0 0">${isCM(x.c)?`<span class="cml">${x.c.o.map((o,i)=>{const a=x.c.a.includes(i),y=(x.pick||[]).includes(i);return `<span class="${a&&y?'ok':a?'mi':y?'no':''}">${L(i)}. ${esc(o)}${a&&!y?' (missed)':!a&&y?' (wrong)':''}</span>`}).join('')}</span>${x.pick==null?'Not answered · 0 / 5':`${x.pts} / 5 points`}`:x.c.k==='mcq'?`${x.pick!==null?`You: ${esc(x.c.o[x.pick])}<br>`:''}Answer: <strong>${esc(x.c.o[x.c.a])}</strong>`:esc(x.c.a)}</p>${x.c.e&&isChoice(x.c)?`<p class="mute small" style="margin:6px 0 0">${esc(x.c.e)}</p>`:''}</div>`).join('')}</div>`:''}
+ <div class="btns">${miss.length?'<button class="pri" data-retry>Retry the missed ones</button>':''}<button data-quit>Back to ${ses.s==='all'?'Today':esc(keyName(ses.s))}</button></div></article></div>`;scrollTo(0,0)}
+
+// ---- generation ----
+let drafts=[];
+async function generate(id,sec){
+ const txt=$('#gtxt').value.trim(),n=+$('#gn').value,topic=$('#gt').value.trim();if(!txt)return;
+ const out=$('#gout'),b=$('#gbtn'),cmOk=sec==='curs',B=15,got=[];b.disabled=true;drafts=[];let fails=0;
+ const msg=()=>{out.textContent=`Writing questions… ${got.length} of ${n} ready. Keep this page open (about ${Math.max(1,Math.ceil((n-got.length)/B))*20} s left).`};msg();
+ const ask=(k,avoid)=>sample.json(`You write exam questions for a medical student studying ${SN[id].name}. From the notes below, write ${k} questions. ${cmOk?'About 85% complement multiplu (exactly 5 options, 1 to 4 of them correct, vary how many are correct, "answer" is an array of the correct indices), 10% complement simplu (single-best-answer multiple choice with 4 options), 5% flashcards on definitions and mechanisms.':'About 70% single-best-answer multiple choice with 4 options (one correct, plausible distractors, no "all of the above"), 30% flashcards on definitions and mechanisms.'} Test understanding and mechanisms, not trivia. Cover different parts of the notes. Use only facts in the notes or standard textbook knowledge. Write in the same language as the notes.${topic?' Use the topic name "'+topic+'" for every question.':' Give each question a short topic name (1-3 words) from the notes.'}${avoid.length?'\nDo NOT repeat or rephrase any of these existing questions:\n- '+avoid.join('\n- '):''}
+Return only a JSON array of objects: {"topic":string,"type":"mcq"${cmOk?'|"cm"':''}|"flash","q":string,"options":[4 strings for mcq${cmOk?', 5 for cm':''}],"answer":index 0-3 for mcq${cmOk?', array of indices for cm':''} or answer text for flash,"explain":"1-3 sentences on why"}.
+
+NOTES:
+${txt.slice(0,40000)}`,{modelTier:'default'});
+ const conv=v=>(Array.isArray(v)?v:[]).map((x,i)=>{const k=x.type==='flash'?'flash':x.type==='cm'&&cmOk?'cm':'mcq';return {id:'m'+Date.now().toString(36)+got.length+'x'+i,s:id,...(sec&&sec!=='toate'?{sec}:{}),t:String(x.topic||topic||'Notes').slice(0,40),k,q:String(x.q||''),o:k==='flash'?null:(x.options||[]).map(String),a:k==='flash'?String(x.answer||''):k==='cm'?(Array.isArray(x.answer)?[...new Set(x.answer.map(Number))].sort():[]):Number(x.answer),e:String(x.explain||''),src:'mine'}}).filter(valid);
+ while(got.length<n&&fails<3){
+  try{const k=Math.min(B,n-got.length),seen=new Set(got.map(c=>c.q.toLowerCase())),add=conv(await ask(k,got.map(c=>c.q.slice(0,120)).slice(-60))).filter(c=>!seen.has(c.q.toLowerCase())).slice(0,k);if(!add.length)fails++;got.push(...add);msg()}
+  catch(e){fails++;if(e.code==='rate_limited'){out.textContent='Too many requests, waiting a minute…';await new Promise(r=>setTimeout(r,60000))}}
+ }
+ drafts=got;
+ out.innerHTML=drafts.length?`<p><strong>${drafts.length} questions ready${drafts.length<n?` (asked for ${n}; try again for more)`:''}.</strong></p><div class="lib">${drafts.map(c=>`<div><span><span class="chip">${esc(c.t)}</span> <span class="mute small">${c.k==='cm'?'complement multiplu':c.k==='mcq'?'multiple choice':'flashcard'}</span><br>${esc(c.q)}</span></div>`).join('')}</div><div class="btns" style="margin-top:10px"><button type="button" class="pri" data-keep>Add all to ${esc(keyName(curKey()))}</button><button type="button" data-drop>Discard</button></div>`:'No usable questions came back. Try a longer passage.';
+ b.disabled=false}
+function addMine(cs){for(const c of cs){mine.push(c);saveMine(c)}render();toast(cs.length+' card'+(cs.length>1?'s':'')+' added')}
+
+// ---- events ----
+function togglePick(i){const c=ses.list[ses.i];if(isCM(c)){const p=ses.pick||[];ses.pick=p.includes(i)?p.filter(x=>x!==i):[...p,i].sort()}else ses.pick=i;draw()}
+document.addEventListener('click',e=>{
+ if(atl&&atl.mode==='find'&&!atl.ans&&atl.k<atl.order.length&&!e.target.closest('button')){const box=e.target.closest('#abox');if(box){const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,a=atl.list[atl.i],ar=r.height/r.width,dist=s=>Math.hypot(s.x-x,(s.y-y)*ar),t=atl.order[atl.k];let nb=0;a.spots.forEach((s,j)=>{if(dist(s)<dist(a.spots[nb]))nb=j});atlasAnswer((nb===t&&dist(a.spots[t])<20)||dist(a.spots[t])<6,x,y);return}}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go)start(d.go,d.s,d.t);
+ else if(d.pick!==undefined&&ses){togglePick(+d.pick)}
+ else if(d.conf)answer(+d.conf);
+ else if(d.ex!==undefined){const c=ses.list[ses.i];const p=d.ex==='skip'?null:ses.pick;ses.res.push({c,ok:p!=null&&isRight(c,p),pick:p,pts:p==null?0:ptsOf(c,p)});ses.i++;ses.pick=null;if(ses.i>=ses.list.length)finishExam();else draw()}
+ else if(d.next!==undefined)advance();
+ else if(d.show!==undefined){ses.phase='a';draw()}
+ else if(d.grade){const g=+d.grade,c=ses.list[ses.i];grade(c,g,g>=3);ses.res.push({c,ok:g>=3});if(g===1&&ses.mode!=='exam')ses.list.push(c);advance()}
+ else if(d.ai!==undefined)explain();
+ else if(d.atl!==undefined)openAtlas(d.k,+d.atl);
+ else if(d.atlq!==undefined)openAtlas(d.atlq,0,'find',true);
+ else if(d.atlx!==undefined){atl=null;render();scrollTo(0,0)}
+ else if(d.spot!==undefined&&atl){atl.sel=atl.sel===+d.spot?null:+d.spot;drawAtlas()}
+ else if(d.rvall!==undefined&&ses){ses.rvAll=d.rvall==='1';summary()}
+ else if(d.reset){if(resetArm===d.reset)doReset(d.reset);else{resetArm=d.reset;render()}}
+ else if(d.alab!==undefined){atl.lab=!atl.lab;drawAtlas()}
+ else if(d.amode){atl.mode=d.amode;atl.sel=null;if(atl.mode!=='explore')newRound();drawAtlas()}
+ else if(d.anav){const i=atl.i+(+d.anav);if(i>=0&&i<atl.list.length){atl.i=i;atl.sel=null;if(atl.mode!=='explore')newRound();drawAtlas();scrollTo(0,0)}}
+ else if(d.around!==undefined){newRound();drawAtlas()}
+ else if(d.anext!==undefined)atlasNext();
+ else if(d.askip!==undefined)atlasAnswer(false,-50,-50);
+ else if(d.aopt!==undefined&&atl&&!atl.ans){const j=+d.aopt,tg=atl.list[atl.i].spots[atl.order[atl.k]];atlasAnswer(atl.opts[j]===tg.n,0,0,j)}
+ else if(d.sum!==undefined){openSum=openSum===d.sum?null:d.sum;const y=scrollY;render();scrollTo(0,y)}
+ else if(d.retry!==undefined){const m=ses.res.filter(x=>!x.ok).map(x=>x.c),s=ses.s,mode=ses.mode==='exam'?'exam':'quiz';ses={mode,s,c:ses.c,list:shuffle([...new Set(m)]),i:0,res:[],phase:'q',pick:null,anim:true,t0:Date.now(),lim:0};draw()}
+ else if(d.quit!==undefined){clearInterval(ses?.tick);ses=null;render()}
+ else if(d.keep!==undefined){addMine(drafts);drafts=[]}
+ else if(d.drop!==undefined){drafts=[];$('#gout').textContent=''}
+ else if(d.del){const i=mine.findIndex(c=>c.id===d.del);if(i>=0){const[c]=mine.splice(i,1);saveMine(c,true);render();toast('Card deleted')}}
+});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='gen'&&sample)generate(route,sub);
+ if(e.target.id==='add'){const k=$('#ak').value,c={id:'m'+Date.now().toString(36),s:route,...(sub&&sub!=='toate'?{sec:sub}:{}),t:$('#at').value.trim(),k,q:$('#aq').value.trim(),e:$('#ae').value.trim(),src:'mine'};
+  if(k==='mcq'){const o=$('#ao').value.split('\n').map(x=>x.trim()).filter(Boolean);c.o=shuffle(o);c.a=c.o.indexOf(o[0])}
+  else if(k==='cm'){const o=$('#ao').value.split('\n').map(x=>x.trim()).filter(Boolean);c.o=o.map(x=>x.replace(/^\*\s*/,''));c.a=o.map((x,i)=>x.startsWith('*')?i:-1).filter(i=>i>=0)}else c.a=$('#aa').value.trim();
+  if(!valid(c)||!c.t){toast(k==='cm'?'Add a topic, a question and exactly 5 options, with 1 to 4 marked *':k==='mcq'?'Add a topic, a question and at least 2 options':'Add a topic, a question and an answer');return}addMine([c])}});
+document.addEventListener('change',e=>{if(e.target.id==='ak'){const f=e.target.value==='flash';$('#aol').textContent=e.target.value==='cm'?'5 options, one per line; start each correct one with *':'Options, one per line, correct one first';$('#aopts').classList.toggle('hide',f);$('#aans').classList.toggle('hide',!f)}});
+document.addEventListener('input',e=>{if(e.target.id==='lq')lib(curKey())});
+document.addEventListener('keydown',e=>{
+ if(atl&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&$('[data-anext]')){e.preventDefault();atlasNext()}else if(atl.mode==='name'&&!atl.ans&&atl.opts&&+e.key>=1&&+e.key<=atl.opts.length)$(`[data-aopt="${+e.key-1}"]`)?.click();return}
+ if(!ses||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const c=ses.list[ses.i];if(!c)return;const n=+e.key;
+ if(isChoice(c)&&ses.phase==='q'&&n>=1&&n<=c.o.length)togglePick(n-1);
+ else if(c.k==='flash'&&ses.phase==='a'&&n>=1&&n<=4)$(`[data-grade="${n}"]`)?.click();
+ else if(e.key==='Enter'||e.key===' '){const b=$('[data-next]')||$('[data-show]')||$('[data-conf="3"]:not(:disabled)')||$('[data-ex]:not(:disabled)');if(b){e.preventDefault();b.click()}}});
+addEventListener('hashchange',onHash);
+onHash();connect();loadFiles();
+}
+</script>
+</body>
+</html>
