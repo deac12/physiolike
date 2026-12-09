@@ -48,7 +48,7 @@ nav b svg{width:22px;height:22px;flex:none}
 nav a{flex:none;text-decoration:none;padding:8px 13px;border-radius:9px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;min-height:40px;transition:background .15s,color .15s}
 nav a:hover{color:var(--ink);background:var(--panel)}
 nav a.on{color:var(--ink);background:color-mix(in srgb,var(--dc) 10%,var(--bg));font-weight:600}
-nav .sp{flex:1}nav a.logo{padding:6px 8px 6px 0;color:var(--ink)}nav a.logo:hover{background:none}nav a.logo b{margin:0}nav a.logo b span{display:inline!important}
+nav .sp{flex:1}nav a.logo{padding:6px 8px 6px 0;color:var(--ink)}nav .sh{display:none}@media(max-width:600px){nav .ln{display:none}nav .sh{display:inline}nav a:not(.logo){padding:8px 9px;font-size:14px}nav a .dot{margin-right:6px}}nav a.logo:hover{background:none}nav a.logo b{margin:0}
 nav a.home{gap:7px;color:var(--ink);border:1px solid var(--line);font-weight:600}nav a.home svg{width:17px;height:17px}
 .htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.htiles .mode{text-decoration:none;color:var(--ink);min-height:150px}.htiles .mode .ic{background:color-mix(in srgb,var(--tc) 10%,var(--bg));color:var(--tc)}.htiles .mode em{color:var(--tc)}
 @media(max-width:800px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}.htiles .mode{min-height:0;padding:14px}.htiles .mode span{display:none}}
@@ -358,7 +358,7 @@ function specimen(seed,id){
  return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cl${id}"><circle cx="60" cy="60" r="50"/></clipPath></defs><circle cx="60" cy="60" r="50" fill="var(--${id})" opacity=".12"/><g clip-path="url(#cl${id})">${cells}</g><circle cx="60" cy="60" r="50" fill="none" stroke="var(--${id})" stroke-opacity=".35"/></svg>`}
 const LOGO='<b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="var(--physiology)"/></svg><span>PhysioLike</span></b>';
 function nav(){
- $('#nav').innerHTML=`<a class="logo" href="#today" aria-label="PhysioLike home">${LOGO}</a><span class="sp"></span>${route!=='today'||ses?`<a class="home" href="#today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Home</a>`:''}`;
+ $('#nav').innerHTML=`<a class="logo" href="#today" aria-label="PhysioLike home">${LOGO}</a>`+SUBJ.map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id})"><span class="dot"></span><span class="ln">${s.name}</span><span class="sh">${{physiology:"Physio",pathophysiology:"Patho",pharmacology:"Pharma",histology:"Histo"}[s.id]||s.name}</span></a>`).join('');{const on=$('#nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
  document.documentElement.style.setProperty('--c',`var(--${ses?ses.c:SN[route]?route:'all'})`)}
 function counts(s){const cs=cardsOf(s);return{cs,due:cs.filter(isDue).length,nw:cs.filter(isNew).length,m:pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length),wk:cs.filter(weak).length}}
 function acc(s,days=7){let n=0,ok=0;for(let i=0;i<days;i++){const d=stats.days[today(new Date(Date.now()-i*DAY))];const x=d&&(s==='all'?d:d[s]);if(x){n+=x.n;ok+=x.ok}}return n?pct(ok,n)+'%':'–'}
