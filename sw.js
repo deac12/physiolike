@@ -1,5 +1,5 @@
 // PhysioLike offline cache: app shell and content, network first so updates show up, cache as fallback.
-const C='physiolike-v5';
+const C='physiolike-v6';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','cards-physiology.json','cards-histology.json','cards-pharmacology.json','summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json','atlas-histology.json','manifest.webmanifest','icon-192.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

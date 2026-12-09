@@ -224,6 +224,14 @@ details.fold .panel{border:0;padding:0}
 @media(max-width:600px){.mode{min-height:0}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}nav b span{display:none}nav b{margin-right:6px}.sbar strong{order:5;flex-basis:100%}}
 @media(prefers-reduced-motion:no-preference){.card.enter{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 #lbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;pointer-events:none;transition:opacity .4s}#lbar i{display:block;height:100%;background:var(--physiology);transition:width .25s ease-out}#lbar.done{opacity:0}.lbig{height:8px;border-radius:99px;background:var(--panel);overflow:hidden;max-width:420px;margin-top:14px}.lbig i{display:block;height:100%;border-radius:99px;background:var(--physiology);transition:width .25s ease-out}
+.back{display:inline-flex;padding:6px 10px;margin:0 0 10px -10px;text-decoration:none;font-weight:500}
+.rct{width:100%;min-height:260px;margin-top:14px;font:inherit;font-size:16px;line-height:1.55}
+.rcgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:16px}.rcgrid h3{margin:0 0 10px}.rcgrid h4{margin:14px 0 6px;font-size:14px}.rcmine{white-space:normal;line-height:1.55;font-size:15px}
+.rci{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;cursor:pointer}.rci input{width:18px;height:18px;margin-top:2px;accent-color:var(--c)}
+@media(max-width:800px){.rcgrid{grid-template-columns:1fr}}
+.grade{font-size:18px;margin:6px 0 4px}.grade b{font-size:26px}.grade.ok b{color:var(--ok)}.grade.no b{color:var(--bad)}
+.hs{margin:0 0 16px}.hs input{width:100%;font-size:16px;padding:13px 16px;border-radius:12px}#hsr h3{margin:16px 0 8px;font-size:15px}.hsl{display:grid;gap:6px}.hsl a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}.hsl details{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.hsl summary{cursor:pointer;line-height:1.4}.hsl details p{margin:8px 0 0;line-height:1.5}
+.rem .row2 button{height:44px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -279,7 +287,7 @@ const SEED=[
 
 const DAY=864e5,LS='physiolike.v1';
 let shared=[],mine=[],srs={},stats={days:{}},db=null,uid=null,sample=null,ses=null,route='today',sub=null;
-const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let loaded=false,files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
+const CONTENT=['cards-physiology.json','cards-histology.json','cards-pharmacology.json'],SUMF=['summaries-physiology.json','summaries-histology.json','summaries-pharmacology.json'];let pg=null,rc=null,simOpt=null,loaded=false,files=[],SUMS={},openSum=null,ATLAS=[],atl=null,apage=false;const ATLF=['atlas-histology.json'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>String(v).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
@@ -330,6 +338,7 @@ async function connect(){
   if((sv.progReset||0)>0)for(const[k,x]of Object.entries(srs))if((x.last||0)<sv.progReset)delete srs[k];
   for(const d of us.docs){const v=d.data();if(d.id==='stats'){if((v.reset||0)<(stats.reset||0))continue;if(v.days)for(const[k,x]of Object.entries(v.days)){const l=stats.days[k];if(!l||(l.n||0)<(x.n||0))stats.days[k]=x}
  if(v.topics){stats.topics=stats.topics||{};for(const[k,x]of Object.entries(v.topics)){const l=stats.topics[k];if(!l||(l.n||0)<(x.n||0))stats.topics[k]=x}}
+ if(v.recall){stats.recall=stats.recall||{};for(const[k,x]of Object.entries(v.recall)){const l=stats.recall[k];if(!l||(l.t||0)<(x.t||0))stats.recall[k]=x}}
  if(v.exams){const have=new Set((stats.exams||[]).map(x=>x.t));stats.exams=[...(stats.exams||[]),...v.exams.filter(x=>!have.has(x.t))].sort((a,b)=>a.t-b.t)}}
    else if(v.id){if((v.last||0)<(stats.progReset||0))continue;const l=srs[v.id];if(!l||(l.last||0)<(v.last||0)){const{id,...r}=v;srs[id]=r}}}
   const seen=new Set(mine.map(c=>c.id));for(const d of ms.docs){const c={...d.data()};if(valid(c)&&!seen.has(c.id))mine.push(c)}
@@ -399,6 +408,7 @@ function viewToday(){
  const t=counts('all'),sampleOnly=!shared.length,still=cardsOf('all').filter(stillW).length,ic=d=>`<i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
  return `<section class="band wrap"><h1>Home</h1><p class="mute">${t.due} due · ${t.nw} new · ${streak()} day streak · 7-day accuracy ${acc('all')}</p>
  ${installBlock()}
+ <div class="hs"><input id="hsq" type="search" placeholder="Search topics, questions, slide structures…" autocomplete="off"><div id="hsr"></div></div>
  <div class="htiles">
  <button class="mode go" data-go="review" data-s="all" style="--tc:var(--all)">${ic('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/>')}<strong>Today's review</strong><span>Due cards plus new ones, all subjects mixed.</span><em>${t.due+Math.min(t.nw,20)} cards →</em></button>
  <button class="mode" data-go="exam" data-s="all" style="--tc:var(--all)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
@@ -407,6 +417,7 @@ function viewToday(){
  </div>
  <div class="hsec"><h2>Subjects</h2><div class="slides">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}${s.subs?'-'+s.subs[0].id:''}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div></div>
  <div class="hsec">${examBlock()}</div>
+ <div class="hsec">${reminderBlock()}</div>
  <div class="cols sec"><div class="box"><h2>Activity</h2><p class="mute small">Short daily sessions beat long cramming. Aim to clear what is due every day.</p><div class="heat">${heat()}</div></div>
  <details class="box fold"><summary>How this app teaches<span>Spaced repetition, active recall, interleaving</span></summary><div class="methods">
  <div><h3>Spaced repetition</h3><p>Each card comes back just before you would forget it: 1 day, 3 days, then longer gaps as you get it right.</p></div>
@@ -425,7 +436,7 @@ function viewSubject(id){
  <button class="mode go" data-go="review" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></i><strong>Daily review</strong><span>${examOf(key)?`Due cards plus today's new ones, paced to cover everything before ${esc(examOf(key).name)}.`:'Spaced repetition of due cards plus up to 15 new ones.'}</span><em>${k.due+Math.min(k.nw,newLim(key))} cards →</em></button>
  <button class="mode" data-go="quiz" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.3-1.2 1-1.2 1.8v.6M12 17.6v.1"/><circle cx="12" cy="12" r="9.5"/></svg></i><strong>Quick quiz</strong><span>10 questions, weakest first, explanation after each.</span><em>${Math.min(10,k.cs.length)} questions →</em></button>
  <button class="mode" data-go="exam" data-s="${key}" ${mcq?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></i><strong>Mock exam</strong><span>${key.includes(':')&&ncm>=10?'30 questions like the real exam: 90% complement multiplu, 10% complement simplu, 75 s each.':'Up to 30 timed questions, 75 s each, results at the end.'}</span><em>${Math.min(30,mcq)} questions →</em></button>
- <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${atlasCard(id,key)}</div>
+ <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${atlasCard(id,key)}${recallCard(id,key)}${simCard(id,key)}</div>
  <div class="sec"><div class="sech"><h2>Topics</h2><span class="mute small">${Object.keys(topics).length} topics · ${k.cs.length} cards</span></div><div class="list">${Object.entries(topics).sort().map(([t,cs])=>{const m=pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length);const sm=(sub&&sub!=='toate'?[sub]:['lp','curs']).map(x=>SUMS[x+'|'+t]).filter(Boolean),op=openSum===t&&sm.length;
  return `<div class="topic"><strong>${esc(t)}</strong><div class="bar"><i style="width:${m}%"></i></div><span class="n">${m}% · ${cs.length} cards</span><span class="tb">${sm.length?`<button class="ghost${op?' on':''}" data-sum="${esc(t)}" aria-expanded="${!!op}">${op?'Hide':'Summary'}</button>`:''}<button class="ghost" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz →</button></span></div>${op?`<div class="sum">${sm.map(fmtSum).join('<hr>')}<div class="btns"><button class="pri" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz this topic</button><button class="ghost" data-sum="${esc(t)}">Close</button></div></div>`:''}`}).join('')||'<p class="mute" style="padding:16px 18px;margin:0">No cards yet.</p>'}</div></div>
  <details class="fold" style="margin-top:40px"><summary>Generate questions from your notes<span>Paste text, Claude writes the questions</span></summary><div class="in">
@@ -458,6 +469,50 @@ function viewMistakes(){
  ${subs.length>1?`<div class="seg" role="tablist"><button class="${mb.s==='all'?'on':''}" data-mbs="all">All subjects</button>${subs.map(x=>`<button class="${mb.s===x?'on':''}" data-mbs="${x}">${SN[x].name}</button>`).join('')}</div>`:''}
  <button class="pri" data-go="mist" data-s="${mb.s}" ${sel.length?'':'disabled'}>Practise these (${Math.min(20,sel.length)}) →</button></div></div></section>
  <section class="band wrap">${Object.entries(G).map(([g,ts])=>`<h2 class="mbg">${esc(g)}</h2>${Object.entries(ts).map(([t,cs])=>`<details class="fold mbt" open><summary>${esc(t)}<span>${cs.length} question${cs.length>1?'s':''}</span></summary><div class="in res">${cs.sort((a,b)=>missN(b)-missN(a)).map(mbItem).join('')}</div></details>`).join('')}`).join('')||`<p class="mute">${all.length?'Nothing still wrong. Well done. Switch to "All missed" to reread them.':'No mistakes yet. Questions you get wrong will collect here.'}</p>`}</section>`}
+const simGrade=(P,PM)=>PM?Math.max(1,10*P/PM):1;
+function recallTopics(key){const[s,sec]=String(key).split(':'),ts=[...new Set(cardsOf(key).map(c=>c.t))],out=[];
+ for(const t of ts)for(const x of (sec?[sec]:['lp','curs'])){const k=x+'|'+t;if(SUMS[k]&&cardsOf(s+':'+x).some(c=>c.t===t))out.push({t,sec:x,k})}return out}
+function recallCard(id,key){const T=recallTopics(key);if(!T.length)return'';
+ return `<a class="mode" href="#${id}-${sub||'toate'}-recall"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20.5h5"/></svg></i><strong>Active recall</strong><span>Write everything you remember about a topic, then check it against the summary.</span><em>${T.length} topics →</em></a>`}
+function simCard(id,key){if(!key.includes(':')||cardsOf(key).filter(isChoice).length<20)return'';
+ return `<a class="mode" href="#${id}-${sub}-sim"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></i><strong>Exam simulation</strong><span>Full-length exam with your own question count and time, plus a grade estimate.</span><em>Set up →</em></a>`}
+const rcKey=(key,k)=>String(key).split(':')[0]+':'+k;
+function viewRecall(id,key){const T=recallTopics(key),R=stats.recall||{};
+ return `<section class="band wrap"><a class="ghost back" href="#${id}-${sub||'toate'}">← ${esc(keyName(key))}</a><h1>Active recall</h1><p class="mute">Pick a topic. Close your notes and write down, from memory, everything you know about it. Then compare with the summary and tick what you got. This is the most effective way to learn, because it trains retrieval, not recognition.</p>
+ <div class="list" style="margin-top:20px">${T.map(x=>{const r=R[rcKey(key,x.k)];return `<div class="topic"><strong>${esc(x.t)}${sub==='toate'||!sub?` <span class="mute small">· ${x.sec==='lp'?'LP':'Curs'}</span>`:''}</strong><div class="bar"><i style="width:${r?r.p:0}%"></i></div><span class="n">${r?r.p+'% last time · '+fmtD(new Date(r.t).toISOString().slice(0,10)):'not tried yet'}</span><span class="tb"><button class="ghost" data-rc="${esc(x.k)}">Start →</button></span></div>`}).join('')}</div></section>`}
+function parseSum(t){const G=[];let g={h:'',items:[]};for(const raw of String(t).split('\n')){const l=raw.trim();if(!l)continue;if(l.startsWith('## ')){if(g.items.length||g.h)G.push(g);g={h:l.slice(3),items:[]}}else g.items.push(l.replace(/^- /,''))}if(g.items.length)G.push(g);return G}
+function startRecall(k){const key=curKey();rc={key,k,t:k.split('|').slice(1).join('|'),G:parseSum(SUMS[k]),phase:'w',text:'',hints:false,tick:new Set()};drawRecall();scrollTo(0,0)}
+function drawRecall(){nav();const md=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');let n=0;
+ const all=rc.G.reduce((a,g)=>a+g.items.length,0);
+ $('#view').innerHTML=`<section class="band wrap rc"><button class="ghost back" data-rcq>← Back to topics</button><h1>${esc(rc.t)}</h1>
+ ${rc.phase==='w'?`<p class="mute">Write everything you remember: definitions, structures, mechanisms, numbers. Keywords are fine. No peeking.</p>
+ ${rc.hints?`<p class="small"><b>Hints:</b> ${rc.G.map(g=>esc(g.h.replace(/\*\*/g,''))).filter(Boolean).join(' · ')}</p>`:`<button class="ghost small" data-rch>Stuck? Show section headings</button>`}
+ <textarea id="rct" class="rct" placeholder="Start writing…">${esc(rc.text)}</textarea><div class="btns"><button class="pri" data-rcc>Check against the summary</button></div>`
+ :`<p class="mute">Tick every point you wrote or clearly knew. Be strict: if you only half-remembered it, leave it unticked.</p>
+ <div class="rcgrid"><div class="box"><h3>What you wrote</h3><div class="rcmine">${rc.text?esc(rc.text).replace(/\n/g,'<br>'):'<span class="mute">Nothing written.</span>'}</div></div>
+ <div class="box"><h3>Summary · <span id="rcs">${rc.tick.size} of ${all}</span></h3>${rc.G.map(g=>`${g.h?`<h4>${md(g.h)}</h4>`:''}${g.items.map(it=>{const i=n++;return `<label class="rci"><input type="checkbox" data-rci="${i}" ${rc.tick.has(i)?'checked':''}><span>${md(it)}</span></label>`}).join('')}`).join('')}</div></div>
+ <div class="btns"><button class="pri" data-rcsave>Save score</button><button class="ghost" data-go="quiz" data-s="${esc(rc.key)}" data-t="${esc(rc.t)}">Quiz this topic</button></div>`}</section>`;
+ const ta=$('#rct');if(ta){ta.addEventListener('input',()=>{rc.text=ta.value});ta.focus()}}
+function viewSim(id,key){const cs=cardsOf(key).filter(isChoice),mx=cs.length,e=examOf(key),last=(()=>{try{return JSON.parse(localStorage.getItem('pl_sim')||'{}')}catch(x){return{}}})();
+ const ns=[20,30,40,50,60,75,100].filter(n=>n<=mx);if(!ns.includes(mx)&&mx<100)ns.push(mx);const dn=ns.includes(last.n)?last.n:ns.includes(50)?50:ns[ns.length-1];
+ return `<section class="band wrap"><a class="ghost back" href="#${id}-${sub}">← ${esc(keyName(key))}</a><h1>Exam simulation</h1><p class="mute">${e?esc(e.name)+' on '+fmtD(e.date)+'. ':''}Set it up like the real exam. Questions are mixed like the real one (about 90% complement multiplu), you see no feedback until the end, and you get a grade estimate.</p>
+ <form class="panel" id="simf" style="max-width:520px;margin-top:20px"><div class="row2"><label>Questions<select id="sn">${ns.map(n=>`<option ${n===dn?'selected':''}>${n}</option>`).join('')}</select></label><label>Total time (minutes)<input id="sm" type="number" min="5" max="300" value="${last.m||Math.round(dn*1.25)}"></label></div>
+ <label>Pass grade<input id="sp" type="number" min="1" max="10" step="0.5" value="${last.p||5}"></label>
+ <p class="mute small" style="margin:0">Grade estimate = points scored ÷ maximum points × 10 (minimum 1). Complement multiplu is scored per option like the real exam. ${mx} questions available.</p>
+ <button class="pri">Start simulation</button></form></section>`}
+function hsearch(q){const L=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();q=L(q.trim());if(q.length<2)return'';const W=q.split(/\s+/),M=(...xs)=>{const t=xs.map(L).join(' ');return W.every(w=>t.includes(w))};
+ const tops=new Map();for(const c of allCards())if(M(c.t)){const k=c.s+'|'+(c.sec||'')+'|'+c.t;if(!tops.has(k))tops.set(k,c)}
+ const at=[];for(const a of ATLAS)for(const sp of a.spots)if(M(sp.n,a.title))at.push([a,sp]);
+ const cs=allCards().filter(c=>M(c.q,c.e,Array.isArray(c.o)?c.o.join(' '):'',c.k==='flash'?c.a:''));
+ const tag=c=>`<span class="mute small">${SN[c.s].name}${c.sec?' · '+(c.sec==='lp'?'LP':'Curs'):''}</span>`;
+ const ans=c=>isChoice(c)?(isCM(c)?c.a:[c.a]).map(i=>'✓ '+esc(c.o[i])).join('<br>'):esc(c.a);
+ return `${tops.size?`<h3>Topics</h3><div class="hsl">${[...tops.values()].slice(0,8).map(c=>`<a href="#${c.s}${SN[c.s].subs&&c.sec?'-'+c.sec:''}" data-hsum="${esc(c.t)}">${esc(c.t)} ${tag(c)}</a>`).join('')}</div>`:''}
+ ${at.length?`<h3>Slide atlas</h3><div class="hsl">${at.slice(0,8).map(([a,sp])=>`<a href="#${a.s}-${a.sec||'toate'}-atlas">${esc(sp.n)} <span class="mute small">${esc(a.title)}</span></a>`).join('')}</div>`:''}
+ ${cs.length?`<h3>Questions <span class="mute small">${cs.length}</span></h3><div class="hsl">${cs.slice(0,25).map(c=>`<details><summary>${esc(c.q)} ${tag(c)}</summary><p>${ans(c)}</p>${c.e?`<p class="mute small">${esc(c.e)}</p>`:''}</details>`).join('')}</div>`:''}
+ ${!tops.size&&!at.length&&!cs.length?'<p class="mute">Nothing found.</p>':''}`}
+function icsFile(hh,mm){const e=EXAM_DATES.map(x=>x.date).sort().pop().replace(/-/g,''),d=new Date(),st=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${hh}${mm}00`,url=location.href.split('#')[0];
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PhysioLike//EN','BEGIN:VEVENT','UID:physiolike-daily-'+Date.now()+'@physiolike','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+st,'DURATION:PT20M','RRULE:FREQ=DAILY;UNTIL='+e+'T235900','SUMMARY:PhysioLike: daily review','DESCRIPTION:Clear today\'s due cards. '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Time for your PhysioLike review','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function reminderBlock(){return `<details class="box fold rem"><summary>Daily reminder<span>Adds a daily study alarm to your phone's calendar until the exams</span></summary><div class="in"><div class="row2" style="align-items:end"><label>Time<input type="time" id="rtime" value="${LS_get('rtime')||'18:00'}"></label><button class="pri" data-rem="1">Add to my calendar</button></div><p class="mute small" style="margin:8px 0 0">This downloads a calendar file. Open it and tap <b>Add</b> (iPhone) or <b>Save</b> (Android). Your calendar app then reminds you every day at that time.</p></div></details>`}
 function viewStats(){
  const ds=Object.values(stats.days),tot=ds.reduce((a,d)=>a+(d.n||0),0),all=cardsOf('all'),mast=all.filter(c=>mastery(c)>=.75).length;
  const cols=[];let mx=1;for(let i=29;i>=0;i--){const d=today(new Date(Date.now()-i*DAY)),x=stats.days[d]||{n:0,ok:0};mx=Math.max(mx,x.n);cols.push([d,x])}
@@ -514,12 +569,12 @@ function drawAtlas(){nav();const a=atl.list[atl.i],m=atl.mode,N=a.spots.length,d
  <div class="apanel"><div><span class="chip">${esc(a.t)}</span> <span class="tag">${esc(a.src||'')}</span></div>${panel}</div></div></div>`}
 function atlasAnswer(ok,x,y,pick){const a=atl.list[atl.i];atl.ans={ok,x,y,pick};if(ok)atl.ok++;if(atl.all){atl.tot.n++;if(ok)atl.tot.ok++}logAns(a,ok);drawAtlas()}
 function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
-function render(){if(!loaded){nav();return}if(atl){drawAtlas();return}
+function render(){if(!loaded){nav();return}if(atl){drawAtlas();return}if(rc){drawRecall();return}
  if(ses){nav();return}
- nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():apage?viewAtlasHome(route,curKey()):viewSubject(route);
- if(SN[route]&&!apage)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
+ nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
+ if(SN[route]&&!pg)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
 function curKey(){const S=SN[route];return S&&S.subs&&sub&&sub!=='toate'?route+':'+sub:route}
-function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'?r:'today';openSum=null;atl=null;apage=x==='atlas'&&!!SN[route];const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
+function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'?r:'today';openSum=null;atl=null;pg=SN[route]&&['atlas','recall','sim'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
 function confirmLeave(){return true}
 
 // ---- sessions ----
@@ -528,12 +583,12 @@ function start(mode,s,topic){
  const byScore=a=>a.map(c=>[c,mastery(c)+Math.random()*.35]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
  if(mode==='review')list=[...shuffle(cs.filter(isDue)),...shuffle(cs.filter(isNew)).slice(0,topic?15:newLim(s))];
  else if(mode==='quiz')list=byScore(cs).slice(0,10);
- else if(mode==='exam'){const cm=cs.filter(isCM),sm=cs.filter(c=>c.k==='mcq');if(String(s).includes(':')&&cm.length>=10){const ns=Math.min(sm.length,3);list=shuffle([...shuffle(cm).slice(0,30-ns),...shuffle(sm).slice(0,ns)])}else list=shuffle(cs.filter(isChoice)).slice(0,30)}
+ else if(mode==='exam'){const cm=cs.filter(isCM),sm=cs.filter(c=>c.k==='mcq');const N=simOpt?simOpt.n:30;if(String(s).includes(':')&&cm.length>=10){const ns=Math.min(sm.length,Math.round(N/10));list=shuffle([...shuffle(cm).slice(0,N-ns),...shuffle(sm).slice(0,ns)])}else list=shuffle(cs.filter(isChoice)).slice(0,N)}
  else if(mode==='weak')list=shuffle(cs.filter(weak)).slice(0,20);
  else if(mode==='mist')list=shuffle(cs.filter(mbF)).slice(0,20);
  if(s==='all'&&mode!=='exam')list=shuffle(list);
  if(!list.length){toast(mode==='review'?'Nothing due. Try a quick quiz or come back tomorrow.':'No cards for this yet.');return}
- ses={mode,s,c:s==='all'?'all':String(s).split(':')[0],list,i:0,res:[],phase:'q',pick:null,anim:true,t0:Date.now(),lim:mode==='exam'?list.length*75e3:0};
+ ses={mode,s,c:s==='all'?'all':String(s).split(':')[0],list,i:0,res:[],phase:'q',pick:null,anim:true,t0:Date.now(),lim:mode==='exam'?(simOpt?simOpt.m*6e4:list.length*75e3):0,sim:mode==='exam'&&simOpt?{...simOpt}:null};simOpt=null;
  if(ses.lim){ses.tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=ses.lim-(Date.now()-ses.t0);if(left<=0){finishExam();return}el.textContent=Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0')},500)}
  draw();scrollTo(0,0)}
 const MODES={review:'Daily review',quiz:'Quick quiz',exam:'Mock exam',weak:'Weak spots',mist:'Mistakes'};
@@ -550,7 +605,7 @@ function draw(){
   if(!A)body=`<p class="mute" style="margin:0">Say or write the answer from memory first, then check.</p><div class="btns"><button class="pri" data-show>Show answer (Space)</button></div>`;
   else{const pv=[1,2,3,4].map(g=>fmtIvl(next(st,g)));
    body=`<div class="ans">${esc(c.a)}</div>${c.e?`<p class="mute">${esc(c.e)}</p>`:''}${aiBox(c)}<div><p class="ask">How well did you recall it?</p><div class="grade">${['Again','Hard','Good','Easy'].map((g,i)=>`<button data-grade="${i+1}" class="${i===2?'pri':''}">${g}<small>${pv[i]} · ${i+1}</small></button>`).join('')}</div></div>`}}
- $('#view').innerHTML=`<div id="ses"><div class="sbar"><button class="ghost" data-quit>← Stop</button><strong>${MODES[ses.mode]}${' · '+esc(keyName(ses.s))}</strong><div class="bar"><i style="width:${pct(ses.i,ses.list.length)}%"></i></div><span class="count">${ses.i+1} / ${ses.list.length}</span>${ex?'<span class="timer" id="tm"></span>':''}</div>
+ $('#view').innerHTML=`<div id="ses"><div class="sbar"><button class="ghost" data-quit>← Stop</button><strong>${(ses.sim?'Exam simulation':MODES[ses.mode])}${' · '+esc(keyName(ses.s))}</strong><div class="bar"><i style="width:${pct(ses.i,ses.list.length)}%"></i></div><span class="count">${ses.i+1} / ${ses.list.length}</span>${ex?'<span class="timer" id="tm"></span>':''}</div>
  <article class="card${ses.anim?' enter':''}"><div><span class="chip">${esc(SN[c.s].name)} · ${esc(c.t)}</span>${c.src==='sample'?' <span class="tag">sample</span>':''}</div><div class="q">${esc(c.q)}</div>${body}</article></div>`;ses.anim=false}
 function aiBox(c){return sample?`<div><button class="ghost" data-ai>✦ Explain this more deeply</button><div class="ai hide" id="ai"></div></div>`:''}
 async function explain(){
@@ -569,8 +624,8 @@ function summary(){
  clearInterval(ses.tick);const r=ses.res,ok=r.filter(x=>x.ok).length,by={};
  for(const x of r){const k=x.c.t;(by[k]||(by[k]={n:0,ok:0})).n++;if(x.ok)by[k].ok++}
  const miss=r.filter(x=>!x.ok),mins=Math.round((Date.now()-ses.t0)/6e4),hasCM=r.some(x=>isCM(x.c)),P=r.reduce((n,x)=>n+(x.pts??(x.ok?1:0)),0),PM=r.reduce((n,x)=>n+(x.pts!==undefined?maxOf(x.c):1),0);
- if(ses.mode==='exam'&&!ses.logged&&r.length){(stats.exams||(stats.exams=[])).push({t:Date.now(),k:String(ses.s),p:pct(hasCM?P:ok,hasCM?PM:r.length),n:r.length});ses.logged=1;saveStats()}
- $('#view').innerHTML=`<div id="ses"><article class="card enter"><div class="score"><h1>${r.length?pct(hasCM?P:ok,hasCM?PM:r.length)+'%':'Done'}</h1><p class="mute" style="margin:0">${hasCM?`${P} of ${PM} points · ${ok} of ${r.length} fully correct`:`${ok} of ${r.length} correct`} · ${mins} min · ${MODES[ses.mode]}</p></div>
+ if(ses.mode==='exam'&&!ses.logged&&r.length){(stats.exams||(stats.exams=[])).push({t:Date.now(),k:String(ses.s),p:pct(hasCM?P:ok,hasCM?PM:r.length),n:r.length,...(ses.sim?{sim:1,g:simGrade(P,PM)}:{})});ses.logged=1;saveStats()}
+ $('#view').innerHTML=`<div id="ses"><article class="card enter"><div class="score"><h1>${r.length?pct(hasCM?P:ok,hasCM?PM:r.length)+'%':'Done'}</h1>${ses.sim&&r.length?(g=>`<p class="grade ${g>=ses.sim.pass?'ok':'no'}">Estimated grade <b>${g.toFixed(2)}</b> · ${g>=ses.sim.pass?'pass':'below the pass mark of '+ses.sim.pass}</p>`)(simGrade(P,PM)):''}<p class="mute" style="margin:0">${hasCM?`${P} of ${PM} points · ${ok} of ${r.length} fully correct`:`${ok} of ${r.length} correct`} · ${mins} min · ${(ses.sim?'Exam simulation':MODES[ses.mode])}</p></div>
  <div class="list">${Object.entries(by).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>`<div class="topic" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;padding-right:18px"><strong>${esc(t)}</strong><div class="bar"><i style="width:${pct(v.ok,v.n)}%"></i></div><span class="n">${v.ok}/${v.n}</span></div>`).join('')}</div>
  ${ses.mode==='exam'&&r.length?`<div class="rvf"><h2>Your answers</h2><div class="seg" role="tablist"><button class="${ses.rvAll===false?'':'on'}" data-rvall="1">All ${r.length}</button><button class="${ses.rvAll===false?'on':''}" data-rvall="0">Wrong ${miss.length}</button></div></div><div class="res">${r.map((x,i)=>ses.rvAll===false&&x.ok?'':revItem(x,i)).join('')}</div>`:miss.length?`<h2>Review what you missed</h2><div class="res">${miss.map(x=>`<div class="miss"><strong>${esc(x.c.q)}</strong><p style="margin:6px 0 0">${isCM(x.c)?`<span class="cml">${x.c.o.map((o,i)=>{const a=x.c.a.includes(i),y=(x.pick||[]).includes(i);return `<span class="${a&&y?'ok':a?'mi':y?'no':''}">${L(i)}. ${esc(o)}${a&&!y?' (missed)':!a&&y?' (wrong)':''}</span>`}).join('')}</span>${x.pick==null?'Not answered · 0 / 5':`${x.pts} / 5 points`}`:x.c.k==='mcq'?`${x.pick!==null?`You: ${esc(x.c.o[x.pick])}<br>`:''}Answer: <strong>${esc(x.c.o[x.c.a])}</strong>`:esc(x.c.a)}</p>${x.c.e&&isChoice(x.c)?`<p class="mute small" style="margin:6px 0 0">${esc(x.c.e)}</p>`:''}</div>`).join('')}</div>`:''}
  <div class="btns">${miss.length?'<button class="pri" data-retry>Retry the missed ones</button>':''}<button data-quit>Back to ${ses.s==='all'?'Today':esc(keyName(ses.s))}</button></div></article></div>`;scrollTo(0,0)}
@@ -600,7 +655,14 @@ function addMine(cs){for(const c of cs){mine.push(c);saveMine(c)}render();toast(
 function togglePick(i){const c=ses.list[ses.i];if(isCM(c)){const p=ses.pick||[];ses.pick=p.includes(i)?p.filter(x=>x!==i):[...p,i].sort()}else ses.pick=i;draw()}
 document.addEventListener('click',e=>{
  if(atl&&atl.mode==='find'&&!atl.ans&&atl.k<atl.order.length&&!e.target.closest('button')){const box=e.target.closest('#abox');if(box){const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,a=atl.list[atl.i],ar=r.height/r.width,dist=s=>Math.hypot(s.x-x,(s.y-y)*ar),t=atl.order[atl.k];let nb=0;a.spots.forEach((s,j)=>{if(dist(s)<dist(a.spots[nb]))nb=j});atlasAnswer((nb===t&&dist(a.spots[t])<20)||dist(a.spots[t])<6,x,y);return}}
+ {const a=e.target.closest('a[data-hsum]');if(a){const t=a.dataset.hsum;setTimeout(()=>{openSum=t;render();const el=document.querySelector('.sum');if(el)el.scrollIntoView({block:'center'})},120)}}
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.rc!==undefined){startRecall(d.rc);return}
+ if(d.rcq!==undefined){rc=null;render();return}
+ if(d.rch!==undefined){rc.hints=true;drawRecall();return}
+ if(d.rcc!==undefined){rc.phase='c';drawRecall();scrollTo(0,0);return}
+ if(d.rcsave!==undefined){const all=rc.G.reduce((a,g)=>a+g.items.length,0),p=pct(rc.tick.size,all);(stats.recall||(stats.recall={}))[rcKey(rc.key,rc.k)]={p,t:Date.now()};saveStats();toast(`Saved: ${p}% recalled. Try again in a few days.`);rc=null;render();return}
+ if(d.rem!==undefined){const v=($('#rtime')||{}).value||'18:00',[hh,mm]=v.split(':');try{localStorage.setItem('pl_rtime',v)}catch(x){}const b=new Blob([icsFile(hh,mm)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='physiolike-reminder.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendar file downloaded. Open it to add the reminder.');return}
  if(d.go)start(d.go,d.s,d.t);
  else if(d.pick!==undefined&&ses){togglePick(+d.pick)}
  else if(d.conf)answer(+d.conf);
@@ -633,13 +695,15 @@ document.addEventListener('click',e=>{
  else if(d.del){const i=mine.findIndex(c=>c.id===d.del);if(i>=0){const[c]=mine.splice(i,1);saveMine(c,true);render();toast('Card deleted')}}
 });
 document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='simf'){const n=+$('#sn').value,m=Math.max(5,+$('#sm').value||n),pass=+$('#sp').value||5;try{localStorage.setItem('pl_sim',JSON.stringify({n,m,p:pass}))}catch(x){}simOpt={n,m,pass};start('exam',curKey());return}
  if(e.target.id==='gen'&&sample)generate(route,sub);
  if(e.target.id==='add'){const k=$('#ak').value,c={id:'m'+Date.now().toString(36),s:route,...(sub&&sub!=='toate'?{sec:sub}:{}),t:$('#at').value.trim(),k,q:$('#aq').value.trim(),e:$('#ae').value.trim(),src:'mine'};
   if(k==='mcq'){const o=$('#ao').value.split('\n').map(x=>x.trim()).filter(Boolean);c.o=shuffle(o);c.a=c.o.indexOf(o[0])}
   else if(k==='cm'){const o=$('#ao').value.split('\n').map(x=>x.trim()).filter(Boolean);c.o=o.map(x=>x.replace(/^\*\s*/,''));c.a=o.map((x,i)=>x.startsWith('*')?i:-1).filter(i=>i>=0)}else c.a=$('#aa').value.trim();
   if(!valid(c)||!c.t){toast(k==='cm'?'Add a topic, a question and exactly 5 options, with 1 to 4 marked *':k==='mcq'?'Add a topic, a question and at least 2 options':'Add a topic, a question and an answer');return}addMine([c])}});
 document.addEventListener('change',e=>{if(e.target.id==='ak'){const f=e.target.value==='flash';$('#aol').textContent=e.target.value==='cm'?'5 options, one per line; start each correct one with *':'Options, one per line, correct one first';$('#aopts').classList.toggle('hide',f);$('#aans').classList.toggle('hide',!f)}});
-document.addEventListener('input',e=>{if(e.target.id==='lq')lib(curKey())});
+let hsT;document.addEventListener('input',e=>{if(e.target.id==='lq')lib(curKey());if(e.target.id==='hsq'){clearTimeout(hsT);const v=e.target.value;hsT=setTimeout(()=>{$('#hsr').innerHTML=hsearch(v)},150)}});
+document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.rci;if(i!==undefined&&rc){e.target.checked?rc.tick.add(+i):rc.tick.delete(+i);const all=rc.G.reduce((a,g)=>a+g.items.length,0),el=$('#rcs');if(el)el.textContent=rc.tick.size+' of '+all}});
 document.addEventListener('keydown',e=>{
  if(atl&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&$('[data-anext]')){e.preventDefault();atlasNext()}else if(atl.mode==='name'&&!atl.ans&&atl.opts&&+e.key>=1&&+e.key<=atl.opts.length)$(`[data-aopt="${+e.key-1}"]`)?.click();return}
  if(!ses||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const c=ses.list[ses.i];if(!c)return;const n=+e.key;
