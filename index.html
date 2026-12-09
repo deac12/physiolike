@@ -301,7 +301,7 @@ const picked=()=>{const c=ses.list[ses.i];return isCM(c)?(ses.pick||[]).length>0
 const L=i=>'ABCDEFGH'[i];
 function valid(c){return c&&SN[c.s]&&typeof c.q==='string'&&c.q&&(c.k==='flash'?typeof c.a==='string':c.k==='cm'?(Array.isArray(c.o)&&c.o.length===5&&Array.isArray(c.a)&&c.a.length>=1&&c.a.length<=4&&c.a.every(i=>Number.isInteger(i)&&i>=0&&i<5)):(Array.isArray(c.o)&&c.o.length>=2&&Number.isInteger(c.a)&&c.a>=0&&c.a<c.o.length))}
 function allCards(){
- const real=[...files,...shared,...mine];const out=[...real];
+ const mids=new Set(mine.map(c=>c.id)),real=[...files.filter(c=>!mids.has(c.id)),...shared,...mine];const out=[...real];
  for(const s of SUBJ){if(real.filter(c=>c.s===s.id).length<10)out.push(...SEED.filter(c=>c.s===s.id))}
  return out}
 const cardsOf=k=>{const[s,sec]=String(k).split(':');return allCards().filter(c=>(s==='all'||c.s===s)&&(!sec||c.sec===sec))};
@@ -418,7 +418,7 @@ function viewToday(){
  </div>
  <div class="hsec"><h2>Subjects</h2><div class="slides">${SUBJ.map((s,i)=>{const k=counts(s.id);return `<a class="slide" href="#${s.id}${s.subs?'-'+s.subs[0].id:''}" style="--c:var(--${s.id})">${specimen(97+i*1013,s.id)}<div class="lab"><strong>${s.name}</strong><span>${k.cs.length} cards · ${k.due} due</span><div class="bar"><i style="width:${k.m}%"></i></div><span>${k.m}% mastered</span></div></a>`}).join('')}</div></div>
  <div class="hsec">${examBlock()}</div>
- <div class="hsec">${reminderBlock()}</div>
+ <div class="hsec">${reminderBlock()}${mine.length&&dlc?`<details class="box fold rem" style="margin-top:12px"><summary>Put your generated questions on the GitHub site<span>${mine.length} questions you made with the generator</span></summary><div class="in"><p class="mute small" style="margin:0 0 10px">Questions you generate are saved in your Claude account only, so the GitHub site and your friends don't see them. Save this file and send it to Claude in the chat, and they will be added for everyone.</p><button class="pri" data-exp="1">Save my questions (${mine.length})</button></div></details>`:''}</div>
  <div class="cols sec"><div class="box"><h2>Activity</h2><p class="mute small">Short daily sessions beat long cramming. Aim to clear what is due every day.</p><div class="heat">${heat()}</div></div>
  <details class="box fold"><summary>How this app teaches<span>Spaced repetition, active recall, interleaving</span></summary><div class="methods">
  <div><h3>Spaced repetition</h3><p>Each card comes back just before you would forget it: 1 day, 3 days, then longer gaps as you get it right.</p></div>
@@ -663,6 +663,7 @@ document.addEventListener('click',e=>{
  if(d.rch!==undefined){rc.hints=true;drawRecall();return}
  if(d.rcc!==undefined){rc.phase='c';drawRecall();scrollTo(0,0);return}
  if(d.rcsave!==undefined){const all=rc.G.reduce((a,g)=>a+g.items.length,0),p=pct(rc.tick.size,all);(stats.recall||(stats.recall={}))[rcKey(rc.key,rc.k)]={p,t:Date.now()};saveStats();toast(`Saved: ${p}% recalled. Try again in a few days.`);rc=null;render();return}
+ if(d.exp!==undefined){const data=JSON.stringify(mine.map(({src,...c})=>({...c,src:'generator'})),null,0);if(dlc)dlc.save({filename:'physiolike-my-questions.json',data}).then(()=>toast('Saved. Now send the file to Claude in the chat.')).catch(()=>toast('The file was not saved.'));return}
  if(d.rem!==undefined){const v=($('#rtime')||{}).value||'18:00',[hh,mm]=v.split(':');try{localStorage.setItem('pl_rtime',v)}catch(x){}const txt=icsFile(hh,mm);if(dlc){dlc.save({filename:'physiolike-reminder.ics',data:txt}).then(()=>toast('Calendar file saved. Open it to add the reminder.')).catch(()=>toast('The file was not saved.'));return}const b=new Blob([txt],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='physiolike-reminder.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendar file downloaded. Open it to add the reminder.');return}
  if(d.go)start(d.go,d.s,d.t);
  else if(d.pick!==undefined&&ses){togglePick(+d.pick)}
