@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PhysioLike">
-<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams and drill weak spots. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
+<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams, drill weak spots, follow a day-by-day study plan to the exams, print one-page topic cheat sheets and listen to questions read aloud. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -219,6 +219,7 @@ details.fold .panel{border:0;padding:0}
 .aslide img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--panel)}
 .aslide span{padding:8px 10px 10px;display:grid;gap:2px}.aslide strong{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.aslide em{font-style:normal;font-size:12px;color:var(--mute)}
 @media(max-width:800px){.alay{grid-template-columns:minmax(0,1fr)}.abar strong{flex-basis:100%;order:5}.pin{width:24px;height:24px;font-size:11px}}
+.mark.q{background:#d98a00}.mark.okm{background:var(--ok)}
 .hide{display:none!important}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:9;box-shadow:var(--shadow)}
 @media(max-width:600px){.mode{min-height:0}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}nav b span{display:none}nav b{margin-right:6px}.sbar strong{order:5;flex-basis:100%}}
@@ -272,6 +273,30 @@ button.big{min-height:52px;padding:12px 22px;font-size:16px;border-radius:12px}
 details.fold>summary span{display:none}details.fold>summary{padding:16px 18px}
 .shero h1 svg{width:44px;height:44px}.htiles{gap:8px}.modes .mode:not(.go) span{display:none}}
 details.fold.box{padding:0}.exams{align-items:start}
+/* plan, sheets, listen */
+.htiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ptoday{margin:24px 0 20px;display:grid;gap:12px}.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:flex;align-items:center;gap:6px;min-height:0;padding:5px 9px;border-radius:8px;font-size:12.5px;font-weight:550;line-height:1.3;text-align:left;border:1px solid color-mix(in srgb,var(--c,var(--all)) 25%,var(--line));background:color-mix(in srgb,var(--c,var(--all)) 8%,var(--bg));color:var(--ink);width:100%}
+.pchip i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}.pchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.pchip b{color:var(--ok);font-size:12px}.pchip small{font-size:10.5px;color:var(--mute);font-weight:600;flex:none}
+.mlab{display:none}@media(max-width:700px){.mlab{display:inline}.figs div:nth-child(3){border-left:1px solid var(--line)!important;border-top:0!important}}
+.pchip.done{opacity:.6}.pchip.ev{--c:var(--all);background:var(--panel)}.pchip.exam{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;justify-content:center}
+.ptoday .pchip{width:auto;font-size:14px;padding:8px 12px}
+.cal{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.calh,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.calh span{padding:10px 12px;font-size:12px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
+.cday{min-height:104px;padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}.cday:nth-child(7n){border-right:0}
+.cdn{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute)}.cdn i{font-style:normal;color:var(--ok)}
+.cday.past{background:color-mix(in srgb,var(--panel) 60%,transparent)}.cday.past .pchip{opacity:.55}.cday.pre .cdn span{opacity:.5}
+.cday.td{box-shadow:inset 0 0 0 2px var(--ink)}.cday.td .cdn{color:var(--ink)}
+@media(max-width:700px){.calh{display:none}.calg{grid-template-columns:minmax(0,1fr)}.cday{min-height:0;border-right:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px}.cday.empty:not(.td){display:none}.cdn{width:100%}.cday .pchip{width:auto;max-width:100%}}
+.sheets{display:grid;gap:20px;margin-top:24px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,40px);max-width:820px;width:100%;margin:0 auto;box-shadow:var(--shadow)}
+.sheet header{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-bottom:2px solid var(--c);padding-bottom:8px;margin-bottom:14px}
+.sheet h2{font-size:24px;margin-bottom:6px}.sbody{font-size:14px;line-height:1.5;columns:2 280px;column-gap:28px}.sbody h4{margin:12px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--c);break-after:avoid}.sbody ul{margin:0;padding-left:16px}.sbody li{margin:2px 0;break-inside:avoid}.sbody p{margin:8px 0 0}.sbody li::marker{color:var(--c)}
+@media print{nav,.noprint,#toast,#lbar{display:none!important}body{background:#fff;color:#000}.band{padding:0!important}.sheets{margin:0;gap:0}.sheet{box-shadow:none;border:0;border-radius:0;padding:0;max-width:none;break-after:page}.sheet:last-child{break-after:auto}.sbody{font-size:10.5pt}}
+.lcard{max-width:760px;margin:20px 0 0}.lcard .sbar .grow{flex:1}.lph{color:var(--mute);margin:0;font-weight:500}
+.lctl{display:flex;justify-content:center;align-items:center;gap:12px}.lctl .big{min-width:140px}.lctl .ghost{font-size:15px;letter-spacing:-2px}
+div.opt{border:1px solid var(--line);cursor:default}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -387,6 +412,66 @@ async function connect(){
  }catch(e){console.warn('db unavailable',e)}
 }
 
+// ---- study plan ----
+function planStart(){let v=LS_get('planStart');if(!v||!/^\d{4}-\d\d-\d\d$/.test(v)){v=today();try{localStorage.setItem('pl_planStart',v)}catch(e){}}return v}
+const dAt=(ds,k)=>{const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+k);return today(d)};
+const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/DAY);
+function planData(){const st=planStart(),items={},add=(d,x)=>(items[d]||(items[d]=[])).push(x);
+ for(const x of EXAM_DATES){if(dDiff(today(),x.date)<0)continue;const learnEnd=dAt(x.date,-7),tps=[];
+  const G=SUBJ.filter(S=>S.subs).map(S=>{const key=S.id+':'+x.sec;return [...new Set(cardsOf(key).filter(c=>c.src!=='sample').map(c=>c.t))].sort((a,b)=>a.localeCompare(b,'ro',{numeric:true})).map(t=>({s:S.id,sec:x.sec,t,key}))}).filter(g=>g.length);const mx=Math.max(0,...G.map(g=>g.length));for(let j=0;j<mx;j++)for(const g of G){const k=Math.floor(j*g.length/mx);if(Math.floor((j-1)*g.length/mx)!==k||j===0)tps.push(g[k])}
+  const D=Math.max(1,dDiff(st,learnEnd));tps.forEach((tp,i)=>add(dAt(st,Math.floor(i*D/tps.length)),{...tp,kind:'learn'}));
+  for(let k=6;k>=1;k--)add(dAt(x.date,-k),{kind:k===1?'mock':'rev',exam:x.name,sec:x.sec});
+  add(x.date,{kind:'exam',exam:x.name,what:x.what})}
+ return{st,items}}
+const topicM=(key,t)=>{const cs=cardsOf(key).filter(c=>c.t===t);return pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length)};
+function planChip(x){
+ if(x.kind==='learn'){const m=topicM(x.key,x.t),done=m>=70;return `<button class="pchip${done?' done':''}" style="--c:var(--${x.s})" data-go="quiz" data-s="${x.key}" data-t="${esc(x.t)}" title="${esc(SN[x.s].name+' · '+x.t+' · '+m+'% mastered')}"><i></i><span>${esc(x.t)}</span><small>${x.sec==='lp'?'LP':'Curs'}</small>${done?'<b>✓</b>':''}</button>`}
+ if(x.kind==='exam')return `<span class="pchip exam"><span>${esc(x.exam)} exam</span></span>`;
+ return x.kind==='mock'?`<button class="pchip ev" data-go="exam" data-s="all"><span>Mock exam before ${esc(x.exam)}</span></button>`:`<button class="pchip ev" data-go="review" data-s="all"><span>Review for ${esc(x.exam)}</span></button>`}
+function viewPlan(){const{st,items}=planData(),td=today(),last=EXAM_DATES.map(x=>x.date).sort().pop();
+ if(dDiff(td,last)<0)return `<section class="band wrap"><h1>Study plan</h1><p class="mute">The exams are over. Good luck with the results!</p></section>`;
+ const first=(()=>{const d=new Date(st+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return today(d)})(),days=[];for(let k=0;dDiff(dAt(first,k),last)>=0;k++)days.push(dAt(first,k));
+ const tdI=items[td]||[],nLearn=Object.values(items).flat().filter(x=>x.kind==='learn'),nDone=nLearn.filter(x=>topicM(x.key,x.t)>=70).length;
+ const studied=d=>{const x=stats.days[d];return x&&x.n>0},MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ return `<section class="band wrap"><div class="ahead"><div><h1>Study plan</h1><p class="mute" style="max-width:44em;margin:8px 0 0">Every topic gets a day, so you finish learning a week before each exam. The last week is for review and mock exams. Tap a topic to quiz it. It gets a ✓ at 70% mastery.</p></div>
+ <div class="figs" style="min-width:min(100%,360px);grid-template-columns:repeat(3,minmax(0,1fr))"><div><strong>${nDone}/${nLearn.length}</strong>topics mastered</div><div><strong>${dDiff(td,EXAM_DATES[0].date)}</strong>days to ${esc(EXAM_DATES[0].name)}</div><div><strong>${dDiff(td,EXAM_DATES[1].date)}</strong>days to ${esc(EXAM_DATES[1].name)}</div></div></div>
+ <div class="box ptoday"><h2>Today</h2>${tdI.length?`<div class="pchips">${tdI.map(planChip).join('')}</div>`:'<p class="mute" style="margin:0">No new topic today. Do your daily review.</p>'}<div class="btns"><button class="pri" data-go="review" data-s="all">Start today's review</button></div></div>
+ <div class="cal" role="grid"><div class="calh">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calg">
+ ${days.map(d=>{const it=items[d]||[],past=d<td,dd=+d.slice(8);return `<div class="cday${d===td?' td':''}${past?' past':''}${d<st?' pre':''}${it.length?'':' empty'}"><div class="cdn"><span><span class="mlab">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d+'T12:00:00').getDay()]} </span>${dd===1||d===days[0]?MS[+d.slice(5,7)-1]+' ':''}${dd}${dd===1||d===days[0]?'':`<span class="mlab"> ${MS[+d.slice(5,7)-1]}</span>`}</span>${studied(d)?'<i title="You studied this day">✓</i>':''}</div>${d<st?'':it.map(planChip).join('')}</div>`}).join('')}</div></div>
+ <div class="btns" style="margin-top:20px"><button class="ghost" data-replan>Fell behind? Re-spread the plan from today</button></div></section>`}
+// ---- cheat sheets ----
+function sheetsCard(id,key){const T=recallTopics(key);if(!T.length)return'';
+ return `<a class="mode" href="#${id}-${sub||'toate'}-sheets"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg></i><strong>Cheat sheets</strong><span>One clean page per topic to print or save as PDF for the night before.</span><em>${T.length} pages →</em></a>`}
+function viewSheets(id,key){const T=recallTopics(key);
+ return `<section class="band wrap"><div class="noprint"><a class="ghost back" href="#${id}-${sub||'toate'}">← ${esc(keyName(key))}</a><div class="ahead"><div><h1>Cheat sheets</h1><p class="mute" style="margin:8px 0 0">${T.length} topics, one page each. In the print window, choose <b>Save as PDF</b> to keep a copy on your phone.</p></div><button class="pri big" data-print>Print or save as PDF</button></div></div>
+ <div class="sheets">${T.map(x=>`<article class="sheet" style="--c:var(--${id})"><header><span>${esc(SN[id].name)} · ${x.sec==='lp'?'Lucrare practică':'Curs'}</span><span>PhysioLike</span></header><h2>${esc(x.t)}</h2><div class="sbody">${fmtSum(SUMS[x.k])}</div></article>`).join('')||'<p class="mute">No summaries here yet.</p>'}</div></section>`}
+// ---- listen mode ----
+let ls=null;
+function listenCard(id,key){if(!('speechSynthesis' in window))return'';const n=cardsOf(key).filter(c=>c.src!=='sample').length;if(!n)return'';
+ return `<a class="mode" href="#${id}-${sub||'toate'}-listen"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1v-5zM20 14h-3v6h2a1 1 0 0 0 1-1v-5z"/></svg></i><strong>Listen mode</strong><span>Hear questions, think, then hear the answer. Hands-free, in Romanian.</span><em>${n} cards →</em></a>`}
+function lsText(c){const q=c.q.replace(/\s+/g,' ');if(c.k==='flash')return{q,a:'Răspuns: '+c.a+(c.e?'. '+c.e:'')};
+ const A=isCM(c)?c.a:[c.a];return{q:q+' '+c.o.map((o,i)=>'Varianta '+L(i)+': '+o+'.').join(' '),a:(A.length>1?'Răspunsuri corecte: ':'Răspuns corect: ')+A.map(i=>L(i)+', '+c.o[i]).join('; ')+'.'+(c.e?' '+c.e:'')}}
+try{speechSynthesis.addEventListener('voiceschanged',()=>{if(ls)drawListen()})}catch(e){}
+function lsVoice(){const v=speechSynthesis.getVoices();return v.find(x=>/^ro/i.test(x.lang))||null}
+function lsSay(text,tok){const parts=String(text).match(/[^.!?;]+[.!?;]*/g)||[text];
+ return parts.reduce((p,part)=>p.then(()=>new Promise(res=>{if(!ls||ls.tok!==tok)return res();const u=new SpeechSynthesisUtterance(part.trim());u.lang='ro-RO';const v=lsVoice();if(v)u.voice=v;u.rate=ls.rate;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)})),Promise.resolve())}
+const lsWait=(ms,tok)=>new Promise(r=>{const h=setTimeout(r,ms);ls.timers.push(h)});
+async function lsRun(){const tok=++ls.tok;speechSynthesis.cancel();ls.timers.forEach(clearTimeout);ls.timers=[];
+ while(ls&&ls.tok===tok&&ls.playing){const c=ls.list[ls.i],t=lsText(c);ls.phase='q';drawListen();await lsSay(t.q,tok);if(!ls||ls.tok!==tok)return;
+  ls.phase='w';drawListen();await lsWait(ls.gap*1000,tok);if(!ls||ls.tok!==tok)return;
+  ls.phase='a';drawListen();await lsSay(t.a,tok);if(!ls||ls.tok!==tok)return;await lsWait(1500,tok);if(!ls||ls.tok!==tok)return;
+  if(ls.i>=ls.list.length-1){ls.playing=false;drawListen();return}ls.i++}}
+function lsStop(){if(ls){ls.tok++;ls.playing=false;ls.timers.forEach(clearTimeout)}try{speechSynthesis.cancel()}catch(e){}}
+function startListen(key){const cs=cardsOf(key).filter(c=>c.src!=='sample');ls={key,list:cs.map(c=>[c,mastery(c)+Math.random()*30]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),i:0,playing:false,phase:'q',tok:0,timers:[],rate:+(LS_get('lsrate')||1),gap:+(LS_get('lsgap')||6)}}
+function viewListen(id,key){if(!ls||ls.key!==key)startListen(key);return `<section class="band wrap" id="lsv"></section>`}
+function drawListen(){const el=$('#lsv');if(!el||!ls)return;const c=ls.list[ls.i];if(!c){el.innerHTML='<p class="mute">No cards here yet.</p>';return}const id=c.s,A=isCM(c)?c.a:[c.a],show=ls.phase==='a';
+ el.innerHTML=`<a class="ghost back" href="#${route}-${sub||'toate'}">← ${esc(keyName(ls.key))}</a><div class="ahead"><div><h1>Listen mode</h1><p class="mute" style="margin:8px 0 0">It reads the question, waits for you to answer in your head, then reads the answer. Keep the screen on, because some phones stop speaking when it locks.${'speechSynthesis' in window&&speechSynthesis.getVoices().length&&!lsVoice()?' <b>No Romanian voice was found on this device</b>, so it uses the default voice. You can add one in your phone\'s text-to-speech settings.':''}</p></div></div>
+ <article class="card lcard" style="--c:var(--${id})"><div class="sbar"><span class="chip">${esc(c.t)}</span><span class="grow"></span><span class="count">${ls.i+1} / ${ls.list.length}</span></div>
+ <div class="q">${esc(c.q)}</div>${isChoice(c)?`<div class="opts${isCM(c)?' cm':''}">${c.o.map((o,i)=>`<div class="opt ${show&&A.includes(i)?'right':''}"><b>${L(i)}</b><span>${esc(o)}</span></div>`).join('')}</div>`:''}
+ ${show?`<div class="ans">${esc(c.k==='flash'?c.a:'')}${c.e?(c.k==='flash'?'\n\n':'')+esc(c.e):''}</div>`:`<p class="lph">${ls.playing?(ls.phase==='w'?'Think of the answer…':'Reading the question…'):'Press Play to start.'}</p>`}
+ <div class="lctl"><button class="ghost" data-ls="prev" aria-label="Previous">◀◀</button><button class="pri big" data-ls="play">${ls.playing?'Pause':'Play'}</button><button class="ghost" data-ls="next" aria-label="Next">▶▶</button></div>
+ <div class="row2"><label>Speed<select id="lsrate">${[0.8,0.9,1,1.15,1.3].map(v=>`<option value="${v}" ${v===ls.rate?'selected':''}>${v}×</option>`).join('')}</select></label><label>Thinking time<select id="lsgap">${[3,6,10,15].map(v=>`<option value="${v}" ${v===ls.gap?'selected':''}>${v} seconds</option>`).join('')}</select></label></div></article>`}
+
 // ---- spaced repetition (SM-2 style) ----
 function next(st,g){ // g: 1 again,2 hard,3 good,4 easy
  st={reps:0,ease:2.5,ivl:0,lapses:0,due:0,...st};const now=Date.now();
@@ -462,6 +547,7 @@ function viewToday(){
  ${installBlock()}
  <div class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="hsq" type="search" placeholder="Search topics, questions, slides…" autocomplete="off" aria-label="Search"><div id="hsr"></div></div>
  <div class="htiles">
+ <a class="mode" href="#plan" style="--tc:var(--physiology)">${ic('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>')}<strong>Study plan</strong><span>A topic for every day until the exams.</span><em>${(planData().items[today()]||[]).filter(x=>x.kind==='learn').length||'No'} new today →</em></a>
  <a class="mode" href="#mistakes" style="--tc:var(--bad)">${ic('<path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.1"/>')}<strong>Mistakes</strong><span>Every question you got wrong, with answers.</span><em>${still?still+' to fix':'Open'} →</em></a>
  <a class="mode" href="#stats" style="--tc:var(--pharmacology)">${ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<strong>Stats</strong><span>Progress per topic and past mock exams.</span><em>Open →</em></a>
  <button class="mode" data-go="exam" data-s="all" style="--tc:var(--histology)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mixed mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
@@ -487,7 +573,7 @@ function viewSubject(id){
  <button class="mode go" data-go="review" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></i><strong>Daily review</strong><span>${examOf(key)?`Due cards plus today's new ones, paced to cover everything before ${esc(examOf(key).name)}.`:'Spaced repetition of due cards plus up to 15 new ones.'}</span><em>${k.due+Math.min(k.nw,newLim(key))} cards →</em></button>
  <button class="mode" data-go="quiz" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.3-1.2 1-1.2 1.8v.6M12 17.6v.1"/><circle cx="12" cy="12" r="9.5"/></svg></i><strong>Quick quiz</strong><span>10 questions, weakest first, explanation after each.</span><em>${Math.min(10,k.cs.length)} questions →</em></button>
  <button class="mode" data-go="exam" data-s="${key}" ${mcq?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></i><strong>Mock exam</strong><span>${key.includes(':')&&ncm>=10?'30 questions like the real exam: 90% complement multiplu, 10% complement simplu, 75 s each.':'Up to 30 timed questions, 75 s each, results at the end.'}</span><em>${Math.min(30,mcq)} questions →</em></button>
- <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${atlasCard(id,key)}${recallCard(id,key)}${simCard(id,key)}</div>
+ <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${atlasCard(id,key)}${recallCard(id,key)}${simCard(id,key)}${listenCard(id,key)}${sheetsCard(id,key)}</div>
  <div class="sec"><div class="sech"><h2>Topics</h2><span class="mute small">${Object.keys(topics).length} topics · ${k.cs.length} cards</span></div><div class="list">${Object.entries(topics).sort().map(([t,cs])=>{const m=pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length);const sm=(sub&&sub!=='toate'?[sub]:['lp','curs']).map(x=>SUMS[x+'|'+t]).filter(Boolean),op=openSum===t&&sm.length;
  return `<div class="topic"><strong>${esc(t)}</strong><div class="bar"><i style="width:${m}%"></i></div><span class="n">${m}% · ${cs.length} cards</span><span class="tb">${sm.length?`<button class="ghost${op?' on':''}" data-sum="${esc(t)}" aria-expanded="${!!op}">${op?'Hide':'Summary'}</button>`:''}<button class="ghost" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz →</button></span></div>${op?`<div class="sum">${sm.map(fmtSum).join('<hr>')}<div class="btns"><button class="pri" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz this topic</button><button class="ghost" data-sum="${esc(t)}">Close</button></div></div>`:''}`}).join('')||'<p class="mute" style="padding:16px 18px;margin:0">No cards yet.</p>'}</div></div>
  <details class="fold" style="margin-top:40px"><summary>Generate questions from your notes<span>Paste text, Claude writes the questions</span></summary><div class="in">
@@ -606,9 +692,9 @@ function drawAtlas(){nav();const a=atl.list[atl.i],m=atl.mode,N=a.spots.length,d
   ${atl.all&&last?`<p style="margin:0"><strong>Atlas quiz finished: ${atl.tot.ok} of ${atl.tot.n} (${pct(atl.tot.ok,atl.tot.n)}%).</strong></p>`:''}
   <div class="btns">${!last?`<button class="pri" data-anav="1">Next slide →</button>`:''}<button data-around>Try this slide again</button><button class="ghost" data-amode="explore">Explore labels</button></div>`}
  else if(m==='find'){
-  if(atl.ans){dots=`<span class="pin ok${tg.x>62?' l':''}" style="left:${tg.x}%;top:${tg.y}%">✓<span class="tag">${esc(tg.n)}</span></span>`+(atl.ans.ok?'':`<span class="mark" style="left:${atl.ans.x}%;top:${atl.ans.y}%">✕</span>`)}
+  if(atl.ans){dots=`<span class="pin ok${tg.x>62?' l':''}" style="left:${tg.x}%;top:${tg.y}%">✓<span class="tag">${esc(tg.n)}</span></span>`+(atl.ans.pend?`<span class="mark q" style="left:${atl.ans.x}%;top:${atl.ans.y}%">?</span>`:atl.ans.ok?(Math.hypot(atl.ans.x-tg.x,atl.ans.y-tg.y)>6?`<span class="mark okm" style="left:${atl.ans.x}%;top:${atl.ans.y}%">✓</span>`:''):`<span class="mark" style="left:${atl.ans.x}%;top:${atl.ans.y}%">✕</span>`)}
   panel=`<p class="ask" style="margin:0">Find it · ${atl.k+1} of ${N}</p><div class="q" style="font-size:19px;font-weight:650;letter-spacing:-.015em">${atl.ans?'':'Tap on the image: '}<span style="color:var(--c)">${esc(tg.n)}</span></div>
-  ${atl.ans?`<div class="verdict ${atl.ans.ok?'ok':'no'}">${atl.ans.ok?'✓ Correct':'✕ Not there. The green mark shows it.'}</div>${tg.d?`<div class="ans">${esc(tg.d)}</div>`:''}<div class="btns"><button class="pri" data-anext>Next (Enter)</button></div>`:'<p class="mute small" style="margin:0">Tap as close to the structure as you can.</p><div class="btns"><button class="ghost" data-askip>Show me</button></div>'}`}
+  ${atl.ans&&atl.ans.pend?`<div class="ans">The green mark shows one ${esc(tg.n)}. Slides often have several. <strong>Is the spot you tapped (?) the same kind of structure?</strong></div><div class="btns"><button class="pri" data-aself="1">Yes, same structure</button><button data-aself="0">No, I missed</button></div>`:atl.ans?`<div class="verdict ${atl.ans.ok?'ok':'no'}">${atl.ans.ok?'✓ Correct':atl.ans.hit!=null?'✕ That is '+esc(a.spots[atl.ans.hit].n)+'. The green mark shows '+esc(tg.n)+'.':'✕ Not there. The green mark shows it.'}</div>${tg.d?`<div class="ans">${esc(tg.d)}</div>`:''}<div class="btns"><button class="pri" data-anext>Next (Enter)</button></div>`:'<p class="mute small" style="margin:0">Tap on one. If there are several, any of them counts.</p><div class="btns"><button class="ghost" data-askip>Show me</button></div>'}`}
  else{dots=`<span class="pin pulse${tg.x>62?' l':''}${atl.ans?(atl.ans.ok?' ok':' no'):''}" style="left:${tg.x}%;top:${tg.y}%">?${atl.ans?`<span class="tag">${esc(tg.n)}</span>`:''}</span>`;
   panel=`<p class="ask" style="margin:0">Name it · ${atl.k+1} of ${N}</p><div style="font-size:19px;font-weight:650;letter-spacing:-.015em">What is the marked structure?</div>
   <div class="opts">${atl.opts.map((o,j)=>`<button class="opt ${atl.ans?(o===tg.n?'right':j===atl.ans.pick?'wrong':''):''}" data-aopt="${j}" ${atl.ans?'disabled':''}><b>${L(j)}</b><span>${esc(o)}</span></button>`).join('')}</div>
@@ -618,14 +704,14 @@ function drawAtlas(){nav();const a=atl.list[atl.i],m=atl.mode,N=a.spots.length,d
  <button class="ghost" data-anav="-1" ${atl.i?'':'disabled'} aria-label="Previous slide">‹</button><button class="ghost" data-anav="1" ${atl.i<atl.list.length-1?'':'disabled'} aria-label="Next slide">›</button></div>
  <div class="alay"><div id="abox" class="${m==='find'&&tg&&!atl.ans?'find':''}"><img src="${esc(a.img)}" alt="${esc(a.title)}" width="${a.w}" height="${a.h}">${dots}</div>
  <div class="apanel"><div><span class="chip">${esc(a.t)}</span> <span class="tag">${esc(a.src||'')}</span></div>${panel}</div></div></div>`}
-function atlasAnswer(ok,x,y,pick){const a=atl.list[atl.i];atl.ans={ok,x,y,pick};if(ok)atl.ok++;if(atl.all){atl.tot.n++;if(ok)atl.tot.ok++}logAns(a,ok);drawAtlas()}
+function atlasAnswer(ok,x,y,pick,hit){const a=atl.list[atl.i];atl.ans={ok,x,y,pick,hit};if(ok)atl.ok++;if(atl.all){atl.tot.n++;if(ok)atl.tot.ok++}logAns(a,ok);drawAtlas()}
 function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
 function render(){if(!loaded){nav();return}if(atl){drawAtlas();return}if(rc){drawRecall();return}
  if(ses){nav();return}
- nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
- if(SN[route]&&!pg)lib(curKey());document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
+ nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():route==='plan'?viewPlan():pg==='sheets'?viewSheets(route,curKey()):pg==='listen'?viewListen(route,curKey()):pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
+ if(SN[route]&&!pg)lib(curKey());if(pg==='listen')drawListen();document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':route==='plan'?'Study plan · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
 function curKey(){const S=SN[route];return S&&S.subs&&sub&&sub!=='toate'?route+':'+sub:route}
-function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'?r:'today';openSum=null;atl=null;pg=SN[route]&&['atlas','recall','sim'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
+function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'||r==='plan'?r:'today';openSum=null;atl=null;lsStop();ls=null;pg=SN[route]&&['atlas','recall','sim','sheets','listen'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
 function confirmLeave(){return true}
 
 // ---- sessions ----
@@ -705,7 +791,7 @@ function addMine(cs){for(const c of cs){mine.push(c);saveMine(c)}render();toast(
 // ---- events ----
 function togglePick(i){const c=ses.list[ses.i];if(isCM(c)){const p=ses.pick||[];ses.pick=p.includes(i)?p.filter(x=>x!==i):[...p,i].sort()}else ses.pick=i;draw()}
 document.addEventListener('click',e=>{
- if(atl&&atl.mode==='find'&&!atl.ans&&atl.k<atl.order.length&&!e.target.closest('button')){const box=e.target.closest('#abox');if(box){const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,a=atl.list[atl.i],ar=r.height/r.width,dist=s=>Math.hypot(s.x-x,(s.y-y)*ar),t=atl.order[atl.k];let nb=0;a.spots.forEach((s,j)=>{if(dist(s)<dist(a.spots[nb]))nb=j});atlasAnswer((nb===t&&dist(a.spots[t])<20)||dist(a.spots[t])<6,x,y);return}}
+ if(atl&&atl.mode==='find'&&!atl.ans&&atl.k<atl.order.length&&!e.target.closest('button')){const box=e.target.closest('#abox');if(box){const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,a=atl.list[atl.i],ar=r.height/r.width,dist=s=>Math.hypot(s.x-x,(s.y-y)*ar),t=atl.order[atl.k];let nb=0;a.spots.forEach((s,j)=>{if(dist(s)<dist(a.spots[nb]))nb=j});const dt=dist(a.spots[t]);if(dt<6||(nb===t&&dt<20))atlasAnswer(true,x,y);else if(nb!==t&&dist(a.spots[nb])<7)atlasAnswer(false,x,y,undefined,nb);else{atl.ans={pend:true,x,y};drawAtlas()}return}}
  {const a=e.target.closest('a[data-hsum]');if(a){const t=a.dataset.hsum;setTimeout(()=>{openSum=t;render();const el=document.querySelector('.sum');if(el)el.scrollIntoView({block:'center'})},120)}}
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.rc!==undefined){startRecall(d.rc);return}
@@ -736,7 +822,11 @@ document.addEventListener('click',e=>{
  else if(d.amode){atl.mode=d.amode;atl.sel=null;if(atl.mode!=='explore')newRound();drawAtlas()}
  else if(d.anav){const i=atl.i+(+d.anav);if(i>=0&&i<atl.list.length){atl.i=i;atl.sel=null;if(atl.mode!=='explore')newRound();drawAtlas();scrollTo(0,0)}}
  else if(d.around!==undefined){newRound();drawAtlas()}
+ else if(d.aself!==undefined&&atl&&atl.ans&&atl.ans.pend)atlasAnswer(d.aself==='1',atl.ans.x,atl.ans.y);
  else if(d.anext!==undefined)atlasNext();
+ else if(d.replan!==undefined){try{localStorage.setItem('pl_planStart',today())}catch(x){}render();toast('Plan re-spread from today')}
+ else if(d.print!==undefined)window.print();
+ else if(d.ls&&ls){if(d.ls==='play'){ls.playing=!ls.playing;if(ls.playing)lsRun();else{lsStop();drawListen()}}else{const i=ls.i+(d.ls==='next'?1:-1);if(i>=0&&i<ls.list.length){ls.i=i;ls.phase='q';if(ls.playing)lsRun();else drawListen()}}}
  else if(d.askip!==undefined)atlasAnswer(false,-50,-50);
  else if(d.aopt!==undefined&&atl&&!atl.ans){const j=+d.aopt,tg=atl.list[atl.i].spots[atl.order[atl.k]];atlasAnswer(atl.opts[j]===tg.n,0,0,j)}
  else if(d.sum!==undefined){openSum=openSum===d.sum?null:d.sum;const y=scrollY;render();scrollTo(0,y)}
@@ -755,9 +845,10 @@ document.addEventListener('submit',e=>{e.preventDefault();
   if(!valid(c)||!c.t){toast(k==='cm'?'Add a topic, a question and exactly 5 options, with 1 to 4 marked *':k==='mcq'?'Add a topic, a question and at least 2 options':'Add a topic, a question and an answer');return}addMine([c])}});
 document.addEventListener('change',e=>{if(e.target.id==='ak'){const f=e.target.value==='flash';$('#aol').textContent=e.target.value==='cm'?'5 options, one per line; start each correct one with *':'Options, one per line, correct one first';$('#aopts').classList.toggle('hide',f);$('#aans').classList.toggle('hide',!f)}});
 let hsT;document.addEventListener('input',e=>{if(e.target.id==='lq')lib(curKey());if(e.target.id==='hsq'){clearTimeout(hsT);const v=e.target.value;hsT=setTimeout(()=>{$('#hsr').innerHTML=hsearch(v)},150)}});
+document.addEventListener('change',e=>{if(ls&&(e.target.id==='lsrate'||e.target.id==='lsgap')){ls[e.target.id.slice(2)]=+e.target.value;try{localStorage.setItem('pl_'+e.target.id,e.target.value)}catch(x){}}});
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.rci;if(i!==undefined&&rc){e.target.checked?rc.tick.add(+i):rc.tick.delete(+i);const all=rc.G.reduce((a,g)=>a+g.items.length,0),el=$('#rcs');if(el)el.textContent=rc.tick.size+' of '+all}});
 document.addEventListener('keydown',e=>{
- if(atl&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&$('[data-anext]')){e.preventDefault();atlasNext()}else if(atl.mode==='name'&&!atl.ans&&atl.opts&&+e.key>=1&&+e.key<=atl.opts.length)$(`[data-aopt="${+e.key-1}"]`)?.click();return}
+ if(atl&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&$('[data-anext]')&&!(atl.ans&&atl.ans.pend)){e.preventDefault();atlasNext()}else if(atl.mode==='name'&&!atl.ans&&atl.opts&&+e.key>=1&&+e.key<=atl.opts.length)$(`[data-aopt="${+e.key-1}"]`)?.click();return}
  if(!ses||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const c=ses.list[ses.i];if(!c)return;const n=+e.key;
  if(isChoice(c)&&ses.phase==='q'&&n>=1&&n<=c.o.length)togglePick(n-1);
  else if(c.k==='flash'&&ses.phase==='a'&&n>=1&&n<=4)$(`[data-grade="${n}"]`)?.click();
