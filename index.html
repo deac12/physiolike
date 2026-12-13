@@ -10,19 +10,19 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PhysioLike">
-<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology and Histology. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams, drill weak spots, follow a day-by-day study plan to the exams, print one-page topic cheat sheets and listen to questions read aloud. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
+<meta name="claude:search" content="A study app for medical school subjects with a separate section for Physiology, Pathophysiology, Pharmacology, Histology and Genetics. You review flashcards on a spaced repetition schedule, take quizzes with instant explanations, sit timed mock exams, drill weak spots, follow a day-by-day study plan to the exams, print one-page topic cheat sheets and listen to questions read aloud. The home page greets you with today's progress drawn as a microscope slide whose cells stain as you answer; subjects appear as stained specimens, and progress shows as topic mastery bars and a daily activity grid. Similar to Anki or a question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday study tool: calm, minimal, precise, like a well-made clinical notebook
    IDEA a box of stained microscope slides: each subject keeps its own stain colour as a quiet accent
-   PICTURE the question card itself, centred with air around it; on Today, four slide tiles with specimens
+   PICTURE the question card itself, centred with air around it; on Today, five slide tiles with specimens
    COLOUR white ground, near-black ink, soft grey surfaces; stain accents: arterial red, inflammation orange, capsule teal, eosin magenta
    TYPE Inter throughout, tight display tracking
    LAYOUT nav row, quiet subject header with stats, mode cards, topic list; phone stacks title, card, controls */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#17171c,#ececf1);--mute:light-dark(#6a6b76,#9a9ca8);--line:light-dark(#e9e9ee,#24262d);--panel:light-dark(#f7f7f9,#15161a);--card:light-dark(#ffffff,#131418);--ok:light-dark(#12804a,#4fd18f);--bad:light-dark(#c8303f,#ff7584);
 --shadow:0 1px 2px light-dark(rgba(20,20,30,.04),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(20,20,30,.05),rgba(0,0,0,.25));
---physiology:light-dark(#cf2f3d,#ff6670);--pathophysiology:light-dark(#cc6416,#ff9d52);--pharmacology:light-dark(#0d8789,#44d1cf);--histology:light-dark(#b2307f,#f173c3);--all:light-dark(#2b2d36,#c9ccd6);--c:var(--all);
+--physiology:light-dark(#cf2f3d,#ff6670);--pathophysiology:light-dark(#cc6416,#ff9d52);--pharmacology:light-dark(#0d8789,#44d1cf);--histology:light-dark(#b2307f,#f173c3);--genetics:light-dark(#3a5bd0,#86a2ff);--all:light-dark(#2b2d36,#c9ccd6);--c:var(--all);
 --tint:color-mix(in srgb,var(--c) 9%,var(--bg));--onc:light-dark(#fff,#0e0f12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -48,7 +48,7 @@ nav b svg{width:22px;height:22px;flex:none}
 nav a{flex:none;text-decoration:none;padding:8px 13px;border-radius:9px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;min-height:40px;transition:background .15s,color .15s}
 nav a:hover{color:var(--ink);background:var(--panel)}
 nav a.on{color:var(--ink);background:color-mix(in srgb,var(--dc) 10%,var(--bg));font-weight:600}
-nav .sp{flex:1}nav a.logo{padding:6px 8px 6px 0;color:var(--ink)}nav .sh{display:none}@media(max-width:600px){nav .ln{display:none}nav .sh{display:inline}nav a:not(.logo){padding:8px 9px;font-size:14px}nav a .dot{margin-right:6px}}nav a.logo:hover{background:none}nav a.logo b{margin:0}
+nav .sp{flex:1}nav a.logo{padding:6px 8px 6px 0;color:var(--ink)}nav .sh{display:none}@media(max-width:600px){nav .ln{display:none}nav .sh{display:inline}nav a:not(.logo){padding:8px 6px;font-size:13.5px}nav a .dot{margin-right:5px}nav .wrap{padding-left:12px;padding-right:12px;gap:0}.slides .slide:last-child:nth-child(odd){grid-column:1/-1}}nav a.logo:hover{background:none}nav a.logo b{margin:0}
 nav a.home{gap:7px;color:var(--ink);border:1px solid var(--line);font-weight:600}nav a.home svg{width:17px;height:17px}
 .htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.htiles .mode{text-decoration:none;color:var(--ink);min-height:150px}.htiles .mode .ic{background:color-mix(in srgb,var(--tc) 10%,var(--bg));color:var(--tc)}.htiles .mode em{color:var(--tc)}
 @media(max-width:800px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}.htiles .mode{min-height:0;padding:14px}.htiles .mode span{display:none}}
@@ -93,6 +93,7 @@ a.mode{color:inherit;text-decoration:none}a.mode:hover{box-shadow:var(--shadow);
 .slide .lab strong{font-size:16px;font-weight:650;letter-spacing:-.015em}.slide .lab span{font-size:13px;color:var(--mute)}
 .slide .bar{margin-top:8px}
 .slide .lab em{font-style:normal;font-weight:600;font-size:13px;color:var(--c);margin-top:6px}
+@media(min-width:1000px){.slides{grid-template-columns:repeat(5,minmax(0,1fr))}.slide{grid-template-columns:minmax(0,1fr);gap:12px}.slide svg{width:72px;height:72px}}
 .today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end}
 .today p{margin:8px 0 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -342,7 +343,8 @@ const SUBJ=[
  {id:'physiology',name:'Physiology',blurb:'How the healthy body works, organ system by system.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]},
  {id:'pathophysiology',name:'Pathophysiology',blurb:'How and why function breaks down in disease.'},
  {id:'pharmacology',name:'Pharmacology',blurb:'What drugs do to the body, and what the body does to drugs.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]},
- {id:'histology',name:'Histology',blurb:'Cells and tissues as they look under the microscope.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]}];
+ {id:'histology',name:'Histology',blurb:'Cells and tissues as they look under the microscope.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]},
+ {id:'genetics',name:'Genetics',blurb:'Genes, chromosomes and how traits and diseases are inherited.',subs:[{id:'lp',name:'Lucrare practică'},{id:'curs',name:'Curs'},{id:'toate',name:'Toate'}]}];
 const SN=Object.fromEntries(SUBJ.map(s=>[s.id,s]));
 // Sample starter questions (replaced once your bibliography-based questions are added)
 const SEED=[
@@ -377,7 +379,15 @@ const SEED=[
 ['histology','Digestive','mcq','Paneth cells are found:',['At the base of small intestinal crypts','In gastric pits','In colonic surface epithelium','In the oesophageal glands'],0,'Paneth cells sit at the base of the crypts of Lieberkühn and secrete lysozyme and defensins (eosinophilic apical granules).'],
 ['histology','Bone','mcq','Osteoclasts derive from:',['Osteoprogenitor cells','Mesenchymal fibroblasts','Monocyte-macrophage lineage','Chondrocytes'],2,'Osteoclasts are multinucleated cells formed by fusion of monocyte-derived precursors, driven by RANKL and M-CSF.'],
 ['histology','Cell junctions','mcq','Which junction allows direct electrical coupling between cells?',['Tight junction','Desmosome','Gap junction','Hemidesmosome'],2,'Gap junctions are channels made of connexons (6 connexins each) that pass ions and small molecules, coupling cardiomyocytes and smooth muscle.'],
-['histology','Digestive','flash','What epithelium lines the oesophagus and why?','Non-keratinised stratified squamous epithelium: it resists abrasion from swallowed food while staying moist.','']
+['histology','Digestive','flash','What epithelium lines the oesophagus and why?','Non-keratinised stratified squamous epithelium: it resists abrasion from swallowed food while staying moist.',''],
+['genetics','Inheritance','mcq','Two heterozygous carriers of an autosomal recessive disease have a child. The risk that the child is affected is:',['0%','25%','50%','75%'],1,'Aa x Aa gives AA, Aa, Aa, aa: one in four children is affected and two in four are carriers.'],
+['genetics','Chromosomes','mcq','The karyotype 47,XXY corresponds to:',['Turner syndrome','Klinefelter syndrome','Down syndrome','Edwards syndrome'],1,'Klinefelter syndrome: an extra X in a male, with tall stature, small testes and infertility. Turner is 45,X.'],
+['genetics','Chromosomes','mcq','Most cases of Down syndrome are caused by:',['Robertsonian translocation','Mosaicism','Meiotic nondisjunction','Uniparental disomy'],2,'About 95% are free trisomy 21 from nondisjunction, mostly in maternal meiosis I; risk rises with maternal age.'],
+['genetics','Inheritance','mcq','An X-linked recessive disease is passed from an affected father to:',['All his sons','None of his daughters','All his daughters, as carriers','Half of his sons'],2,'A father gives his X to every daughter and his Y to every son, so all daughters are carriers and no sons are affected.'],
+['genetics','Molecular','mcq','A point mutation that changes a codon into a stop codon is called:',['Missense','Nonsense','Silent','Frameshift'],1,'Nonsense mutations create a premature stop codon and a truncated protein, often degraded by nonsense-mediated decay.'],
+['genetics','Cell division','flash','What happens in meiosis I that does not happen in mitosis?','Homologous chromosomes pair (synapsis), cross over at chiasmata and then separate, halving the chromosome number. Sister chromatids stay together until meiosis II.',''],
+['genetics','Inheritance','flash','Define penetrance and expressivity.','Penetrance: the share of people with the genotype who show the phenotype at all. Expressivity: how severe or varied the phenotype is among those who show it.',''],
+['genetics','Molecular','mcq','Fragile X syndrome is caused by expansion of which repeat?',['CAG','CGG','GAA','CTG'],1,'CGG expansion over 200 repeats in FMR1 causes methylation and silencing of the gene; it is the most common inherited cause of intellectual disability.']
 ].map((r,i)=>({id:'s'+i,s:r[0],t:r[1],k:r[2],q:r[3],o:r[2]==='mcq'?r[4]:null,a:r[2]==='mcq'?r[5]:r[4],e:r[2]==='mcq'?r[6]:r[5],src:'sample'}));
 
 const DAY=864e5,LS='physiolike.v1';
@@ -598,7 +608,7 @@ function specimen(seed,id){
  return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="cl${id}"><circle cx="60" cy="60" r="50"/></clipPath></defs><circle cx="60" cy="60" r="50" fill="var(--${id})" opacity=".12"/><g clip-path="url(#cl${id})">${cells}</g><circle cx="60" cy="60" r="50" fill="none" stroke="var(--${id})" stroke-opacity=".35"/></svg>`}
 const LOGO='<b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="var(--physiology)"/><path d="M4.5 13.6h4c.6 0 .8-.6 1-1.6l.9-5.2c.2-1 1-1 1.2 0l1.1 8.4c.2 1 1 1.2 1.6.4.5-.6.9-1.9 1.8-1.9h2.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PhysioLike</span></b>';
 function nav(){
- $('#nav').innerHTML=`<a class="logo" href="#today" aria-label="PhysioLike home">${LOGO}</a>`+SUBJ.map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id})"><span class="dot"></span><span class="ln">${s.name}</span><span class="sh">${{physiology:"Physio",pathophysiology:"Patho",pharmacology:"Pharma",histology:"Histo"}[s.id]||s.name}</span></a>`).join('');{const on=$('#nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+ $('#nav').innerHTML=`<a class="logo" href="#today" aria-label="PhysioLike home">${LOGO}</a>`+SUBJ.map(s=>`<a href="#${s.id}${s.subs?'-'+(route===s.id&&sub?sub:s.subs[0].id):''}" class="${route===s.id&&!ses?'on':''}" style="--dc:var(--${s.id})"><span class="dot"></span><span class="ln">${s.name}</span><span class="sh">${{physiology:"Physio",pathophysiology:"Patho",pharmacology:"Pharma",histology:"Histo",genetics:"Gene"}[s.id]||s.name}</span></a>`).join('');{const on=$('#nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
  document.documentElement.style.setProperty('--c',`var(--${ses?ses.c:SN[route]?route:'all'})`)}
 function counts(s){const cs=cardsOf(s);return{cs,due:cs.filter(isDue).length,nw:cs.filter(isNew).length,m:pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length),wk:cs.filter(weak).length}}
 function acc(s,days=7){let n=0,ok=0;for(let i=0;i<days;i++){const d=stats.days[today(new Date(Date.now()-i*DAY))];const x=d&&(s==='all'?d:d[s]);if(x){n+=x.n;ok+=x.ok}}return n?pct(ok,n)+'%':'–'}
@@ -626,7 +636,7 @@ function installBlock(){if(!/github\.io$/.test(location.hostname)||matchMedia('(
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
  return `<div class="box inst"><div><strong>Install PhysioLike on your phone</strong><p class="mute small" style="margin:4px 0 0">${instEv?'It opens like an app and works offline.':ios?'In Safari, tap the Share button, then <b>Add to Home Screen</b>. It opens like an app and works offline.':'In Chrome, open the ⋮ menu and tap <b>Add to Home screen</b> or <b>Install app</b>. It opens like an app and works offline.'}</p></div><div class="btns">${instEv?'<button class="pri" data-inst="1">Install</button>':''}<button class="ghost" data-inst="0">Hide</button></div></div>`}
 function LS_get(k){try{return localStorage.getItem('pl_'+k)}catch(e){return null}}
-function heroSlide(dn,left){const tot=dn+left,f=tot?dn/tot:1,C=['physiology','pathophysiology','pharmacology','histology'];let sd=4242;const r=()=>(sd=sd*16807%2147483647)/2147483647;let cells='';const N=46;
+function heroSlide(dn,left){const tot=dn+left,f=tot?dn/tot:1,C=['physiology','pathophysiology','pharmacology','histology','genetics'];let sd=4242;const r=()=>(sd=sd*16807%2147483647)/2147483647;let cells='';const N=46;
  for(let i=0;i<N;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*54,x=272+Math.cos(a)*d,y=80+Math.sin(a)*d,rx=6+r()*5,ry=4.5+r()*4,ro=Math.round(r()*180),on=i<Math.round(f*N),c=C[i%4];
   cells+=on?`<g transform="rotate(${ro} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="var(--${c})" opacity=".4"/><circle cx="${(x+1).toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="light-dark(#3b2a7a,#c9bbff)" opacity=".85"/></g>`:`<g transform="rotate(${ro} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="var(--mute)" fill-opacity=".09" stroke="var(--mute)" stroke-opacity=".22"/><circle cx="${(x+1).toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="var(--mute)" opacity=".3"/></g>`}
  return `<svg class="hslide" viewBox="0 0 400 160" role="img" aria-label="${dn} answers today, ${left} cards left"><defs><clipPath id="hsc"><circle cx="272" cy="80" r="62"/></clipPath><linearGradient id="hsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="light-dark(#f4f7f9,#1a1d24)"/><stop offset="1" stop-color="light-dark(#e9eef2,#14171d)"/></linearGradient></defs>
