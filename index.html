@@ -329,6 +329,42 @@ details.fold.box{padding:0}.exams{align-items:start}
 div.opt{border:1px solid var(--line);cursor:default}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:600px){.row3{grid-template-columns:minmax(0,1fr)}}.vhelp summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}.vhelp p{font-size:14px;line-height:1.6;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* logic modes */
+.htiles{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px) and (min-width:801px){.htiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.htiles .mode:last-child:nth-child(odd){grid-column:1/-1}}
+.hh-b .hardb{background:var(--card);border-color:color-mix(in srgb,var(--ink) 18%,var(--line))}
+.tag.pred{color:var(--c);border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.case{border-left:3px solid var(--c);background:var(--tint);padding:12px 16px;border-radius:0 12px 12px 0;font-size:16px;line-height:1.5}.case span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.lgsel{min-width:min(100%,260px)}.lgsel select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.wchain{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:w}
+.wchain li{position:relative;padding:0 0 18px 30px;counter-increment:w}
+.wchain li::before{content:counter(w);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;display:grid;place-items:center;background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.wchain li::after{content:"";position:absolute;left:10px;top:24px;bottom:2px;width:1px;background:var(--line)}
+.wchain li:last-child{padding-bottom:0}.wchain li:last-child::after{display:none}
+.wchain li.ok::before{background:var(--ok);border-color:var(--ok);color:var(--onc)}
+.wchain li.cur::before{background:var(--c);border-color:var(--c);color:var(--onc)}
+.wchain .wq{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.wchain li.ok b{font-weight:600;display:block}.wchain li.ok p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
+.wchain li.cur .opts{margin-top:8px}
+.wprin{border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:var(--tint);border-radius:14px;padding:14px 16px}.wprin span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:4px}.wprin b{font-weight:650}
+.mhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.mapbox{position:relative;width:100%;margin:4px 0}
+.medges{position:absolute;left:0;top:0;overflow:visible;color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.medges path{fill:none;stroke:currentColor;stroke-width:1.4}
+.medges path.inh{stroke:var(--bad);color:var(--bad)}.medges path.bk{stroke-dasharray:4 4}
+.mn{position:absolute;z-index:1;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:var(--card);font-size:13.5px;line-height:1.3;font-weight:550;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mn.hid{border-style:dashed;background:var(--panel);color:var(--mute);cursor:pointer;min-height:36px}
+.mn.hid.sel{border:2px solid var(--c);color:var(--ink);background:var(--tint)}
+.mn.okn{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg));color:var(--ink)}
+.mn.badn{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg));color:var(--ink);text-decoration:line-through}
+.mn small{display:block;font-size:12px;font-weight:600;color:var(--ok);text-decoration:none;margin-top:2px}.mn.badn small{text-decoration:none}
+.ml{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;line-height:1.2;color:var(--mute);background:var(--card);padding:1px 6px;border-radius:6px;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}.ml.inh{color:var(--bad)}
+.mbank{display:flex;flex-wrap:wrap;gap:8px}.mchip{min-height:38px;padding:6px 12px;font-size:14px;font-weight:550;border-radius:99px;border-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.mnote{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+.topic.atk strong .chip{margin-right:6px;font-size:11px;padding:2px 8px;vertical-align:1px}
+.topic.atk .tb{display:flex;gap:4px;align-items:center}.topic.atk .tb .pri{min-height:38px;padding:6px 14px}
+@media(max-width:600px){.mn{font-size:12px;padding:6px 6px;border-radius:10px}.ml{font-size:10.5px}}
+.medges marker path{fill:color-mix(in srgb,var(--ink) 45%,transparent)}.medges #mi path{fill:none;stroke:var(--bad)}
+
 </style>
 </head>
 <body>
@@ -411,14 +447,14 @@ function allCards(){
  return out}
 const cardsOf=k=>{const[s,sec]=String(k).split(':');return allCards().filter(c=>(s==='all'||c.s===s)&&(!sec||c.sec===sec))};
 const keyName=k=>{const[s,sec]=String(k).split(':');if(s==='all')return 'all subjects';const S=SN[s];const x=sec&&S.subs?S.subs.find(u=>u.id===sec):null;return S.name+(x?' · '+x.name:'')};
-async function loadFiles(){const all=[...ATLF,...SUMF,...CONTENT,...CLSF];let n=0;const bar=$('#lbar'),step=()=>{n++;const p=Math.round(10+90*n/all.length);if(bar){bar.firstChild.style.width=p+'%';bar.setAttribute('aria-valuenow',p)}const t=$('#lpct');if(t)t.textContent=p+'%';const g=$('#lbig');if(g)g.style.width=p+'%'};
+async function loadFiles(){const all=[...ATLF,...SUMF,...CONTENT,...CLSF,...LOGF];let n=0;const bar=$('#lbar'),step=()=>{n++;const p=Math.round(10+90*n/all.length);if(bar){bar.firstChild.style.width=p+'%';bar.setAttribute('aria-valuenow',p)}const t=$('#lpct');if(t)t.textContent=p+'%';const g=$('#lbig');if(g)g.style.width=p+'%'};
  const get=f=>fetch(f).then(r=>r.ok?r.json():null).catch(()=>null).then(a=>{step();return a});
- const [at,su,co,cl]=await Promise.all([Promise.all(ATLF.map(get)),Promise.all(SUMF.map(get)),Promise.all(CONTENT.map(get)),Promise.all(CLSF.map(get))]);
+ const [at,su,co,cl,lg]=await Promise.all([Promise.all(ATLF.map(get)),Promise.all(SUMF.map(get)),Promise.all(CONTENT.map(get)),Promise.all(CLSF.map(get)),Promise.all(LOGF.map(get))]);
  for(const a of cl)if(a&&typeof a==='object'){if(a.__figs&&typeof a.__figs==='object')for(const [k,f] of Object.entries(a.__figs))if(f&&typeof f.src==='string'&&/^(lp|cf)\/[\w.-]+\.jpg$/.test(f.src))CLSFIG[k]={src:f.src,cap:String(f.cap||''),w:+f.w||0,h:+f.h||0,...(typeof f.pack==='string'&&/^cf\/\w+-pack\.jpg$/.test(f.pack)&&f.len>0?{pack:f.pack,off:+f.off||0,len:+f.len}:{})};for(const [k,v] of Object.entries(a))if(k!=='__figs')if(v&&SN[v.s]&&Array.isArray(v.vals)&&Array.isArray(v.parts)&&Array.isArray(v.qa))CLASS[k]=v}
  for(const a of at)if(Array.isArray(a))ATLAS.push(...a.filter(x=>x&&SN[x.s]&&Array.isArray(x.spots)&&typeof x.img==='string'&&/^atlas\/[\w.-]+$/.test(x.img)));
  for(const a of su)if(a&&typeof a==='object')Object.assign(SUMS,a);
  for(const a of co)if(Array.isArray(a))files.push(...a.map(c=>({...c,id:safe(c.id),src:c.src||'bibliography'})).filter(valid));
- loaded=true;if(bar){bar.firstChild.style.width='100%';setTimeout(()=>bar.classList.add('done'),300)}render()}
+ loadLogic(lg);loaded=true;if(bar){bar.firstChild.style.width='100%';setTimeout(()=>bar.classList.add('done'),300)}render()}
 
 // ---- storage: localStorage always, db when available ----
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify({srs,stats,mine}))}catch(e){}}
@@ -553,7 +589,7 @@ const audCache={},packs={};function audUrl(id,part){const k=id+'-'+part,e=AUD&&A
 async function lsPlay(id,part,tok){const src=await audUrl(id,part);return new Promise(res=>{if(!ls||ls.tok!==tok||!lsEl||!src)return res();lsEl.src=src;lsEl.playbackRate=ls.rate;try{lsEl.preservesPitch=true}catch(e){}const done=()=>{lsEl.onended=lsEl.onerror=null;res()};lsEl.onended=done;lsEl.onerror=done;lsEl.play().catch(done)})}
 function listenCard(id,key){if(!('speechSynthesis' in window))return'';const n=cardsOf(key).filter(c=>c.src!=='sample').length;if(!n)return'';
  return `<a class="mode" href="#${id}-${sub||'toate'}-listen"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1v-5zM20 14h-3v6h2a1 1 0 0 0 1-1v-5z"/></svg></i><strong>Listen mode</strong><span>Hear questions, think, then hear the answer. Hands-free, in Romanian.</span><em>${n} cards →</em></a>`}
-function lsText(c){const q=c.q.replace(/\s+/g,' ');if(c.k==='flash')return{q,a:'Răspunsul: '+c.a+(c.e?' … '+c.e:'')};
+function lsText(c){const q=((c.case?c.case+' … ':'')+c.q).replace(/\s+/g,' ');if(c.k==='flash')return{q,a:'Răspunsul: '+c.a+(c.e?' … '+c.e:'')};
  const A=isCM(c)?c.a:[c.a];const cl=t=>String(t).trim().replace(/[.;:]+$/,'');return{q:q+' … '+c.o.map((o,i)=>L(i)+'… '+cl(o)+'.').join(' '),a:(A.length>1?'Răspunsurile corecte sunt '+A.map(i=>L(i)).join(', ').replace(/, ([^,]*)$/,' și $1')+'. ':'Răspunsul corect este '+L(A[0])+'. ')+A.map(i=>cl(c.o[i])).join('. ')+'.'+(c.e?' … '+c.e:'')}}
 try{speechSynthesis.addEventListener('voiceschanged',()=>{if(ls)drawListen()})}catch(e){}
 const vScore=x=>(/natural|neural|online/i.test(x.name)?50:0)+(/premium|enhanced|îmbunătățit|plus/i.test(x.name)?40:0)+(/google/i.test(x.name)?25:0)+(/microsoft/i.test(x.name)?10:0)+(x.localService?0:5);
@@ -649,12 +685,13 @@ function viewToday(){
  const dn=(stats.days[today()]||{}).n||0,left=t.due+Math.min(t.nw,20),hr=new Date().getHours(),DW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'],nd=new Date();
  return `<section class="band wrap"><div class="hhero"><div class="hh-t"><p class="hdate">${DW[nd.getDay()]}, ${nd.getDate()} ${MF[nd.getMonth()]}</p><h1>${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}</h1><p class="mute">${left?`${left} cards are waiting today. ${t.due?`${t.due} due for review, the rest new.`:'All of them are new.'}`:'Nothing left for today. A quiz still helps.'} ${streak()?`${streak()} day streak.`:''}</p></div>
  <div class="hh-p">${heroSlide(dn,left)}</div>
- <div class="hh-b btns"><button class="pri big" data-go="review" data-s="all">${left?`Start today's review · ${left}`:'Review again'}</button></div></div>
+ <div class="hh-b btns"><button class="pri big" data-go="review" data-s="all">${left?`Start today's review · ${left}`:'Review again'}</button><button class="big hardb" data-go="hard" data-s="all">One hard question</button></div></div>
  ${installBlock()}
  <div class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="hsq" type="search" placeholder="Search topics, questions, slides…" autocomplete="off" aria-label="Search"><div id="hsr"></div></div>
  <div class="htiles">
  <a class="mode" href="#plan" style="--tc:var(--physiology)">${ic('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>')}<strong>Study plan</strong><span>A topic for every day until the exams.</span><em>${(planData().items[today()]||[]).filter(x=>x.kind==='learn').length||'No'} new today →</em></a>
  <a class="mode" href="#mistakes" style="--tc:var(--bad)">${ic('<path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.1"/>')}<strong>Mistakes</strong><span>Every question you got wrong, with answers.</span><em>${still?still+' to fix':'Open'} →</em></a>
+ <a class="mode" href="#attack" style="--tc:var(--genetics)">${IC('<path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/>')}<strong>Weakest topics</strong><span>Ranked by your accuracy. Attack the worst one.</span><em>${(w=>w?esc(w.t.replace(/^Curs \d+\. /,'')).slice(0,28)+' →':'Open →')(weakTopics('all')[0])}</em></a>
  <a class="mode" href="#stats" style="--tc:var(--pharmacology)">${ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<strong>Stats</strong><span>Progress per topic and past mock exams.</span><em>Open →</em></a>
  <button class="mode" data-go="exam" data-s="all" style="--tc:var(--histology)">${ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>')}<strong>Mixed mock exam</strong><span>30 timed questions from every subject.</span><em>Start →</em></button>
  </div>
@@ -679,7 +716,7 @@ function viewSubject(id){
  <button class="mode go" data-go="review" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></i><strong>Daily review</strong><span>${examOf(key)?`Due cards plus today's new ones, paced to cover everything before ${esc(examOf(key).name)}.`:'Spaced repetition of due cards plus up to 15 new ones.'}</span><em>${k.due+Math.min(k.nw,newLim(key))} cards →</em></button>
  <button class="mode" data-go="quiz" data-s="${key}"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.3-1.2 1-1.2 1.8v.6M12 17.6v.1"/><circle cx="12" cy="12" r="9.5"/></svg></i><strong>Quick quiz</strong><span>10 questions, weakest first, explanation after each.</span><em>${Math.min(10,k.cs.length)} questions →</em></button>
  <button class="mode" data-go="exam" data-s="${key}" ${mcq?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></i><strong>Mock exam</strong><span>${key.includes(':')&&ncm>=10?'30 questions like the real exam: 90% complement multiplu, 10% complement simplu, 75 s each.':'Up to 30 timed questions, 75 s each, results at the end.'}</span><em>${Math.min(30,mcq)} questions →</em></button>
- <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${atlasCard(id,key)}${recallCard(id,key)}${simCard(id,key)}${classCard(id)}${listenCard(id,key)}${sheetsCard(id,key)}</div>
+ <button class="mode" data-go="weak" data-s="${key}" ${k.wk?'':'disabled'}><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></i><strong>Weak spots</strong><span>Only the cards you missed or found hard.</span><em>${k.wk} cards →</em></button>${attackCard(id,key)}${predCard(id,key)}${whyCard(id,key)}${mapsCard(id,key)}${atlasCard(id,key)}${recallCard(id,key)}${simCard(id,key)}${classCard(id)}${listenCard(id,key)}${sheetsCard(id,key)}</div>
  <div class="sec"><div class="sech"><h2>Topics</h2><span class="mute small">${Object.keys(topics).length} topics · ${k.cs.length} cards</span></div><div class="list">${Object.entries(topics).sort().map(([t,cs])=>{const m=pct(cs.reduce((a,c)=>a+mastery(c),0),cs.length);const sm=(sub&&sub!=='toate'?[sub]:['lp','curs']).map(x=>SUMS[x+'|'+t]).filter(Boolean),op=openSum===t&&sm.length;
  return `<div class="topic"><strong>${esc(t)}</strong><div class="bar"><i style="width:${m}%"></i></div><span class="n">${m}% · ${cs.length} cards</span><span class="tb">${sm.length?`<button class="ghost${op?' on':''}" data-sum="${esc(t)}" aria-expanded="${!!op}">${op?'Hide':'Summary'}</button>`:''}<button class="ghost" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz →</button></span></div>${op?`<div class="sum">${sm.map(fmtSum).join('<hr>')}<div class="btns"><button class="pri" data-go="quiz" data-s="${key}" data-t="${esc(t)}">Quiz this topic</button><button class="ghost" data-sum="${esc(t)}">Close</button></div></div>`:''}`}).join('')||'<p class="mute" style="padding:16px 18px;margin:0">No cards yet.</p>'}</div></div>
  <details class="fold" style="margin-top:40px"><summary>Generate questions from your notes<span>Paste text, Claude writes the questions</span></summary><div class="in">
@@ -702,7 +739,7 @@ const missN=c=>{const x=srs[c.id];return x?(x.miss||x.lapses||0):0},stillW=c=>{c
 let mb={f:'still',s:'all'};const mbF=c=>mb.f==='still'?stillW(c):missN(c)>0;
 function mbItem(c){const x=srs[c.id]||{},n=missN(c),tag=`<span class="rvs">${stillW(c)?'still wrong':'now right'} · missed ${n}×</span>`;
  let body;if(isChoice(c)){const A=isCM(c)?c.a:[c.a];body=`<ul class="rvo">${c.o.map((o,i)=>`<li class="${A.includes(i)?'c':''}"><b>${L(i)}</b><span>${esc(o)}</span><em>${A.includes(i)?'✓':''}</em></li>`).join('')}</ul>`}else body=`<p style="margin:8px 0 0">${esc(c.a)}</p>`;
- return `<div class="miss rv ${stillW(c)?'b':''}"><div class="rvh"><span class="rvn">${isCM(c)?'CM':c.k==='mcq'?'CS':'F'}</span><strong>${esc(c.q)}</strong>${tag}</div>${body}${c.e?`<p class="mute small" style="margin:8px 0 0">${esc(c.e)}</p>`:''}</div>`}
+ return `<div class="miss rv ${stillW(c)?'b':''}"><div class="rvh"><span class="rvn">${isCM(c)?'CM':c.k==='mcq'?'CS':'F'}</span><strong>${c.case?`<span class="mute">${esc(c.case)}</span><br>`:''}${esc(c.q)}</strong>${tag}</div>${body}${c.e?`<p class="mute small" style="margin:8px 0 0">${esc(c.e)}</p>`:''}</div>`}
 function viewMistakes(){
  const all=cardsOf('all').filter(c=>missN(c)>0),sel=all.filter(c=>(mb.s==='all'||c.s===mb.s)&&mbF(c)),still=all.filter(stillW).length,G={};
  for(const c of sel){const g=SN[c.s].name+(c.sec?' · '+(c.sec==='lp'?'Lucrare practică':'Curs'):'');((G[g]||(G[g]={}))[c.t]||(G[g][c.t]=[])).push(c)}
@@ -814,10 +851,10 @@ function atlasAnswer(ok,x,y,pick,hit){const a=atl.list[atl.i];atl.ans={ok,x,y,pi
 function atlasNext(){atl.k++;atl.ans=null;mkOpts();drawAtlas()}
 function render(){if(!loaded){nav();return}if(atl){drawAtlas();return}if(rc){drawRecall();return}
  if(ses){nav();return}
- nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():route==='plan'?viewPlan():pg==='class'?viewClass(route):pg==='sheets'?viewSheets(route,curKey()):pg==='listen'?viewListen(route,curKey()):pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
- if(SN[route]&&!pg)lib(curKey());if(pg==='listen')drawListen();document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':route==='plan'?'Study plan · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
+ nav();$('#view').innerHTML=route==='today'?viewToday():route==='stats'?viewStats():route==='mistakes'?viewMistakes():route==='plan'?viewPlan():route==='attack'?viewAttack():pg==='class'?viewClass(route):pg==='why'?viewWhy(route,curKey()):pg==='maps'?viewMaps(route,curKey()):pg==='sheets'?viewSheets(route,curKey()):pg==='listen'?viewListen(route,curKey()):pg==='atlas'?viewAtlasHome(route,curKey()):pg==='recall'?viewRecall(route,curKey()):pg==='sim'?viewSim(route,curKey()):viewSubject(route);
+ if(SN[route]&&!pg)lib(curKey());if(pg==='listen')drawListen();if(pg==='maps')drawMap();document.title=!SN[route]?(route==='stats'?'Stats · PhysioLike':route==='mistakes'?'Mistakes · PhysioLike':route==='plan'?'Study plan · PhysioLike':route==='attack'?'Weakest topics · PhysioLike':'PhysioLike'):(apage?'Slide atlas · ':'')+keyName(curKey())+' · PhysioLike'}
 function curKey(){const S=SN[route];return S&&S.subs&&sub&&sub!=='toate'?route+':'+sub:route}
-function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'||r==='plan'?r:'today';openSum=null;atl=null;lsStop();ls=null;pg=SN[route]&&['atlas','recall','sim','sheets','listen','class'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
+function onHash(){const h=location.hash.slice(1),[r,u,x]=h.split('-');route=SN[r]?r:r==='stats'||r==='mistakes'||r==='plan'||r==='attack'?r:'today';wy=null;mp=null;openSum=null;atl=null;lsStop();ls=null;pg=SN[route]&&['atlas','recall','sim','sheets','listen','class','why','maps'].includes(x)?x:null;apage=pg==='atlas';rc=null;const S=SN[route];sub=S&&S.subs?(S.subs.some(x=>x.id===u)?u:S.subs[0].id):null;if(ses&&!confirmLeave())return;ses=null;render();scrollTo(0,0)}
 function confirmLeave(){return true}
 
 // ---- sessions ----
@@ -829,12 +866,15 @@ function start(mode,s,topic){
  else if(mode==='exam'){const cm=cs.filter(isCM),sm=cs.filter(c=>c.k==='mcq');const N=simOpt?simOpt.n:30;if(String(s).includes(':')&&cm.length>=10){const ns=Math.min(sm.length,Math.round(N/10));list=shuffle([...shuffle(cm).slice(0,N-ns),...shuffle(sm).slice(0,ns)])}else list=shuffle(cs.filter(isChoice)).slice(0,N)}
  else if(mode==='weak')list=shuffle(cs.filter(weak)).slice(0,20);
  else if(mode==='mist')list=shuffle(cs.filter(mbF)).slice(0,20);
+ else if(mode==='pred')list=cs.filter(c=>c.x==='pred').map(c=>[c,mastery(c)+Math.random()*.35]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]).slice(0,10);
+ else if(mode==='hard'){const h=hardPick(cs);list=h?[h]:[]}
+ else if(mode==='attack')list=attackList(cs);
  if(s==='all'&&mode!=='exam')list=shuffle(list);
  if(!list.length){toast(mode==='review'?'Nothing due. Try a quick quiz or come back tomorrow.':'No cards for this yet.');return}
  ses={mode,s,c:s==='all'?'all':String(s).split(':')[0],list,i:0,res:[],phase:'q',pick:null,anim:true,t0:Date.now(),lim:mode==='exam'?(simOpt?simOpt.m*6e4:list.length*75e3):0,sim:mode==='exam'&&simOpt?{...simOpt}:null};simOpt=null;
  if(ses.lim){ses.tick=setInterval(()=>{const el=$('#tm');if(!el)return;const left=ses.lim-(Date.now()-ses.t0);if(left<=0){finishExam();return}el.textContent=Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0')},500)}
  draw();scrollTo(0,0)}
-const MODES={review:'Daily review',quiz:'Quick quiz',exam:'Mock exam',weak:'Weak spots',mist:'Mistakes'};
+const MODES={review:'Daily review',quiz:'Quick quiz',exam:'Mock exam',weak:'Weak spots',mist:'Mistakes',pred:'Predict the effect',hard:'One hard question',attack:'Topic attack'};
 function draw(){
  nav();const c=ses.list[ses.i],st=srs[c.id]||{},ex=ses.mode==='exam',A=ses.phase==='a';
  document.documentElement.style.setProperty('--c',`var(--${c.s})`);
@@ -843,13 +883,13 @@ function draw(){
   body=`${cm&&!A?'<p class="ask" style="margin:0">Complement multiplu · choose every correct answer (1 to 4)</p>':''}<div class="opts${cm?' cm':''}">${c.o.map((o,i)=>`<button class="opt ${A?(cor(i)&&has(i)?'right':cor(i)?'missed':has(i)?'wrong':''):has(i)?'sel':''}" data-pick="${i}" ${A?'disabled':''} ${cm?`aria-pressed="${has(i)}"`:''}><b>${L(i)}</b><span>${esc(o)}</span>${A&&cm&&cor(i)&&!has(i)?'<em>missed</em>':''}</button>`).join('')}</div>`;
   if(!A)body+=ex?`<div class="btns"><button class="pri" data-ex ${picked()?'':'disabled'}>Next question</button><button data-ex="skip">Skip</button></div>`
    :`<div><p class="ask">How sure are you?</p><div class="btns"><button class="pri" data-conf="3" ${picked()?'':'disabled'}>Sure</button><button data-conf="2" ${picked()?'':'disabled'}>Unsure</button><button data-conf="1" ${picked()?'':'disabled'}>Guessing</button></div></div>`;
-  else{const pts=ptsOf(c,ses.pick),ok=pts===maxOf(c);body+=`<div class="verdict ${ok?'ok':'no'}">${cm?`${ok?'✓ ':''}${pts} / 5 points`:ok?'✓ Correct':'✕ Not quite'}</div>${cm?`<p class="mute small" style="margin:-10px 0 0">Correct answers: ${c.a.map(L).join(', ')}. One point per option: for each correct one you chose and each wrong one you left out.</p>`:''}${c.e?`<div class="ans">${esc(c.e)}</div>`:''}${aiBox(c)}<div class="btns"><button class="pri" data-next>Next (Enter)</button></div><p class="mute small" style="margin:0">Comes back in ${fmtIvl(srs[c.id])}.</p>`}
+  else{const pts=ptsOf(c,ses.pick),ok=pts===maxOf(c);body+=`<div class="verdict ${ok?'ok':'no'}">${cm?`${ok?'✓ ':''}${pts} / 5 points`:ok?'✓ Correct':'✕ Not quite'}</div>${cm?`<p class="mute small" style="margin:-10px 0 0">Correct answers: ${c.a.map(L).join(', ')}. One point per option: for each correct one you chose and each wrong one you left out.</p>`:''}${c.e?`<div class="ans">${esc(c.e)}</div>`:''}${aiBox(c)}<div class="btns">${ses.mode==='hard'?`<button class="pri" data-go="hard" data-s="${esc(ses.s)}">Another hard one (Enter)</button><button data-quit>Done</button>`:'<button class="pri" data-next>Next (Enter)</button>'}</div><p class="mute small" style="margin:0">Comes back in ${fmtIvl(srs[c.id])}.</p>`}
  }else{
   if(!A)body=`<p class="mute" style="margin:0">Say or write the answer from memory first, then check.</p><div class="btns"><button class="pri" data-show>Show answer (Space)</button></div>`;
   else{const pv=[1,2,3,4].map(g=>fmtIvl(next(st,g)));
    body=`<div class="ans">${esc(c.a)}</div>${c.e?`<p class="mute">${esc(c.e)}</p>`:''}${aiBox(c)}<div><p class="ask">How well did you recall it?</p><div class="grade">${['Again','Hard','Good','Easy'].map((g,i)=>`<button data-grade="${i+1}" class="${i===2?'pri':''}">${g}<small>${pv[i]} · ${i+1}</small></button>`).join('')}</div></div>`}}
  $('#view').innerHTML=`<div id="ses"><div class="sbar"><button class="ghost" data-quit>← Stop</button><strong>${(ses.sim?'Exam simulation':MODES[ses.mode])}${' · '+esc(keyName(ses.s))}</strong><div class="bar"><i style="width:${pct(ses.i,ses.list.length)}%"></i></div><span class="count">${ses.i+1} / ${ses.list.length}</span>${ex?'<span class="timer" id="tm"></span>':''}</div>
- <article class="card${ses.anim?' enter':''}"><div><span class="chip">${esc(SN[c.s].name)} · ${esc(c.t)}</span>${c.src==='sample'?' <span class="tag">sample</span>':''}</div><div class="q">${esc(c.q)}</div>${body}</article></div>`;ses.anim=false}
+ <article class="card${ses.anim?' enter':''}"><div><span class="chip">${esc(SN[c.s].name)} · ${esc(c.t)}</span>${c.src==='sample'?' <span class="tag">sample</span>':''}${c.x==='pred'?' <span class="tag pred">predict</span>':''}</div>${c.case?`<div class="case"><span>Case</span>${esc(c.case)}</div>`:''}<div class="q">${esc(c.q)}</div>${body}</article></div>`;ses.anim=false}
 function aiBox(c){return sample?`<div><button class="ghost" data-ai>✦ Explain this more deeply</button><div class="ai hide" id="ai"></div></div>`:''}
 async function explain(){
  const c=ses.list[ses.i],box=$('#ai');box.classList.remove('hide');box.textContent='Thinking…';$('[data-ai]').disabled=true;
@@ -859,10 +899,10 @@ async function explain(){
 function answer(conf){const c=ses.list[ses.i],pts=ptsOf(c,ses.pick),ok=pts===maxOf(c);grade(c,ok?(conf===3?3:2):1,ok);ses.res.push({c,ok,pick:ses.pick,pts});ses.phase='a';draw()}
 function advance(){ses.i++;ses.phase='q';ses.pick=null;ses.anim=true;if(ses.i>=ses.list.length)summary();else{draw();scrollTo(0,0)}}
 function finishExam(){clearInterval(ses.tick);for(let i=ses.res.length;i<ses.list.length;i++)ses.res.push({c:ses.list[i],ok:false,pick:null,pts:0});for(const r of ses.res)grade(r.c,r.ok?3:1,r.ok);summary()}
-function revItem(x,i){const c=x.c;if(!isChoice(c))return `<div class="miss rv ${x.ok?'':'b'}"><div class="rvh"><span class="rvn">${i+1}</span><strong>${esc(c.q)}</strong><span class="rvs">${x.ok?'✓':'✕'}</span></div><p style="margin:8px 0 0">${esc(c.a)}</p></div>`;
+function revItem(x,i){const c=x.c;if(!isChoice(c))return `<div class="miss rv ${x.ok?'':'b'}"><div class="rvh"><span class="rvn">${i+1}</span><strong>${c.case?`<span class="mute">${esc(c.case)}</span><br>`:''}${esc(c.q)}</strong><span class="rvs">${x.ok?'✓':'✕'}</span></div><p style="margin:8px 0 0">${esc(c.a)}</p></div>`;
  const cm=isCM(c),cor=j=>cm?c.a.includes(j):c.a===j,pk=j=>cm?(x.pick||[]).includes(j):x.pick===j,none=x.pick==null||(cm&&!x.pick.length);
  const st=cm?(none?'0 / 5 · not answered':`${x.pts??0} / 5`):(none?'✕ not answered':x.ok?'✓ correct':'✕ wrong');
- return `<div class="miss rv ${x.ok?'':'b'}"><div class="rvh"><span class="rvn">${i+1}</span><strong>${esc(c.q)}</strong><span class="rvs">${st}</span></div><ul class="rvo">${c.o.map((o,j)=>{const a=cor(j),y=pk(j),k=a&&y?'c':!a&&y?'w':a?'m':'';return `<li class="${k}"><b>${L(j)}</b><span>${esc(o)}</span><em>${k==='c'?'your answer ✓':k==='w'?'your answer ✕':k==='m'?(cm?'missed':'correct'):''}</em></li>`}).join('')}</ul>${c.e?`<p class="mute small" style="margin:8px 0 0">${esc(c.e)}</p>`:''}</div>`}
+ return `<div class="miss rv ${x.ok?'':'b'}"><div class="rvh"><span class="rvn">${i+1}</span><strong>${c.case?`<span class="mute">${esc(c.case)}</span><br>`:''}${esc(c.q)}</strong><span class="rvs">${st}</span></div><ul class="rvo">${c.o.map((o,j)=>{const a=cor(j),y=pk(j),k=a&&y?'c':!a&&y?'w':a?'m':'';return `<li class="${k}"><b>${L(j)}</b><span>${esc(o)}</span><em>${k==='c'?'your answer ✓':k==='w'?'your answer ✕':k==='m'?(cm?'missed':'correct'):''}</em></li>`}).join('')}</ul>${c.e?`<p class="mute small" style="margin:8px 0 0">${esc(c.e)}</p>`:''}</div>`}
 function summary(){
  clearInterval(ses.tick);const r=ses.res,ok=r.filter(x=>x.ok).length,by={};
  for(const x of r){const k=x.c.t;(by[k]||(by[k]={n:0,ok:0})).n++;if(x.ok)by[k].ok++}
@@ -961,7 +1001,119 @@ document.addEventListener('keydown',e=>{
  if(!ses||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const c=ses.list[ses.i];if(!c)return;const n=+e.key;
  if(isChoice(c)&&ses.phase==='q'&&n>=1&&n<=c.o.length)togglePick(n-1);
  else if(c.k==='flash'&&ses.phase==='a'&&n>=1&&n<=4)$(`[data-grade="${n}"]`)?.click();
- else if(e.key==='Enter'||e.key===' '){const b=$('[data-next]')||$('[data-show]')||$('[data-conf="3"]:not(:disabled)')||$('[data-ex]:not(:disabled)');if(b){e.preventDefault();b.click()}}});
+ else if(e.key==='Enter'||e.key===' '){const b=$('[data-next]')||$('[data-go="hard"]')||$('[data-show]')||$('[data-conf="3"]:not(:disabled)')||$('[data-ex]:not(:disabled)');if(b){e.preventDefault();b.click()}}});
+// ---- logic modes: predict the effect, why chains, concept maps, weak-topic attack, one hard question ----
+const LOGF=['logic-physiology.json','logic-pharmacology.json','logic-histology.json','logic-genetics.json'];let WHY=[],MAPS=[],wy=null,mp=null,lgPend=null;
+const IC=d=>`<i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
+function validWhy(w){return w&&SN[w.s]&&typeof w.id==='string'&&typeof w.q==='string'&&Array.isArray(w.steps)&&w.steps.length&&w.steps.every(x=>x&&typeof x.q==='string'&&Array.isArray(x.o)&&x.o.length>=2&&Number.isInteger(x.a)&&x.a>=0&&x.a<x.o.length)}
+function validMap(m){return m&&SN[m.s]&&typeof m.id==='string'&&Array.isArray(m.e)&&m.e.length&&m.e.every(x=>Array.isArray(x)&&x.length>=2&&typeof x[0]==='string'&&typeof x[1]==='string')}
+function loadLogic(arr){for(const a of arr)if(a&&typeof a==='object'){if(Array.isArray(a.cards))files.push(...a.cards.map(c=>({...c,id:safe(c.id),src:c.src||'bibliography'})).filter(valid));if(Array.isArray(a.why))WHY.push(...a.why.filter(validWhy));if(Array.isArray(a.maps))MAPS.push(...a.maps.filter(validMap))}}
+const inKey=(x,key)=>{const[s,sec]=String(key).split(':');return(s==='all'||x.s===s)&&(!sec||x.sec===sec)};
+const whyOf=key=>WHY.filter(w=>inKey(w,key)),mapsOf=key=>MAPS.filter(m=>inKey(m,key)),predOf=key=>cardsOf(key).filter(c=>c.x==='pred');
+const secTag=x=>!sub||sub==='toate'?(x.sec==='lp'?'LP · ':x.sec==='curs'?'Curs · ':''):'';
+const lgHref=(id,p)=>`#${id}-${sub||'toate'}-${p}`;
+
+// one hard question
+function hardScore(c){const s=srs[c.id];let v=Math.random()*1.2+(isCM(c)?1:0)+(c.x==='pred'?1.5:0);if(!s)return v+.8;if(s.ivl>=21||(s.last&&Date.now()-s.last<36e5))return -9;return v+(s.miss||0)*1.5+(s.lapses||0)+Math.max(0,2.5-(s.ease||2.5))*3+(s.ok===false?2:0)}
+function hardPick(cs){const L=cs.filter(c=>isChoice(c)&&c.src!=='sample');if(!L.length)return null;return L.map(c=>[c,hardScore(c)]).sort((a,b)=>b[1]-a[1])[0][0]}
+
+// weak-topic attack
+function topicRank(key){const T={};for(const c of cardsOf(key)){if(c.src==='sample')continue;const k=c.s+':'+(c.sec||'')+'|'+c.t;(T[k]||(T[k]={k,s:c.s,sec:c.sec||'',t:c.t,cs:[]})).cs.push(c)}
+ return Object.values(T).map(x=>{const st=(stats.topics||{})[x.k]||{n:0,ok:0};return{...x,n:st.n,ok:st.ok,sc:(st.ok+1)/(st.n+2),m:pct(x.cs.reduce((a,c)=>a+mastery(c),0),x.cs.length)}})}
+const weakTopics=(key,min=3)=>topicRank(key).filter(x=>x.n>=min).sort((a,b)=>a.sc-b.sc||a.m-b.m);
+function attackList(cs){cs=cs.filter(c=>c.src!=='sample');const sc=c=>{const s=srs[c.id];return(s&&s.ok===false?-3:0)+(weak(c)?-2:0)+(c.x==='pred'?-1:0)+(isCM(c)?-.5:0)+mastery(c)*2+Math.random()};return cs.map(c=>[c,sc(c)]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(x=>x[0])}
+function attackCard(id,key){const w=weakTopics(key)[0];
+ return `<button class="mode" ${w?`data-go="attack" data-s="${esc(w.s+':'+w.sec)}" data-t="${esc(w.t)}"`:'disabled'}>${IC('<path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/>')}<strong>Attack weakest topic</strong><span>${w?`Your lowest accuracy is <b>${esc(w.t)}</b> (${pct(w.ok,w.n)}%). 12 questions on it, missed ones first.`:'Unlocks once you have answered 3 questions in a topic. It then drills the topic you score worst on.'}</span><em>${w?'Attack →':'Locked'}</em></button>`}
+function viewAttack(){const R=topicRank('all'),W=R.filter(x=>x.n>=3).sort((a,b)=>a.sc-b.sc||a.m-b.m),U=R.filter(x=>x.n<3);
+ const row=x=>{const wk=x.s+':'+x.sec,hasW=WHY.some(w=>w.s===x.s&&w.sec===x.sec&&w.t===x.t),hasM=MAPS.some(m=>m.s===x.s&&m.sec===x.sec&&m.t===x.t);return `<div class="topic atk" style="--c:var(--${x.s})"><strong><span class="chip">${esc(SN[x.s].name)}${x.sec?' · '+(x.sec==='lp'?'LP':'Curs'):''}</span> ${esc(x.t)}</strong><div class="bar"><i style="width:${pct(x.ok,x.n)}%"></i></div><span class="n">${pct(x.ok,x.n)}% of ${x.n}</span><span class="tb">${hasM?`<button class="ghost" data-lgo="maps" data-k="${esc(wk)}" data-t="${esc(x.t)}">Map</button>`:''}${hasW?`<button class="ghost" data-lgo="why" data-k="${esc(wk)}" data-t="${esc(x.t)}">Why?</button>`:''}<button class="pri" data-go="attack" data-s="${esc(wk)}" data-t="${esc(x.t)}">Attack →</button></span></div>`};
+ return `<section class="band wrap"><a class="ghost back" href="#today">← Today</a><div class="ahead"><div><h1>Weakest topics</h1><p class="mute" style="margin:0;max-width:62ch">Topics ranked by your accuracy, worst first. Fix the worst one and your score rises fastest. A topic is ranked once you have answered 3 questions in it.</p></div></div>
+ ${W.length?`<div class="list" style="margin-top:18px">${W.slice(0,10).map(row).join('')}</div>`:'<div class="box" style="margin-top:18px"><p style="margin:0">Nothing ranked yet. Answer a few questions first, for example with <b>One hard question</b> or a quick quiz, and your weakest topics show up here.</p><div class="btns" style="margin-top:12px"><button class="pri" data-go="hard" data-s="all">One hard question</button></div></div>'}
+ ${U.length?`<h2 style="margin:32px 0 10px">Not tested yet · ${U.length}</h2><p class="mute small" style="margin:0 0 12px">You have no accuracy data on these yet. A quick quiz on each puts them on the ranking.</p><div class="list">${U.sort((a,b)=>a.s.localeCompare(b.s)||a.t.localeCompare(b.t,'ro',{numeric:true})).slice(0,40).map(x=>`<div class="topic atk" style="--c:var(--${x.s})"><strong><span class="chip">${esc(SN[x.s].name)}${x.sec?' · '+(x.sec==='lp'?'LP':'Curs'):''}</span> ${esc(x.t)}</strong><div class="bar"><i style="width:${x.m}%"></i></div><span class="n">${x.n?x.n+' answered':'untouched'}</span><span class="tb"><button class="ghost" data-go="quiz" data-s="${esc(x.s+':'+x.sec)}" data-t="${esc(x.t)}">Quiz →</button></span></div>`).join('')}</div>`:''}</section>`}
+
+// predict the effect
+function predCard(id,key){const n=predOf(key).length;if(!n)return'';
+ return `<button class="mode" data-go="pred" data-s="${esc(key)}">${IC('<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>')}<strong>Predict the effect</strong><span>A case changes one thing. You work out what happens next, from the mechanism.</span><em>${n} cases →</em></button>`}
+
+// why chains
+function whyCard(id,key){const n=whyOf(key).length;if(!n)return'';
+ return `<a class="mode" href="${lgHref(id,'why')}">${IC('<path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.3-1.2 1-1.2 1.8v.6M12 17.6v.1"/><path d="M4 4h4M4 20h4M16 4h4M16 20h4"/>')}<strong>Why? chains</strong><span>Keep asking why until you hit the first principle. Fewer facts to memorise.</span><em>${n} chains →</em></a>`}
+function startWhy(key,t){const L=whyOf(key).filter(w=>!t||w.t===t),sc=w=>{const s=srs[w.id];return(s?(s.ok===false?-1:mastery(w)):-.5)+Math.random()*.6};wy={key,t:t||'',list:L.map(w=>[w,sc(w)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),i:0,step:0,wrong:[],done:false,logged:false,tot:{n:0,perfect:0}}}
+function viewWhy(id,key){if(!wy||wy.key!==key){startWhy(key,lgPend);lgPend=null}
+ const T=[...new Set(whyOf(key).map(w=>w.t))];
+ return `<section class="band wrap lgw"><a class="ghost back" href="#${id}-${sub||'toate'}">← ${esc(keyName(key))}</a><div class="ahead"><div><h1>Why? chains</h1><p class="mute" style="margin:0;max-width:62ch">Each fact hangs on a chain of causes. Pick the right reason at every step until you reach the first principle. A wrong pick doesn't end the chain, it only costs the perfect score.</p></div>${T.length>1?`<label class="lgsel">Topic<select id="wyt"><option value="">All topics · ${whyOf(key).length}</option>${T.map(t=>`<option ${t===wy.t?'selected':''} value="${esc(t)}">${esc(t)} · ${whyOf(key).filter(w=>w.t===t).length}</option>`).join('')}</select></label>`:''}</div><div id="wyb">${whyBody()}</div></section>`}
+function whyBody(){const w=wy.list[wy.i];if(!w)return `<div class="card"><div class="q">${wy.list.length?'Done with this set.':'No chains here yet.'}</div>${wy.tot.n?`<p class="mute" style="margin:0">${wy.tot.perfect} of ${wy.tot.n} chains perfect.</p>`:''}<div class="btns"><button class="pri" data-wyre>Go again</button></div></div>`;
+ const S=w.steps,done=wy.step>=S.length,mis=wy.wrong.reduce((a,x)=>a+(x?x.length:0),0);
+ let ch=S.slice(0,wy.step).map((x,j)=>`<li class="ok"><span class="wq">${esc(x.q)}</span><b>${esc(x.o[x.a])}</b>${x.e?`<p>${esc(x.e)}</p>`:''}</li>`).join('');
+ if(!done){const x=S[wy.step],W=wy.wrong[wy.step]||[];ch+=`<li class="cur"><span class="wq">${esc(x.q)}</span><div class="opts">${x.o.map((o,j)=>`<button class="opt ${W.includes(j)?'wrong':''}" data-wp="${j}" ${W.includes(j)?'disabled':''}><b>${L(j)}</b><span>${esc(o)}</span></button>`).join('')}</div></li>`}
+ return `<article class="card enter wcard" style="--c:var(--${w.s})"><div><span class="chip">${esc(secTag(w))}${esc(w.t)}</span> <span class="mute small">Chain ${wy.i+1} of ${wy.list.length}</span></div><div class="q">${esc(w.q)}</div><ol class="wchain">${ch}</ol>
+ ${done?`<div class="wprin"><span>First principle</span><b>${esc(w.p||S[S.length-1].o[S[S.length-1].a])}</b></div><div class="verdict ${mis?'no':'ok'}">${mis?`Chain complete · ${mis} wrong pick${mis>1?'s':''}`:'✓ Perfect chain'}</div><div class="btns"><button class="pri" data-wyn>Next chain (Enter)</button></div>`:`<p class="mute small" style="margin:0">Step ${wy.step+1} of ${S.length}</p>`}</article>`}
+function drawWhy(){const el=$('#wyb');if(el)el.innerHTML=whyBody()}
+function whyPick(j){const w=wy.list[wy.i];if(!w||wy.step>=w.steps.length)return;const x=w.steps[wy.step];if(j===x.a){wy.step++;if(wy.step>=w.steps.length&&!wy.logged){const mis=wy.wrong.reduce((a,y)=>a+(y?y.length:0),0);grade(w,mis?1:3,!mis);wy.logged=true;wy.tot.n++;if(!mis)wy.tot.perfect++}}else(wy.wrong[wy.step]||(wy.wrong[wy.step]=[])).push(j);drawWhy()}
+function whyNext(){wy.i++;wy.step=0;wy.wrong=[];wy.logged=false;drawWhy();const el=$('#wyb');if(el)el.scrollIntoView({block:'start',behavior:'smooth'})}
+
+// concept maps
+function mapsCard(id,key){const n=mapsOf(key).length;if(!n)return'';
+ return `<a class="mode" href="${lgHref(id,'maps')}">${IC('<circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.8 7.2 6.7 15.8M13.2 7.2l4.1 8.6M8 18h8"/>')}<strong>Concept maps</strong><span>Each topic as a cause-and-effect map. Explore it, then fill in the blanks.</span><em>${n} maps →</em></a>`}
+function viewMaps(id,key){const L=mapsOf(key);if(!mp||mp.key!==key){let i=0;if(lgPend){i=Math.max(0,L.findIndex(m=>m.t===lgPend));lgPend=null}mp={key,i,mode:'see'}}
+ return `<section class="band wrap lgm"><a class="ghost back" href="#${id}-${sub||'toate'}">← ${esc(keyName(key))}</a><div class="ahead"><div><h1>Concept maps</h1><p class="mute" style="margin:0;max-width:62ch">Every arrow is a cause. Read the map top to bottom, then switch to <b>Fill the gaps</b> and rebuild it from logic.</p></div></div>
+ ${L.length?`<div class="cchips" role="tablist">${L.map((m,i)=>`<button class="cchip${i===mp.i?' on':''}" data-mpi="${i}" role="tab" aria-selected="${i===mp.i}"><b>${i+1}</b>${esc(secTag(m)+(m.h||m.t))}</button>`).join('')}</div><div id="mpb"></div>`:'<p class="mute">No maps here yet.</p>'}</section>`}
+function mapGraph(m,W=900){const N=[],ix={},E=[];const add=n=>{if(!(n in ix)){ix[n]=N.length;N.push(n)}return ix[n]};for(const e of m.e)E.push({a:add(e[0]),b:add(e[1]),l:e[2]||'',inh:/^(–|-|−|⊣)|inhib|scade|blochea|↓/i.test(e[2]||'')});
+ const out=N.map(()=>[]);E.forEach((e,k)=>out[e.a].push(k));const st=N.map(()=>0);const dfs=v=>{st[v]=1;for(const k of out[v]){const e=E[k];if(st[e.b]===1)e.back=true;else if(!st[e.b])dfs(e.b)}st[v]=2};
+ const indeg=N.map((_,v)=>E.filter(e=>e.b===v).length);N.forEach((_,v)=>{if(!st[v]&&!indeg[v])dfs(v)});N.forEach((_,v)=>{if(!st[v])dfs(v)});
+ const lay=N.map(()=>0);for(let it=0;it<N.length;it++)for(const e of E)if(!e.back&&lay[e.b]<lay[e.a]+1)lay[e.b]=lay[e.a]+1;
+ const fwd=E.filter(e=>!e.back);for(let it=0;it<3;it++)N.forEach((_,v)=>{if(fwd.some(e=>e.b===v))return;const ch=fwd.filter(e=>e.a===v).map(e=>lay[e.b]);if(ch.length)lay[v]=Math.max(lay[v],Math.min(...ch)-1)});
+ const L0=[];N.forEach((_,v)=>(L0[lay[v]]||(L0[lay[v]]=[])).push(v));const Ls=L0.filter(Boolean);Ls.forEach((r,i)=>r.forEach(v=>lay[v]=i));
+ const pos=N.map(()=>0),setPos=()=>Ls.forEach(r=>r.forEach((v,j)=>pos[v]=(j+.5)/r.length));setPos();
+ const bc=(v,dir)=>{const P=fwd.filter(e=>dir?e.b===v:e.a===v).map(e=>pos[dir?e.a:e.b]);return P.length?P.reduce((a,b)=>a+b,0)/P.length:pos[v]};
+ for(let p=0;p<4;p++){Ls.forEach((r,li)=>{if(li)r.sort((x,y)=>bc(x,1)-bc(y,1))});setPos();Ls.forEach((r,li)=>{if(li<Ls.length-1&&!r.some(v=>fwd.some(e=>e.b===v)))r.sort((x,y)=>bc(x,0)-bc(y,0))});setPos()}
+ const mx=W<520?3:W<860?4:5,R=[],row=[],wt=N.map(()=>1);Ls.forEach(r=>{const k=Math.ceil(r.length/mx),sz=Math.ceil(r.length/k);for(let i=0;i<r.length;i+=sz){const rr=r.slice(i,i+sz);rr.forEach(v=>row[v]=R.length);R.push(rr)}});
+ let D=N.length;for(const e of E){e.pts=[e.a];if(!e.back){if(row[e.b]<=row[e.a])e.back=true;else for(let r=row[e.a]+1;r<row[e.b];r++){const d=D++;wt[d]=.3;row[d]=r;R[r].push(d);e.pts.push(d)}}e.pts.push(e.b)}
+ const P=[],setP=()=>R.forEach(r=>{const t=r.reduce((a,v)=>a+wt[v],0);let acc=0;r.forEach(v=>{P[v]=(acc+wt[v]/2)/t;acc+=wt[v]})});setP();
+ const pred=[];for(const e of E)if(!e.back)for(let i=1;i<e.pts.length;i++)(pred[e.pts[i]]||(pred[e.pts[i]]=[])).push(e.pts[i-1]);
+ for(let p=0;p<4;p++){R.forEach((r,ri)=>{if(!ri)return;const b=v=>{const q=pred[v];return q&&q.length?q.reduce((a,u)=>a+P[u],0)/q.length:P[v]};const K=new Map(r.map(v=>[v,b(v)]));r.sort((x,y)=>K.get(x)-K.get(y))});setP()}
+ return{N,E,R,lay,wt}}
+function mapNew(m){const g=mapGraph(m),n=g.N.length,k=Math.max(2,Math.min(7,Math.round(n*.45)));mp.hide=shuffle(g.N.map((_,i)=>i)).slice(0,k);mp.fill={};mp.sel=null;mp.chk=false}
+function drawMap(){const el=$('#mpb');if(!el)return;const m=mapsOf(mp.key)[mp.i];if(!m){el.innerHTML='';return}
+ if(mp.mode==='fill'&&!mp.hide)mapNew(m);const BW=(document.getElementById('mpb')||{}).clientWidth||600,g=mapGraph(m,BW-70),fill=mp.mode==='fill',H=new Set(fill?mp.hide:[]),bank=fill?shuffle(mp.hide.filter(i=>!Object.values(mp.fill).includes(i))).sort((a,b)=>g.N[a].localeCompare(g.N[b],'ro')):[],right=fill&&mp.chk?mp.hide.filter(i=>mp.fill[i]===i).length:0;
+ el.innerHTML=`<article class="card mcard" style="--c:var(--${m.s})"><div class="mhead"><div><span class="chip">${esc(secTag(m)+m.t)}</span><h2 style="margin:10px 0 0">${esc(m.h||m.t)}</h2></div><div class="seg" role="tablist"><button class="${fill?'':'on'}" data-mpm="see">Explore</button><button class="${fill?'on':''}" data-mpm="fill">Fill the gaps</button></div></div>
+ ${fill?`<p class="mute small" style="margin:0">${mp.chk?`<b>${right} of ${mp.hide.length}</b> right. ${right===mp.hide.length?'The whole chain holds.':'Red boxes show what you placed; the right answer is underneath.'}`:'Tap an empty box, then the word that belongs there. Use the arrows: what causes it, and what does it cause?'}</p>`:''}
+ <div class="mapbox" id="mapbox"></div>
+ ${fill?(mp.chk?`<div class="btns"><button class="pri" data-mpnew>New blanks</button>${mp.i<mapsOf(mp.key).length-1?'<button data-mpnext>Next map →</button>':''}</div>`:`<div class="mbank">${bank.map(i=>`<button class="mchip" data-mpw="${i}">${esc(g.N[i])}</button>`).join('')||'<span class="mute small">All placed.</span>'}</div><div class="btns"><button class="pri" data-mpchk ${Object.keys(mp.fill).length===mp.hide.length?'':'disabled'}>Check</button></div>`):(m.n?`<p class="mnote">${esc(m.n)}</p>`:'')}
+ </article>`;
+ const box=$('#mapbox'),W=box.clientWidth||600,gap=10,vg=46;let html='';
+ const n=g.N.length,geo=[];g.R.forEach((r,li)=>{const t=r.reduce((a,v)=>a+g.wt[v],0);let acc=0;r.forEach(v=>{const sh=W*g.wt[v]/t;geo[v]={x:acc+sh/2,w:v<n?Math.min(230,sh-gap):0,li,d:v>=n};acc+=sh})});
+ g.N.forEach((nm,v)=>{const hid=H.has(v),f=mp.fill?mp.fill[v]:undefined,cls=['mn',hid?'hid':'',hid&&mp.sel===v?'sel':'',hid&&mp.chk?(f===v?'okn':'badn'):''].join(' ');
+  const txt=!hid?esc(nm):f!==undefined?esc(g.N[f])+(mp.chk&&f!==v?`<small>${esc(nm)}</small>`:''):(mp.chk?`<small>${esc(nm)}</small>`:'?');
+  html+=`<div class="${cls}" ${hid&&!mp.chk?`data-mpn="${v}" role="button" tabindex="0"`:''} style="left:${geo[v].x-geo[v].w/2}px;width:${geo[v].w}px">${txt}</div>`});
+ box.innerHTML=html;const nodes=[...box.querySelectorAll('.mn')];const lh=g.R.map(()=>0);g.N.forEach((_,v)=>{const h=nodes[v].offsetHeight;geo[v].h=h;lh[geo[v].li]=Math.max(lh[geo[v].li],h)});
+ const ly=[];let y=4;lh.forEach((h,i)=>{ly[i]=y;y+=h+vg});const TH=y-vg+8;
+ geo.forEach((G,v)=>{if(G.d){G.y=ly[G.li];G.h=lh[G.li]}else{G.y=ly[G.li]+(lh[G.li]-G.h)/2;nodes[v].style.top=G.y+'px'}});
+ let svg=`<svg class="medges" width="${W}" height="${TH}" viewBox="0 0 ${W} ${TH}" aria-hidden="true"><defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="mi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 0V10" stroke="currentColor" stroke-width="2.4"/></marker></defs>`,lab='';
+ const cv=(x1,y1,x2,y2)=>{const c=Math.max(14,(y2-y1)*.5);return`C${x1} ${y1+c},${x2} ${y2-c},${x2} ${y2}`};
+ for(const e of g.E){const A=geo[e.a],B=geo[e.b];let d,mx,my;if(e.back){const sx=A.x+A.w/2,sy=A.y+A.h/2,ex=B.x+B.w/2,ey=B.y+B.h/2,off=Math.min(46,W-Math.max(sx,ex)-2);d=`M${sx} ${sy}C${sx+off} ${sy},${ex+off} ${ey},${ex} ${ey}`;mx=Math.max(sx,ex)+off*.75;my=(sy+ey)/2}
+  else{let cx=A.x,cy=A.y+A.h;d=`M${cx} ${cy}`;const P=e.pts.slice(1).map(v=>geo[v]);const f=P[0],fy=f.d?f.y:f.y-2;mx=(cx+f.x)/2;my=(cy+fy)/2;for(const G of P){if(G.d){d+=cv(cx,cy,G.x,G.y)+`L${G.x} ${G.y+G.h}`;cx=G.x;cy=G.y+G.h}else d+=cv(cx,cy,G.x,G.y-2)}}
+  svg+=`<path d="${d}" class="${e.inh?'inh':''}${e.back?' bk':''}" marker-end="url(#${e.inh?'mi':'ma'})"/>`;if(e.l)lab+=`<span class="ml${e.inh?' inh':''}" style="left:${mx}px;top:${my}px">${esc(e.l)}</span>`}
+ box.style.height=TH+'px';box.insertAdjacentHTML('afterbegin',svg+'</svg>');box.insertAdjacentHTML('beforeend',lab)}
+function mapCheck(){const m=mapsOf(mp.key)[mp.i];mp.chk=true;const ok=mp.hide.every(i=>mp.fill[i]===i);grade(m,ok?3:1,ok);drawMap()}
+let mpRz;addEventListener('resize',()=>{clearTimeout(mpRz);mpRz=setTimeout(()=>{if(pg==='maps'&&mp)drawMap()},150)});
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-mpn]');if(!t)return;const d=t.dataset;
+ if(d.lgo){lgPend=d.t||null;const[s,sec]=d.k.split(':');wy=null;mp=null;location.hash=`#${s}-${sec||'toate'}-${d.lgo}`;return}
+ if(wy&&pg==='why'){if(d.wp!==undefined){whyPick(+d.wp);return}if(d.wyn!==undefined){whyNext();return}if(d.wyre!==undefined){startWhy(wy.key,wy.t);drawWhy();return}}
+ if(mp&&pg==='maps'){const m=mapsOf(mp.key)[mp.i];
+  if(d.mpi!==undefined){mp.i=+d.mpi;mp.hide=null;document.querySelectorAll('.cchip').forEach((b,i)=>{b.classList.toggle('on',i===mp.i);b.setAttribute('aria-selected',i===mp.i)});drawMap();return}
+  if(d.mpm){mp.mode=d.mpm;mp.hide=null;drawMap();return}
+  if(d.mpn!==undefined&&!mp.chk){const v=+d.mpn;if(mp.fill[v]!==undefined){delete mp.fill[v];mp.sel=v}else mp.sel=mp.sel===v?null:v;drawMap();return}
+  if(d.mpw!==undefined&&!mp.chk){const w=+d.mpw;let v=mp.sel;if(v==null||mp.fill[v]!==undefined){const g=mapGraph(m);v=mp.hide.slice().sort((a,b)=>g.lay[a]-g.lay[b]).find(i=>mp.fill[i]===undefined)}if(v!=null){mp.fill[v]=w;mp.sel=null}drawMap();return}
+  if(d.mpchk!==undefined){mapCheck();return}
+  if(d.mpnew!==undefined){mapNew(m);drawMap();return}
+  if(d.mpnext!==undefined){mp.i++;mp.hide=null;render();return}}
+});
+document.addEventListener('change',e=>{if(e.target.id==='wyt'&&wy){startWhy(wy.key,e.target.value);drawWhy()}});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(wy&&pg==='why'){const n=+e.key;if(n>=1&&n<=6){const b=$(`[data-wp="${n-1}"]:not(:disabled)`);if(b){b.click();return}}if(e.key==='Enter'){const b=$('[data-wyn]');if(b){e.preventDefault();b.click()}}}
+ if(mp&&pg==='maps'&&(e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.mpn!==undefined){e.preventDefault();e.target.click()}});
+
 addEventListener('hashchange',onHash);
 onHash();connect();loadFiles();
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(route==='today'&&!ses)render()});
